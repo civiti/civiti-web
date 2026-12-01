@@ -2,10 +2,14 @@
   "framework": "angular",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/location", "destination": "/", "permanent": true }
+    { "source": "/location", "destination": "/", "permanent": true },
+    { "source": "/issues", "destination": "/bucuresti", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/api" }
+    { "source": "/bucuresti", "destination": "/api" },
+    { "source": "/issue/:id", "destination": "/api" },
+    { "source": "/sitemap.xml", "destination": "/api" },
+    { "source": "/(.*)", "destination": "/index.csr.html" }
   ],
   "headers": [
     {

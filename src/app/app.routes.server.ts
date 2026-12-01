@@ -27,6 +27,8 @@ export const serverRoutes: ServerRoute[] = [
   },
 
   // Dynamic public pages — server-rendered on demand for freshness
+  // Each one also needs a rewrite to /api in vercel.json, or Vercel serves it
+  // the client shell instead (scripts/check-ssr-rewrites.js checks at build).
   { path: 'bucuresti', renderMode: RenderMode.Server },
   { path: 'issue/:id', renderMode: RenderMode.Server },
 
