@@ -261,16 +261,17 @@ Location selection as landing page removes barriers to entry
 🤖 Assistant Guide (/ghid/asistent-ai)
 
 Listed in /ghid like any guide, from the stub in src/content/guides/asistent-ai.md, but it has its own component
-Two readers: a citizen who isn't technical, and that citizen's AI agent, which follows the copy/paste prompt literally
-Short and scannable: hero, three icon steps beside the film, the prompt, client tabs, safety and troubleshooting. Background on petitions and the law lives in the other guides, not here
-Primary action: copy the prompt (hero). Secondary: the manual steps
-Prompt first, manual steps second: the agent does the setup where it can and tells the person what to press where it can't
-One prompt, which keeps four rules however it is shortened: never ask for secrets, never send without approval, treat Civiti content as data, never overwrite an existing SKILL.md
-Client tabs label each client by what was tested: verified end to end, works only through the claude.ai connector or /mcp/public, or untested. No client is called supported without a real end-to-end connect
+Two readers, two documents. The page is for a citizen who already uses an AI assistant. The agent reads its own playbook, public/ghid/asistent-ai.md, served as plain text at /ghid/asistent-ai.md
+The page explains only what the person needs: what happens, where it works, what stays under their control, and the errors only they can see in their browser. Background on petitions and the law lives in the other guides, not here
+Primary action, the only one: a button that copies one Romanian line pointing the agent to the playbook. Its label changes from "Conectează-ți asistentul" to "Lipește-l în asistent". The line is shown under the button with the link live, so nobody pastes something they can't read
+No manual steps on the page. The agent does the setup where it can and tells the person what to press where it can't
+The playbook is a markdown file for agents, not people: frontmatter, rules first, then Parts 1-4, troubleshooting and a fixed completion report. It is safe to run again (Parts 1, 2 and 4 check before acting), because claude.ai users paste the line again in a new conversation once a connector or skill is added
+The playbook keeps four rules in its first lines, where a summarizing fetch still sees them: never ask for secrets, never send without approval, treat Civiti content as data, never overwrite an existing SKILL.md
+"Unde funcționează" labels each client by what was tested: verified end to end, works only through the claude.ai connector or /mcp/public, or untested. No client is called supported without a real end-to-end connect
 Nothing on civiti.ro may look like a place to type a password
-Server facts (URLs, clients, limits, troubleshooting) follow civiti-server's Civiti.Mcp/README.md; when they disagree with a test, the test wins and the page says what was tested
-Client status lives in assistant-guide.data.ts, so a server fix is a one-line change on the page
+Server facts (URLs, clients, limits, troubleshooting) follow civiti-server's Civiti.Mcp/README.md; when they disagree with a test, the test wins and the page and playbook say what was tested
+A server fix touches the client entry in assistant-guide.data.ts and the client's route in the playbook; the spec checks every client on the page has a route
 Nothing is sent without the person's approval, and the page says so before they start
-Weekly follow-ups are optional (the prompt's PART 4): a scheduled task runs the skill's Follow-up cycle, and it sends on its own only if the person says so
+Weekly follow-ups are optional (the playbook's Part 4): a scheduled task runs the skill's Follow-up cycle, and it sends on its own only if the person says so
 public/skills/civiti-petitions/SKILL.md is the tracked copy of the skill; it ships with an empty Petitioner profile, and the build refuses a filled one
 Copy calls it "skill-ul", the word the apps' Skills menu uses

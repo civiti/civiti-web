@@ -183,7 +183,8 @@ export const routes: Routes = [
         }
       },
       // Listed in GUIDE_ARTICLES like any guide, but with its own component: it
-      // needs copy buttons, client tabs and a video. Must stay above ':slug'.
+      // needs a copy button and a video. Its agent playbook is the static file
+      // public/ghid/asistent-ai.md, served before routing. Must stay above ':slug'.
       {
         path: 'asistent-ai',
         loadComponent: () => import('./components/guides/assistant-guide/assistant-guide.component').then(m => m.AssistantGuideComponent),

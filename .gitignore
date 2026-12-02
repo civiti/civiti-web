@@ -60,6 +60,7 @@ src/environments/environment.prod.ts
 
 # Auto-generated guide data
 src/app/generated/guide-data.ts
+src/app/generated/agent-playbook.ts
 
 # Built from SKILL.md by scripts/build-skill-zip.js
 public/skills/civiti-petitions/civiti-petitions.zip
