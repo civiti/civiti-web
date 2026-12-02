@@ -38,6 +38,27 @@
     margin-top: var(--space-6);
   }
 
+  // The message the button copies, shown so nobody pastes something unread.
+  &__copies {
+    display: grid;
+    gap: var(--space-1);
+    max-width: 560px;
+    margin: var(--space-3) 0 0;
+  }
+
+  &__line {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+    color: var(--ink-700);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    // The URL is one long word; let it break on narrow screens.
+    overflow-wrap: anywhere;
+  }
+
   &__art {
     overflow: hidden;
     border: 1px solid var(--line);
@@ -122,6 +143,40 @@
     background: var(--signal-50);
     color: var(--signal-text);
     font-size: var(--text-xl);
+  }
+}
+
+// --- Where it works -------------------------------------------------------------
+
+.clients {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 720px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  &__item {
+    padding: var(--space-5);
+
+    p {
+      margin: var(--space-2) 0 0;
+      color: var(--ink-600);
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    align-items: center;
+
+    h3 {
+      margin: 0;
+    }
   }
 }
 

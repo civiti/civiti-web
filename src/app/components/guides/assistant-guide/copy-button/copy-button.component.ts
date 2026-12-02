@@ -2,11 +2,11 @@ import { DOCUMENT } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 
-const COPIED_MS = 2200;
-
 /**
- * Copies a fixed text and says so, visually and to screen readers. The clipboard
- * is only touched from the click handler, so the component is safe to prerender.
+ * Copies a fixed text and says so, visually and to screen readers. Once copied,
+ * the label turns into the next step ("paste it in…") and stays that way: the
+ * instruction is still true after the button is pressed. The clipboard is only
+ * touched from the click handler, so the component is safe to prerender.
  */
 @Component({
   selector: 'app-copy-button',
@@ -16,9 +16,9 @@ const COPIED_MS = 2200;
   template: `
     <button type="button" class="c-btn" [class]="tone()" (click)="copy()">
       <span nz-icon [nzType]="copied() ? 'check' : 'copy'" nzTheme="outline" aria-hidden="true"></span>
-      <span>{{ copied() ? 'Copiat' : label() }}</span>
+      <span>{{ copied() ? copiedLabel() : label() }}</span>
     </button>
-    <span class="c-sr-only" aria-live="polite">{{ copied() ? 'Text copiat în clipboard' : '' }}</span>
+    <span class="c-sr-only" aria-live="polite">{{ copied() ? 'Text copiat în clipboard. ' + copiedLabel() : '' }}</span>
   `,
   styles: `
     :host { display: inline-flex; }
@@ -30,20 +30,17 @@ export class CopyButtonComponent {
 
   readonly text = input.required<string>();
   readonly label = input('Copiază');
+  /** What the button says once the text is on the clipboard. */
+  readonly copiedLabel = input('Copiat');
   /** Extra `c-btn` modifiers, e.g. `c-btn--signal c-btn--lg`. */
   readonly tone = input('');
 
   readonly copied = signal(false);
-  private timer: ReturnType<typeof setTimeout> | undefined;
 
   async copy(): Promise<void> {
-    const ok = await this.write(this.text());
-    if (!ok) {
-      return;
+    if (await this.write(this.text())) {
+      this.copied.set(true);
     }
-    this.copied.set(true);
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.copied.set(false), COPIED_MS);
   }
 
   private async write(text: string): Promise<boolean> {

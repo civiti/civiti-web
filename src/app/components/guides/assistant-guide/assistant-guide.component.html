@@ -10,20 +10,20 @@
         <h1 class="c-display hero__title">{{ article.title }}</h1>
         <p class="c-lead">Asistentul tău AI scrie petițiile pentru problemele de pe Civiti. Tu le aprobi, iar ele se trimit din contul tău de email.</p>
         <div class="hero__actions">
-          <app-copy-button [text]="prompt" label="Copiază promptul" tone="c-btn--signal c-btn--lg" />
-          <a class="c-btn c-btn--lg" href="/ghid/asistent-ai#pas-cu-pas" (click)="jump($event, 'pas-cu-pas')">
-            <span nz-icon nzType="unordered-list" nzTheme="outline" aria-hidden="true"></span>
-            <span>Pas cu pas</span>
-          </a>
+          <app-copy-button [text]="prompt" label="Conectează-ți asistentul" copiedLabel="Lipește-l în asistent" tone="c-btn--signal c-btn--lg" />
         </div>
+        <p class="hero__copies">
+          <span class="c-small c-muted">Butonul copiază mesajul:</span>
+          <span class="hero__line">{{ promptStart }}<a class="c-link" [href]="playbookUrl" target="_blank" rel="noopener">{{ playbookUrl }}</a>{{ promptEnd }}</span>
+        </p>
         <ul class="points points--hero">
           <li>
             <span nz-icon nzType="robot" nzTheme="outline" aria-hidden="true"></span>
-            <p>Lipește-l în Claude sau în alt asistent AI, iar el îți spune ce ai de făcut.</p>
+            <p>Lipește-l într-o conversație nouă cu Claude sau cu alt asistent AI. Restul îl face el și îți spune când are nevoie de tine.</p>
           </li>
           <li>
             <span nz-icon nzType="user-add" nzTheme="outline" aria-hidden="true"></span>
-            <p>Ca să te conectezi, ai nevoie de un cont pe civiti.ro. <a class="c-link" routerLink="/auth/register">Creează-ți unul</a></p>
+            <p>Pentru problemele tale ai nevoie de un cont pe civiti.ro. <a class="c-link" routerLink="/auth/register">Creează-ți unul</a></p>
           </li>
         </ul>
       </div>
@@ -52,20 +52,22 @@
       </div>
     </section>
 
-    <section class="block" id="prompt" aria-labelledby="prompt-title">
+    <section class="block" id="aplicatii" aria-labelledby="aplicatii-title">
       <div class="block__head">
-        <h2 class="c-h2" id="prompt-title">Lasă asistentul să instaleze totul</h2>
-        <p class="c-lead">Lipește promptul într-o conversație nouă. Când are nevoie de tine, îți spune ce să apeși.</p>
+        <h2 class="c-h2" id="aplicatii-title">Unde funcționează</h2>
+        <p class="c-lead">Recomandăm Claude: e singurul asistent verificat de la cap la coadă.</p>
       </div>
-      <app-prompt-card [text]="prompt" />
-    </section>
-
-    <section class="block" id="pas-cu-pas" aria-labelledby="pas-cu-pas-title">
-      <div class="block__head">
-        <h2 class="c-h2" id="pas-cu-pas-title">Sau pas cu pas</h2>
-        <p class="c-lead">Alege aplicația pe care o folosești. Fiecare filă arată ce funcționează în ea.</p>
-      </div>
-      <app-client-setup [clients]="clients" />
+      <ul class="clients">
+        @for (client of clients; track client.id) {
+          <li class="clients__item c-card">
+            <div class="clients__head">
+              <h3 class="c-h3">{{ client.name }}</h3>
+              <span class="c-status" [attr.data-tone]="client.tone">{{ client.status }}</span>
+            </div>
+            <p>{{ client.summary }}</p>
+          </li>
+        }
+      </ul>
     </section>
 
     <section class="block" id="siguranta" aria-labelledby="siguranta-title">
@@ -81,7 +83,10 @@
     </section>
 
     <section class="block" id="probleme" aria-labelledby="probleme-title">
-      <h2 class="c-h2 block__title" id="probleme-title">Dacă ceva nu merge</h2>
+      <div class="block__head">
+        <h2 class="c-h2" id="probleme-title">Dacă ceva nu merge</h2>
+        <p class="c-lead">Spune-i asistentului exact ce vezi: instrucțiunile lui acoperă erorile cunoscute. Mai jos sunt cele pe care nu le poate rezolva singur.</p>
+      </div>
       <div class="c-card faq">
         @for (item of troubleshooting; track item.question) {
           <details>
