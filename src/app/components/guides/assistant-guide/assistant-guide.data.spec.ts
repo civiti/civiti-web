@@ -56,9 +56,20 @@ describe('agent playbook', () => {
   it('can be run again without redoing finished parts', () => {
     expect(AGENT_PLAYBOOK).toContain('This playbook is safe to run again');
     expect(AGENT_PLAYBOOK).toContain('paste the same message again');
-    expect(AGENT_PLAYBOOK.match(/\*\*Check first\.\*\*/g)?.length).toBe(3);
-    // Without its own check, a second run would schedule a second weekly task.
+    // One per part: without them a second run would draft a duplicate first
+    // petition or schedule a second weekly task.
+    expect(AGENT_PLAYBOOK.match(/\*\*Check first\.\*\*/g)?.length).toBe(4);
     expect(AGENT_PLAYBOOK).toContain('## Part 4. Weekly follow-ups (optional)\n\n**Check first.**');
+    expect(AGENT_PLAYBOOK).toContain('never send a second first petition to the same authority about the same issue');
+  });
+
+  // Found by a cold read of the playbook: each was a place where an agent had to guess.
+  it('leaves no guesswork on restarts, accounts, sandboxes or look-alike tools', () => {
+    expect(AGENT_PLAYBOOK).toContain('Ask for at most one restart');
+    expect(AGENT_PLAYBOOK).toContain('Ask the person whether they have a civiti.ro account');
+    expect(AGENT_PLAYBOOK).toContain('A cloud sandbox, such as code execution on claude.ai or in ChatGPT, does not count');
+    expect(AGENT_PLAYBOOK).toContain('tools with the same names from other servers do not count');
+    expect(AGENT_PLAYBOOK).toContain('End every run with the report under Completion, including a run that stops for the restart');
   });
 
   it('is self-contained: it never sends the agent back to the page for steps', () => {
@@ -156,6 +167,7 @@ describe('agent playbook', () => {
 
   it('ends with a report of verified state only', () => {
     expect(AGENT_PLAYBOOK).toContain('## Completion\n\nReport only verified state');
+    expect(AGENT_PLAYBOOK).toContain('Civiti: <gata|în lucru>');
     expect(AGENT_PLAYBOOK).toContain('Erori: <niciuna|textul exact al fiecărei erori>');
   });
 });
