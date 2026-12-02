@@ -36,7 +36,7 @@ The person's message asked you to follow this playbook. When it is done, you can
 
 ## Part 1. Connect the Civiti MCP
 
-**Check first.** Civiti tools come from a server named Civiti, civiti or civiti-public; tools with the same names from other servers do not count. If you already have Civiti tools (`whoami`, `search_issues`, maybe with a prefix), go to Verify. If you have two sets, use the one whose `whoami` says `authenticated: true`.
+**Check first.** Civiti tools come from a server whose name contains "civiti" in any case, such as Civiti, CIVITI_MCP or civiti-public; tools with the same names from other servers do not count. If you already have Civiti tools (`whoami`, `search_issues`, maybe with a prefix), go to Verify. If you have two sets, use the one whose `whoami` says `authenticated: true`.
 
 Civiti hosts its MCP server on Railway. It has two endpoints, both Streamable HTTP:
 
@@ -53,7 +53,7 @@ Verified end to end. You cannot change your own settings, so give the person the
 
 1. Open Customize > Connectors and choose Add custom connector. On Team and Enterprise plans, an administrator adds the connector: if the person is not one, they ask theirs, and you continue with Part 2 meanwhile.
 2. Name it Civiti and paste `https://civiti-mcp-production.up.railway.app/mcp`. Without an account, paste `https://civiti-mcp-production.up.railway.app/mcp/public` instead (untested on claude.ai; there is no sign-in step).
-3. Press Add, then Connect. Sign in on the Civiti page and press Approve. The "Unverified" label next to the name is normal.
+3. Press Add, then Connect. With the account, sign in on the Civiti page and press Approve; the "Unverified" label next to the name is normal. The public endpoint has no sign-in.
 
 A connector added on claude.ai also appears in Claude Desktop. If the Civiti tools do not appear in this conversation, continue with Part 2; the restart comes after it.
 
@@ -111,9 +111,9 @@ Call `whoami`.
 
 ## Part 2. Install the civiti-petitions skill
 
-The skill is published at https://civiti.ro/skills/civiti-petitions/SKILL.md. Before installing it, tell the person in one sentence what it does (its `description` says) and that they can read it at that link.
+The skill is published at https://civiti.ro/skills/civiti-petitions/SKILL.md. Before installing it, tell the person in one sentence what it does: it drafts formal Romanian petitions and follow-ups for Civiti issues, and sends nothing without their approval. They can read it at that link.
 
-**Check first.** If the skill is already available to you, or its file already exists, do not overwrite it: it may hold the person's saved details. If it has no "Follow-up cycle" section, it is an older version: tell the person, and replace it only if they say yes, copying their filled Petitioner profile block into the new file. Then go to Verify.
+**Check first.** If the skill is already available to you, or its file already exists, do not overwrite it: it may hold the person's saved details. If it has no "Follow-up cycle" section, it is an older version: tell the person, and leave it as it is. To update, they remove it themselves and paste the same message again; the skill then asks for their details once more. Then go to Verify.
 
 Install it exactly as published: do not rewrite, summarize or translate it, and do not save the output of a web-fetch tool that converts pages.
 
@@ -135,31 +135,32 @@ Install it exactly as published: do not rewrite, summarize or translate it, and 
   3. In Customize > Skills, press +, choose to create a skill, then Upload a skill. Upload the ZIP and switch the skill on.
 - **ChatGPT and any other client.** There is no tested install. Read the skill file in full, raw if your fetch tool summarizes, and follow it in this conversation.
 
-If the skill loads only in a new session, this is the moment for the one restart (see How to run).
+If the skill loads only in a new session, ask for the one restart after Verify, in the same message (see How to run).
 
 ### Verify
 
-- Claude Code and Cursor: the installed file's frontmatter has `name: civiti-petitions`, and on a fresh install its Petitioner profile says `Status: empty`.
-- Claude on claude.ai or Claude Desktop: ask the person to confirm that civiti-petitions is switched on in Customize > Skills.
+- If the skill is already available to you (Claude Code also loads skills switched on at claude.ai), there is nothing to check.
+- Claude Code and Cursor, after installing: the file's frontmatter has `name: civiti-petitions`, and its Petitioner profile says `Status: empty`.
+- Claude on claude.ai or Claude Desktop, if the skill is not available to you yet: ask the person to confirm that civiti-petitions is switched on in Customize > Skills.
 - Other clients: nothing to check.
 
 Do not ask the person for their name, address or phone: the skill asks once, on first use.
 
 ## Part 3. Draft a petition
 
-**Check first.** Ask the person whether they already sent petitions for the issue they choose. If they did, the skill's Follow-up cycle decides what is due, if anything: never send a second first petition to the same authority about the same issue.
+**Check first.** Once the person picks an issue, ask whether they already sent petitions for it. If they did, the skill's Follow-up cycle decides what is due, if anything: never send a second first petition to the same authority about the same issue.
 
 1. If `whoami` says `authenticated: true`, call `list_my_issues` with status `Active` and ask the person which issue to use. If there is none, or they are not signed in, ask for the issue's civiti.ro link, or offer to find it with `search_issues` (by address, district or category). If the problem is not on Civiti yet, the person reports it first at https://civiti.ro/create-issue; you do not create issues.
-2. Run the civiti-petitions skill on it, including its first-use setup. If it is not available in this session, read https://civiti.ro/skills/civiti-petitions/SKILL.md and follow it for this conversation.
+2. Run the civiti-petitions skill on it, including its first-use setup. If you installed it in Part 2 but it is not loaded yet, follow the installed file, so the first-use setup saves the details there. If it is not available in this session, read https://civiti.ro/skills/civiti-petitions/SKILL.md and follow it for this conversation.
 3. Show the person every draft with its recipient, subject and body, then **Wait**.
 4. After they approve a draft, offer to send it through their Gmail if it is connected, and send only when they say so. If your Gmail tools can only create drafts, create one and tell the person to send it. Without Gmail, give them the text to copy and paste.
-5. After a send, through Gmail or one the person tells you they made, ask them before calling `mark_email_sent`, once per issue. It only counts the email on Civiti. If it answers `RATE_LIMITED`, do not retry.
+5. After a send, through Gmail or one the person tells you they made, ask them before calling `mark_email_sent`, and call it at most once per issue. It only counts the email on Civiti. If it answers `RATE_LIMITED`, do not retry.
 
 ## Part 4. Weekly follow-ups (optional)
 
-**Check first.** If a scheduled task named "Civiti follow-ups" already exists in this client, do not create another one: tell the person it exists and skip this part.
+**Check first.** If you can list scheduled tasks and one named "Civiti follow-ups" already exists, do not create another one: tell the person it exists and skip this part.
 
-Offer this part only if this client can run scheduled tasks, `whoami` says `authenticated: true` and the person's Gmail is connected: the skill finds earlier petitions and the authorities' replies there. If any of these is missing, skip the part and give the reason in the report. If the installed skill has no "Follow-up cycle" section, it is an older version: tell the person, and do not create the task.
+Offer this part only if you have a tool to create scheduled tasks, `whoami` says `authenticated: true` and you have Gmail tools in this session: the skill finds earlier petitions and the authorities' replies there. If any of these is missing, skip the part and give the reason in the report. If the installed skill has no "Follow-up cycle" section, it is an older version: tell the person, and do not create the task.
 
 Then ask the person first, and skip this part if they say no.
 
@@ -190,14 +191,14 @@ Ask the person whether the task may send on its own or should only draft and rep
 
 ## Completion
 
-Report only verified state, in this shape. A send the person tells you about counts as "trimise de tine".
+Report only verified state, in this shape. A send the person tells you about counts as "trimise de tine". "gata" means Part 3 ran; a run that stops for the restart is "în lucru", with the waiting values below.
 
 ```text
 Civiti: <gata|în lucru>
-Conexiune: <cu contul|publică|blocată: motivul>
-Skill: <instalat în <cale>|activ în Claude|încărcat în conversație|blocat: motivul>
-Petiții: <ciorne pentru <autorități>|trimise prin Gmail|trimise de tine|încă niciuna>
-Urmăriri săptămânale: <doar ciorne|trimite singur|existau deja|refuzate|indisponibile: motivul>
+Conexiune: <cu contul|publică|în așteptare: conversație nouă|blocată: motivul>
+Skill: <instalat în <cale>|activ|încărcat în conversație|în așteptare: conversație nouă|blocat: motivul>
+Petiții: <pentru fiecare autoritate: ciornă|trimisă prin Gmail|trimisă de tine; sau încă niciuna>
+Urmăriri săptămânale: <doar ciorne|trimite singur|existau deja|refuzate|încă nu: după repornire|indisponibile: motivul>
 Erori: <niciuna|textul exact al fiecărei erori>
 Pasul următor: <ce ai de făcut tu, dacă e ceva>
 ```

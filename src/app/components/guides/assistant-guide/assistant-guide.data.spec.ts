@@ -69,6 +69,9 @@ describe('agent playbook', () => {
     expect(AGENT_PLAYBOOK).toContain('Ask the person whether they have a civiti.ro account');
     expect(AGENT_PLAYBOOK).toContain('A cloud sandbox, such as code execution on claude.ai or in ChatGPT, does not count');
     expect(AGENT_PLAYBOOK).toContain('tools with the same names from other servers do not count');
+    // claude.ai lists the connector as CIVITI_MCP: a rule that missed it would have
+    // agents add a second connector and spend one of the 20 daily registrations.
+    expect(AGENT_PLAYBOOK).toContain('whose name contains "civiti" in any case, such as Civiti, CIVITI_MCP or civiti-public');
     expect(AGENT_PLAYBOOK).toContain('End every run with the report under Completion, including a run that stops for the restart');
   });
 
@@ -122,6 +125,7 @@ describe('agent playbook', () => {
   // An installed SKILL.md may hold the petitioner details saved on first use.
   it('never overwrites an installed skill', () => {
     expect(AGENT_PLAYBOOK).toContain('Never overwrite an installed `SKILL.md`');
+    expect(AGENT_PLAYBOOK).toContain('it is an older version: tell the person, and leave it as it is');
     const downloads = AGENT_PLAYBOOK.split('\n').filter((line) => line.includes('curl -fsSL') && line.includes(' -o '));
     expect(downloads.length).toBe(2);
     for (const line of downloads) {
