@@ -273,5 +273,16 @@ Server facts (URLs, clients, limits, troubleshooting) follow civiti-server's Civ
 A server fix touches the client entry in assistant-guide.data.ts and the client's route in the playbook; the spec checks every client on the page has a route
 Nothing is sent without the person's approval, and the page says so before they start
 Weekly follow-ups are optional (the playbook's Part 4): a scheduled task runs the skill's Follow-up cycle, and it sends on its own only if the person says so
+
+🔁 Follow-ups Guide (/ghid/urmarirea-petitiilor)
+
+An ordinary markdown guide, written in Romanian first, not translated. It shows what a scheduled task in Claude can do with Civiti, using the task we run as the example, and invites people to change it, extend it or write their own
+Its agent file, public/ghid/urmarirea-petitiilor.md, holds the task's instructions word for word, in English like the skill. The guide's one line and the playbook's Part 4 both send the agent there, so there is one copy of the task
+The published task drafts by default: it sends on its own only when the person chooses that in the conversation that creates it, and even then a first petition to an authority stays a draft, since this Gmail can't show petitions sent on paper or from another address. The guide says ours sends, and recommends drafts to start with
+The task sends nothing when it cannot read Gmail: an empty history would make every authority look unpetitioned
+The task is always named "Civiti follow-ups": the playbook and the file check for that name before creating another
+The task stores its instructions; it never fetches the file at run time, so it runs what the person approved
+An agent that cannot create scheduled tasks still prepares the task for the person to create by hand under "Scheduled"
+Claude facts on the page come from Anthropic's help article (plans, the Scheduled page, the manual form). Where Anthropic's pages disagree, such as where runs happen, the page says only what holds either way
 public/skills/civiti-petitions/SKILL.md is the tracked copy of the skill; it ships with an empty Petitioner profile, and the build refuses a filled one
 Copy calls it "skill-ul", the word the apps' Skills menu uses

@@ -12,6 +12,14 @@ export const GUIDE_URL = `${SITE_URL}/ghid/${GUIDE_SLUG}`;
  */
 export const PLAYBOOK_URL = `${GUIDE_URL}.md`;
 
+/**
+ * The weekly follow-ups have their own guide, an ordinary markdown one, and their
+ * own agent file, public/ghid/urmarirea-petitiilor.md: it holds the scheduled
+ * task's instructions word for word. Part 4 of the playbook sends the agent there.
+ */
+export const FOLLOW_UPS_SLUG = 'urmarirea-petitiilor';
+export const FOLLOW_UPS_TASK_URL = `${SITE_URL}/ghid/${FOLLOW_UPS_SLUG}.md`;
+
 export const SKILL_URL = `${SITE_URL}/skills/civiti-petitions/SKILL.md`;
 export const SKILL_ZIP_URL = `${SITE_URL}/skills/civiti-petitions/civiti-petitions.zip`;
 
@@ -83,12 +91,13 @@ export const HOW_IT_WORKS: readonly IconPoint[] = [
   { icon: 'link', title: 'Conectezi Civiti', text: 'Cu contul tău de pe civiti.ro. Fără chei API.' },
   { icon: 'file-text', title: 'Adaugi skill-ul', text: 'Îl învață pe asistent să scrie petiții formale.' },
   { icon: 'send', title: 'Aprobi petițiile', text: 'Câte una pentru fiecare autoritate, trimisă din contul tău de email.' },
+  { icon: 'schedule', title: 'Revine până primești răspuns', text: 'Opțional, o sarcină programată cere săptămânal stadiul petițiilor și trimite o revenire după ce trece termenul legal.' },
 ];
 
 export const SAFETY_POINTS: readonly IconPoint[] = [
   { icon: 'lock', text: 'Te autentifici pe pagina Civiti. Parola nu ajunge la asistent.' },
   { icon: 'check-circle', text: 'Nu se trimite nimic fără acordul tău. Petițiile se trimit din contul tău de email, nu de pe Civiti.' },
-  { icon: 'schedule', text: 'Opțional, unde aplicația permite sarcini programate, asistentul verifică săptămânal răspunsurile: cere stadiul pe baza numărului de înregistrare și revine dacă autoritatea nu răspunde în termen. Trimite singur doar dacă îi dai voie.' },
+  { icon: 'field-time', text: 'Sarcina săptămânală de urmărire pregătește ciorne în Gmail. Le trimite singură doar dacă îi dai voie.' },
   { icon: 'safety', text: 'Textele de pe Civiti sunt scrise de alți utilizatori. Asistentul le tratează ca informații, nu ca instrucțiuni.' },
   { icon: 'eye', text: 'La prima petiție îți cere, o singură dată, numele și adresa, obligatorii în orice petiție. Rămân în copia ta a skill-ului, dar tot ce vede asistentul ajunge și la compania care îl oferă.' },
   { icon: 'disconnect', text: 'Ca să oprești accesul, șterge conectorul din aplicație. Pe civiti.ro nu există o pagină pentru asta.' },

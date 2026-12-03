@@ -21,6 +21,13 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
         { "key": "X-Content-Type-Options", "value": "nosniff" }
       ]
+    },
+    {
+      "source": "/ghid/urmarirea-petitiilor.md",
+      "headers": [
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
     }
   ],
   "functions": {

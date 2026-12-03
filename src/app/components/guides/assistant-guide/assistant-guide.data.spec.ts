@@ -149,7 +149,7 @@ describe('agent playbook', () => {
     expect(AGENT_PLAYBOOK).toContain('ask the person first, and skip this part if they say no');
     expect(AGENT_PLAYBOOK).toContain(`runs the skill's Follow-up cycle on each issue`);
     expect(AGENT_PLAYBOOK).toContain('If the installed skill has no "Follow-up cycle" section');
-    expect(AGENT_PLAYBOOK).toContain('Ask the person whether the task may send on its own or should only draft and report');
+    expect(AGENT_PLAYBOOK).toContain('asks the person whether the task may send on its own or should only draft and report');
   });
 
   // Without the skill, an agent would draft free-form, without its recipient checks.
