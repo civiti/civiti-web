@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#F5F4F1"/>
+      <stop offset="1" stop-color="#E9E8E5"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#14213D" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)"/>
+
+  <!-- Calendar -->
+  <g filter="url(#shadow)">
+    <rect x="92" y="96" width="300" height="300" rx="18" fill="#FFFFFF"/>
+  </g>
+  <path d="M92 114a18 18 0 0 1 18-18h264a18 18 0 0 1 18 18v42H92z" fill="#15203D"/>
+  <rect x="150" y="76" width="14" height="44" rx="7" fill="#F5A01A"/>
+  <rect x="320" y="76" width="14" height="44" rx="7" fill="#F5A01A"/>
+
+  <!-- Grid: 4 weeks, Mondays in the first column -->
+  <g fill="#EFEDE8">
+    <rect x="114" y="174" width="44" height="44" rx="9"/>
+    <rect x="170" y="174" width="44" height="44" rx="9"/>
+    <rect x="226" y="174" width="44" height="44" rx="9"/>
+    <rect x="282" y="174" width="44" height="44" rx="9"/>
+    <rect x="338" y="174" width="32" height="44" rx="9"/>
+
+    <rect x="114" y="228" width="44" height="44" rx="9"/>
+    <rect x="170" y="228" width="44" height="44" rx="9"/>
+    <rect x="226" y="228" width="44" height="44" rx="9"/>
+    <rect x="282" y="228" width="44" height="44" rx="9"/>
+    <rect x="338" y="228" width="32" height="44" rx="9"/>
+
+    <rect x="114" y="282" width="44" height="44" rx="9"/>
+    <rect x="170" y="282" width="44" height="44" rx="9"/>
+    <rect x="226" y="282" width="44" height="44" rx="9"/>
+    <rect x="282" y="282" width="44" height="44" rx="9"/>
+    <rect x="338" y="282" width="32" height="44" rx="9"/>
+
+    <rect x="170" y="336" width="44" height="44" rx="9"/>
+    <rect x="226" y="336" width="44" height="44" rx="9"/>
+    <rect x="282" y="336" width="44" height="44" rx="9"/>
+    <rect x="338" y="336" width="32" height="44" rx="9"/>
+  </g>
+  <!-- Mondays done -->
+  <g fill="none" stroke="#C9790A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M124 196l10 10 16-20"/>
+    <path d="M124 250l10 10 16-20"/>
+    <path d="M124 304l10 10 16-20"/>
+  </g>
+  <!-- Next Monday -->
+  <rect x="114" y="336" width="44" height="44" rx="9" fill="#FFFFFF" stroke="#F5A01A" stroke-width="5"/>
+
+  <!-- Envelope with a reply arrow, between calendar and robot -->
+  <g transform="translate(14 14) rotate(-8 452 214)" filter="url(#shadow)">
+    <rect x="412" y="186" width="84" height="58" rx="6" fill="#FFFFFF"/>
+    <path d="M416 192l38 28 38-28" fill="none" stroke="#F5A01A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="none" stroke="#F5A01A" stroke-width="6" stroke-linecap="round">
+    <path d="M430 300a52 52 0 0 0 80 6"/>
+  </g>
+  <path d="M520 290l-2 26-24-8z" fill="#F5A01A"/>
+
+  <!-- Robot -->
+  <g fill="#15203D">
+    <rect x="579" y="44" width="10" height="40" rx="3"/>
+    <rect x="514" y="98" width="24" height="18" rx="8"/>
+    <rect x="630" y="98" width="24" height="18" rx="8"/>
+    <rect x="530" y="76" width="108" height="98" rx="26"/>
+    <rect x="540" y="186" width="96" height="152" rx="26"/>
+    <rect x="552" y="320" width="28" height="104" rx="6"/>
+    <rect x="598" y="320" width="28" height="104" rx="6"/>
+    <ellipse cx="560" cy="428" rx="40" ry="14"/>
+    <ellipse cx="616" cy="428" rx="40" ry="14"/>
+    <!-- arm toward the envelope -->
+    <path d="M552 212c-26 6-44 18-56 30" fill="none" stroke="#15203D" stroke-width="22" stroke-linecap="round"/>
+    <!-- other arm -->
+    <path d="M630 214c22 14 34 36 36 62" fill="none" stroke="#15203D" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <circle cx="584" cy="38" r="13" fill="#F5A01A"/>
+  <circle cx="563" cy="124" r="13" fill="#FFFFFF"/>
+  <circle cx="606" cy="124" r="13" fill="#FFFFFF"/>
+</svg>
