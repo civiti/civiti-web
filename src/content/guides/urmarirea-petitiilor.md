@@ -10,7 +10,7 @@ image: "/guides/urmarirea-petitiilor.png"
 
 O petiție trimisă e abia începutul. Autoritatea trebuie să răspundă în 30 de zile de la înregistrare (art. 8 din OG 27/2002) și poate prelungi termenul cu cel mult 15 zile (art. 9). În practică, multe petiții primesc doar o confirmare fără număr de înregistrare, iar altele nu primesc nimic. Ca problema să nu se piardă, cineva trebuie să revină: să ceară stadiul, să ceară numărul, să trimită o petiție nouă când termenul trece. Aici renunță cei mai mulți.
 
-Partea asta o poate face un asistent AI în locul tău, în fiecare săptămână, cu o **sarcină programată** în Claude. Îți arătăm sarcina pe care o folosim noi, ce face la fiecare rulare și cum îți faci propria variantă.
+Partea asta o poate face un asistent AI în locul tău, în fiecare săptămână, cu o **sarcină programată** în Claude. Îți arătăm sarcina pe care o folosim noi, versiunea bazată pe ea, pe care ți-o poate crea Claude, și cum îți faci propria variantă.
 
 ## Ce face sarcina
 
@@ -38,7 +38,7 @@ La fiecare rulare, sarcina ia autoritățile pe rând și aplică prima regulă 
 - **HOLD**, când autoritatea a dat un răspuns final, a refuzat, spune că nu e competentă sau îți cere ceva ce doar tu poți da. Sarcina nu-i mai scrie: îți citează răspunsul autorității și te întreabă cum vrei să continui.
 - **PROGRESS**, când petiția are număr de înregistrare, problema nu e rezolvată, iar autoritatea e încă în termen sau ți-a răspuns după ultimul email. Sarcina cere în fiecare săptămână stadiul petiției, cu numărul ei.
 - **ASKNR**, când autoritatea a confirmat primirea sau a răspuns, dar fără număr de înregistrare. Sarcina cere în fiecare săptămână numărul.
-- **NEW**, când nu i-ai scris încă sau când autoritatea nu a răspuns la ultimul tău email și termenul legal a trecut. Sarcina pregătește o petiție nouă: prima, dacă nu i-ai scris încă, sau o „Revenire” care citează petițiile și răspunsurile anterioare.
+- **NEW**, când nu i-ai scris încă sau când autoritatea nu a răspuns la ultimul tău email și termenul legal a trecut. Sarcina pregătește o petiție nouă: în primul caz, prima ta petiție către ea; în al doilea, o „Revenire” care citează petițiile și răspunsurile anterioare.
 - **WAIT**, când termenul încă curge și nu a venit nimic nou. Sarcina nu trimite nimic și îți spune când expiră termenul.
 
 Un răspuns intermediar, cum ar fi un număr de înregistrare, o prelungire sau „petiția este în curs de soluționare”, nu oprește urmărirea: sarcina îl notează și merge mai departe.
@@ -97,9 +97,9 @@ Instrucțiunile sunt în engleză, ca și skill-ul, pentru că sunt scrise pentr
 
 ### Ciorne sau trimitere directă
 
-Sarcina pe care o folosim noi trimite emailurile singură și ne trimite apoi un raport, pentru că așa am ales. Pentru început, îți recomandăm **ciornele**: sarcina pregătește emailurile ca ciorne în Gmail, iar tu le citești și le trimiți. Când ai încredere în ce scrie, îi spui lui Claude să treacă sarcina pe trimitere directă.
+Sarcina pe care o folosim noi trimite emailurile singură și ne trimite apoi un raport, pentru că așa am ales. Pentru început, îți recomandăm **ciornele**: sarcina pregătește emailurile ca ciorne în Gmail, iar tu le citești și le trimiți. Dacă între timp autoritatea răspunde, raportul îți spune că ciorna nu mai e valabilă: o ștergi, nu o trimiți. Când ai încredere în ce scrie, îi spui lui Claude să treacă sarcina pe trimitere directă.
 
-Și la trimitere directă, prima petiție către o autoritate rămâne ciornă: o trimiți tu, după ce o citești. Așa nu pleacă singură o petiție pentru o problemă pe care poate ai semnalat-o deja pe hârtie sau de pe altă adresă. Petițiile trimise pe altă cale le treci în instrucțiunile sarcinii, la deciziile tale.
+Chiar și la trimiterea directă, prima petiție către o autoritate rămâne ciornă: o trimiți tu, după ce o citești. Așa nu pleacă singură o petiție pentru o problemă pe care poate ai semnalat-o deja pe hârtie sau de pe altă adresă de email. Petițiile trimise pe altă cale notează-le la finalul instrucțiunilor sarcinii, alături de deciziile tale.
 
 ### Modul de aprobare
 
@@ -149,6 +149,6 @@ Câteva lucruri care au contat când am scris-o pe a noastră:
 ## Dacă ceva nu merge
 
 - **Raportul spune că trebuie reconectat Civiti.** Deschide setările conectorilor din Claude și conectează din nou Civiti. Până atunci, sarcina nu trimite nimic.
-- **Raportul spune că nu poate citi Gmail.** Conectează din nou Gmail din setările conectorilor. Fără istoricul din Gmail, sarcina nu trimite nimic: ar risca să scrie din nou unor autorități care ți-au răspuns deja.
+- **Raportul spune că sarcina nu poate citi Gmail.** Deschide setările conectorilor din Claude și conectează din nou Gmail. Fără istoricul din Gmail, sarcina nu trimite nimic: ar risca să scrie din nou unor autorități care ți-au răspuns deja.
 - **Sarcina se oprește la primul email.** Verifică modul de aprobare: probabil îți cere acordul pentru Gmail.
 - **Sarcina nu scrie nimic și spune că lipsesc datele tale.** Profilul din skill e gol. Spune-i lui Claude numele, adresa și telefonul, ca să le treacă în instrucțiunile sarcinii.

@@ -191,14 +191,14 @@ To create it, read https://civiti.ro/ghid/urmarirea-petitiilor.md in full, raw i
 
 ## Completion
 
-Report only verified state, in this shape. A send the person tells you about counts as "trimise de tine". "gata" means Part 3 ran; a run that stops for the restart is "în lucru", with the waiting values below.
+Report only verified state, in this shape. A send the person tells you about counts as "trimisă de tine". "gata" means Part 3 ran; a run that stops for the restart is "în lucru", with the waiting values below.
 
 ```text
 Civiti: <gata|în lucru>
 Conexiune: <cu contul|publică|în așteptare: conversație nouă|blocată: motivul>
 Skill: <instalat în <cale>|activ|încărcat în conversație|în așteptare: conversație nouă|blocat: motivul>
 Petiții: <pentru fiecare autoritate: ciornă|trimisă prin Gmail|trimisă de tine; sau încă niciuna>
-Urmărire săptămânală: <doar ciorne|trimite singur|existau deja|creezi tu: textul e pregătit|refuzate|încă nu: după repornire|indisponibile: motivul>
+Urmărire săptămânală: <doar ciorne|trimite singură|exista deja|creezi tu: textul e pregătit|refuzată|în așteptare: conversație nouă|indisponibilă: motivul>
 Erori: <niciuna|textul exact al fiecărei erori>
 Pasul următor: <ce ai de făcut tu, dacă e ceva>
 ```

@@ -80,7 +80,7 @@ describe('follow-ups task file', () => {
     expect(FOLLOW_UPS_TASK).toContain('Recommend drafts to start with. Use send only if they choose it explicitly, and offer it only if you have a Gmail tool that sends.');
     expect(FOLLOW_UPS_TASK).toContain(`After "Sending mode:", write the chosen mode and keep only that mode's line.`);
     expect(task).toContain('drafts: save every email as a Gmail draft and never send it');
-    expect(task).toContain('In send mode only: after an issue');
+    expect(task).toContain('In send mode only: if this run sent an email');
   });
 
   // An issue may already have been petitioned on paper or from another address,
@@ -88,7 +88,7 @@ describe('follow-ups task file', () => {
   it('leaves every first petition as a draft, even in send mode', () => {
     expect(FOLLOW_UPS_TASK).toContain('Even then, a first petition to an authority about an issue is always saved as a draft, for the person to send.');
     expect(task).toContain('Save as a Gmail draft every email in drafts mode, and every first petition to an authority in either mode.');
-    expect(guideText).toContain('Și la trimitere directă, prima petiție către o autoritate rămâne ciornă');
+    expect(guideText).toContain('Chiar și la trimiterea directă, prima petiție către o autoritate rămâne ciornă');
   });
 
   // Without Gmail the history looks empty, and every authority would look unpetitioned.
@@ -130,8 +130,33 @@ describe('follow-ups task file', () => {
   // Drafts sit unsent until the person acts; without this, every run would add
   // another, and a send-mode run would duplicate a draft the person sends later.
   it('drafts or sends nothing new while an earlier draft is waiting, in either mode', () => {
-    expect(task).toContain('Also search Drafts: an unsent draft for this issue and authority means an email is already waiting, so, whatever the Follow-up cycle says, draft or send nothing new');
-    expect(FOLLOW_UPS_TASK).toContain('first ask the person to send or delete the drafts the task already saved');
+    expect(task).toContain('Also search Drafts: an unsent draft for this issue and authority means an email is already waiting, so draft or send nothing new to that authority.');
+    expect(FOLLOW_UPS_TASK).toContain('ask the person to check each draft the task already saved against the replies that came after it');
+  });
+
+  // A reply that lands after a draft can make it wrong to send.
+  it('flags a waiting draft that a later reply made stale', () => {
+    expect(task).toContain('report the draft as stale, for the person to delete, not send');
+    expect(guideText).toContain('raportul îți spune că ciorna nu mai e valabilă: o ștergi, nu o trimiți');
+  });
+
+  it('keeps a HOLD until the person settles it', () => {
+    expect(task).toContain('A HOLD stays until a line under the decisions below settles it');
+  });
+
+  // A switch that kept the drafts line would leave "never send it" under "send".
+  it('replaces the mode line when switching to send', () => {
+    expect(FOLLOW_UPS_TASK).toContain('Replace the "Sending mode:" line and the line under it with "Sending mode: send"');
+  });
+
+  // The Civiti counter would otherwise grow every week for the same emails.
+  it('counts only the emails the run itself sent', () => {
+    expect(task).toContain('if this run sent an email for an issue and it shows in Sent, call mark_email_sent once');
+  });
+
+  // Part 3 of the setup leaves its petition in the chat, where the task cannot see it.
+  it('asks for the setup petition to be sent before the first run', () => {
+    expect(FOLLOW_UPS_TASK).toContain('if a petition drafted in this conversation is not sent yet, to send it before the first run');
   });
 
   // A run that fails every week must not look like a quiet week.

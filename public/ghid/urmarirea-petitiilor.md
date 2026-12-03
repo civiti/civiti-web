@@ -34,11 +34,11 @@ The person asked you to create a scheduled task that follows up, every week, on 
 - Otherwise, if the Civiti connector or the installed skill is missing, or `whoami` says `authenticated: false`: the person sets them up first, by pasting this into a new conversation: `Configurează Civiti pentru mine. Citește integral https://civiti.ro/ghid/asistent-ai.md și urmează pașii.` Tell them, and stop.
 - If the skill has no "Follow-up cycle" section, it is an older version: tell the person, and stop. To update it, they remove it themselves and paste the setup message above again.
 - If Gmail is missing: the person connects Gmail in their app's connector settings, then pastes the same message that brought them here. Tell them, and stop.
-- You also need a tool to create scheduled tasks. Without one, if the person's app has scheduled tasks (in Claude Desktop, "Scheduled" in the left sidebar), they create the task themselves: do sections 2 and 3, and hand it over as section 3 says. Otherwise tell them this app cannot run scheduled tasks, and stop.
+- You also need a tool to create scheduled tasks. Without one, ask the person whether their app has scheduled tasks (in Claude Desktop, "Scheduled" in the left sidebar). If it does, they create the task themselves: do sections 2 and 3, and hand it over as section 3 says. Otherwise tell them this app cannot run scheduled tasks, and stop.
 
 ## 2. Ask the person
 
-Ask in one message:
+Ask in one message, leaving out what the person already told you in this conversation:
 
 1. **Drafts or send.** Drafts: every week the task saves its emails as Gmail drafts, and the person reads and sends them. Send: the task sends follow-ups on its own, then reports; a first petition to an authority stays a draft either way. Recommend drafts to start with. Use send only if they choose it explicitly, and offer it only if you have a Gmail tool that sends.
 2. **Petitioner details.** If the installed skill's Petitioner profile says `Status: filled`, the task uses it: do not ask. If the person gave their details earlier in this conversation, reuse them. Otherwise ask whether to write them into the task instructions: full name, Subsemnatul or Subsemnata, full home address (street, number, building, staircase, apartment, sector or locality, city) and phone (optional). If they decline, do not create the task: without the details it drafts nothing.
@@ -59,6 +59,7 @@ If you cannot create scheduled tasks, give the person the name, the schedule and
 Then tell them:
 
 - to open the task under "Scheduled" and check its approval mode: the Civiti and Gmail tools it uses must be allowed to run without asking, or an unattended run waits for them or finishes without those tools;
+- if a petition drafted in this conversation is not sent yet, to send it before the first run, or the task drafts its own first petition to the same authority;
 - to run it once on demand and read the first report before leaving it to run alone.
 
 ## Change an existing task
@@ -66,7 +67,7 @@ Then tell them:
 Change only what the person asks. Show the changed lines and change them only after they confirm. If you cannot edit tasks, give the person the replacement lines to paste under "Scheduled".
 
 - If its instructions have no "Sending mode:" line, they predate this file: offer to replace them with the current text, filled in as sections 2 and 3 say.
-- Switching to send: offer it only if you have a Gmail tool that sends, and first ask the person to send or delete the drafts the task already saved, so no authority gets the same email twice.
+- Switching to send: offer it only if you have a Gmail tool that sends. Replace the "Sending mode:" line and the line under it with "Sending mode: send" and the send line from "Task instructions", word for word. Then ask the person to check each draft the task already saved against the replies that came after it, and to send or delete it, so no authority gets the same email twice.
 
 Then tell them the two points at the end of section 3.
 
@@ -85,14 +86,14 @@ Use the civiti-petitions skill (load it first and follow it, especially "Petitio
 
 1. Load the civiti-petitions skill.
 2. Call the Civiti tool list_my_issues with status Active and pageSize 100. If the Civiti tools are missing or fail with an authorization error, draft and send nothing: tell the person the Civiti connector needs reconnecting in their connector settings, and stop. If you cannot search and read Gmail Sent, inbox and Drafts, draft and send nothing: tell the person Gmail needs reconnecting, and stop.
-3. For each Active issue, build the history per authority from Gmail: search Sent for "civiti.ro/issue/<issue id>", and for the issue's street name, to find petitions sent by hand; read every acknowledgment and reply from each authority, identified by its signature, and the threads of earlier petitions; note registration numbers, their dates and stated terms, and tie them to petitions as the skill says. A registration number given without a date of its own dates from the email that gave it. Petitions the person sent outside this Gmail are listed in the decisions below. Also search Drafts: an unsent draft for this issue and authority means an email is already waiting, so, whatever the Follow-up cycle says, draft or send nothing new to that authority and list the draft in the report.
+3. For each Active issue, build the history per authority from Gmail: search Sent for "civiti.ro/issue/<issue id>", and for the issue's street name, to find petitions sent by hand; read every acknowledgment and reply from each authority, identified by its signature, and the threads of earlier petitions; note registration numbers, their dates and stated terms, and tie them to petitions as the skill says. A registration number given without a date of its own dates from the email that gave it. Petitions the person sent outside this Gmail are listed in the decisions below. Ignore emails that link a different civiti.ro/issue. Also search Drafts: an unsent draft for this issue and authority means an email is already waiting, so draft or send nothing new to that authority. Still apply the Follow-up cycle to it: if the cycle would not send that draft today, for example because a reply came after it, report the draft as stale, for the person to delete, not send.
 4. For each issue, call get_issue, then list_authorities, and match the linked authorities by authorityId. An authority without an authorityId, added by the person, gets emails only if the person already sent a petition for this issue to that exact address. If an authority replied that it is not competent or named another authority, do not send it the same request again: follow the person's decisions below, or put it on HOLD.
-5. For each issue and each remaining authority, apply the skill's "Follow-up cycle" and take the first rule that applies: HOLD, PROGRESS, ASKNR, NEW or WAIT. Never send the same authority two emails about the same issue less than 6 days apart.
+5. For each issue and each remaining authority, apply the skill's "Follow-up cycle" and take the first rule that applies: HOLD, PROGRESS, ASKNR, NEW or WAIT. A HOLD stays until a line under the decisions below settles it, even after a later email to that authority. Never send the same authority two emails about the same issue less than 6 days apart.
 6. Write each email as the skill says: the petition kind for the authority ("Petition type per authority"); the short follow-up forms for PROGRESS and ASKNR; for NEW, a first petition when there is no history, otherwise a follow-up that cites the dates of earlier petitions to that authority and its replies, quoted exactly, and asks something new (OG 27/2002 art. 10). Facts only from the issue, the earlier petitions and the replies. Say "situația persistă" only because the issue is still Active. Run the skill's Step 5 check on every email: one that fails is neither drafted nor sent, but reported.
 7. Petitioner: [take the details from the skill's Petitioner profile | full name, Subsemnatul or Subsemnata, full home address, phone]. If there are none, draft nothing and report that the petitioner details are missing. No email address in the body.
 8. Format every email as the skill's "Email formatting" says: an HTML body following its HTML skeleton, a plain-text body with the same content, and no email signature. One authority per email. Save as a Gmail draft every email in drafts mode, and every first petition to an authority in either mode. In send mode, send the other emails one per call, one at a time; if a call's result is unclear, check Sent before sending again, and never send a duplicate. If you have no tool that sends, save drafts instead and say so in the report.
-9. In send mode only: after an issue's emails show in Sent, call mark_email_sent once for that issue.
-10. Report to the person, in Romanian: per email, the recipient, the subject, the rule applied and whether it was sent or saved as a draft, with the registration number and the date its legal reply time ends; drafts waiting to be sent; authorities in WAIT, with that date; every HOLD, with the reply quoted; replies and registration numbers received in the last 7 days, one line each; and anything that needs their decision: an authority says it is not competent, a reply suggests the issue is fixed, an authority was left out, an email failed the check, any error. Finish quietly, without a message, only if nothing was drafted or sent, nothing is on HOLD for the first time, no new replies arrived, no draft is waiting and nothing failed.
+9. In send mode only: if this run sent an email for an issue and it shows in Sent, call mark_email_sent once for that issue.
+10. Report to the person, in Romanian: per email, the recipient, the subject, the rule applied and whether it was sent or saved as a draft, with the registration number and the date its legal reply time ends; drafts waiting, each marked current or stale; authorities in WAIT, with that date; every HOLD, with the reply quoted; replies and registration numbers received in the last 7 days, one line each; and anything that needs their decision: an authority says it is not competent, a reply suggests the issue is fixed, an authority was left out, an email failed the check, any error. Finish quietly, without a message, only if nothing was drafted or sent, no HOLD reply arrived in the last 7 days, no new replies arrived, no draft is waiting and nothing failed.
 
 Decisions the person made (one line each; add a line whenever they settle a HOLD):
 [none yet]
@@ -103,10 +104,10 @@ Decisions the person made (one line each; add a line whenever they settle a HOLD
 End with a short report to the person, in Romanian. If the setup playbook sent you here, do not write this report: fill the "Urmărire săptămânală" line of its Completion report instead.
 
 ```text
-Sarcina Civiti follow-ups: <creată|modificată|exista deja|creezi tu: am pregătit textul|necreată: motivul>
-Mod: <ciorne|trimite singură, cu primele petiții ca ciorne>
+Sarcina Civiti follow-ups: <creată|modificată|exista deja|creezi tu: textul e pregătit|nu e creată: motivul>
+Mod: <doar ciorne|trimite singură; primele petiții rămân ciorne>
 Program: <ziua și ora>
-Pasul următor: <ce ai de făcut tu: verifică modul de aprobare, rulează o dată la cerere>
+Pasul următor: <ce ai de făcut tu: verifică modul de aprobare, rulează sarcina o dată, la cerere>
 ```
 
 ## References
