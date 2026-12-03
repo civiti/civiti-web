@@ -88,7 +88,7 @@ Claude verifică dacă ai conectorii și skill-ul, te întreabă ce preferi (cio
 La „Scheduled”, apeși „New task”, apoi „Set up manually” și completezi:
 
 - **Numele:** `Civiti follow-ups`. Păstrează-l exact așa: după numele ăsta își dă seama asistentul că sarcina există deja și nu mai creează alta.
-- **Instrucțiunile:** textul din secțiunea „Task instructions” a [fișierului sarcinii](/ghid/urmarirea-petitiilor.md), cu câmpurile dintre paranteze drepte completate.
+- **Instrucțiunile:** textul din secțiunea „Task instructions” a [fișierului sarcinii](/ghid/urmarirea-petitiilor.md), cu câmpurile dintre paranteze drepte completate. După „Sending mode:” scrie `drafts` sau `send` și păstrează doar rândul modului ales.
 - **Frecvența:** săptămânal.
 - **Folderul:** niciunul. O sarcină legată de un folder rulează doar cât calculatorul e pornit și Claude Desktop e deschis.
 - **Modul de aprobare:** vezi mai jos.

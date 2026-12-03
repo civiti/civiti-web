@@ -47,6 +47,11 @@ describe('follow-ups guide', () => {
     expect(guideText).toContain('Pentru început, îți recomandăm ciornele');
   });
 
+  // A manual copy that kept both mode lines would tell a send task to never send.
+  it('tells people setting the task up by hand to keep one mode line', () => {
+    expect(guideText).toContain('După „Sending mode:” scrie drafts sau send și păstrează doar rândul modului ales.');
+  });
+
   it('uses the button labels the agent file gives', () => {
     expect(guideText).toContain('La „Scheduled”, apeși „New task”, apoi „Set up manually”');
     expect(FOLLOW_UPS_TASK).toContain('"Scheduled", "New task", "Set up manually"');
