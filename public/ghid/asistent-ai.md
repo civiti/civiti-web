@@ -160,7 +160,7 @@ Do not ask the person for their name, address or phone: the skill asks once, on 
 
 **Check first.** If you can list scheduled tasks and one named "Civiti follow-ups" already exists, do not create another one: tell the person it exists and skip this part.
 
-Offer this part only if you have a tool to create scheduled tasks, `whoami` says `authenticated: true` and you have Gmail tools in this session: the skill finds earlier petitions and the authorities' replies there. If any of these is missing, skip the part and give the reason in the report. If the installed skill has no "Follow-up cycle" section, it is an older version: tell the person, and do not create the task.
+Offer this part only if `whoami` says `authenticated: true` and you have Gmail tools in this session: the skill finds earlier petitions and the authorities' replies there. If either is missing, skip the part and give the reason in the report. If the installed skill has no "Follow-up cycle" section, it is an older version: tell the person, and do not create the task. A missing tool to create scheduled tasks is not a reason to skip: the person may be able to create the task themselves, as below.
 
 Then ask the person first, and skip this part if they say no.
 
@@ -173,7 +173,7 @@ The task is named "Civiti follow-ups" and runs once a week. It calls `list_my_is
 
 If Civiti is signed out, the run stops and tells the person to reconnect. Every run ends with a report: what it sent or drafted, every registration number it found, and what it is waiting for.
 
-Ask the person whether the task may send on its own or should only draft and report. If the skill's Petitioner profile is still empty, ask whether to put their details in the task's instructions; without them, the task drafts nothing.
+To create it, read https://civiti.ro/ghid/urmarirea-petitiilor.md in full, raw if your fetch tool summarizes, and follow it. Its checks repeat the ones above. It holds the task's instructions word for word, asks the person whether the task may send on its own or should only draft and report, and asks for their details if the skill's Petitioner profile is still empty. If you cannot create scheduled tasks yourself, it says how the person creates the task in their app, such as "Scheduled" in Claude Desktop.
 
 ## Troubleshooting
 
@@ -198,7 +198,7 @@ Civiti: <gata|în lucru>
 Conexiune: <cu contul|publică|în așteptare: conversație nouă|blocată: motivul>
 Skill: <instalat în <cale>|activ|încărcat în conversație|în așteptare: conversație nouă|blocat: motivul>
 Petiții: <pentru fiecare autoritate: ciornă|trimisă prin Gmail|trimisă de tine; sau încă niciuna>
-Urmăriri săptămânale: <doar ciorne|trimite singur|existau deja|refuzate|încă nu: după repornire|indisponibile: motivul>
+Urmărire săptămânală: <doar ciorne|trimite singur|existau deja|creezi tu: textul e pregătit|refuzate|încă nu: după repornire|indisponibile: motivul>
 Erori: <niciuna|textul exact al fiecărei erori>
 Pasul următor: <ce ai de făcut tu, dacă e ceva>
 ```
@@ -207,4 +207,5 @@ Pasul următor: <ce ai de făcut tu, dacă e ceva>
 
 - Guide for people: https://civiti.ro/ghid/asistent-ai
 - The skill: https://civiti.ro/skills/civiti-petitions/SKILL.md
+- The weekly follow-ups task: https://civiti.ro/ghid/urmarirea-petitiilor.md
 - Server reference for developers: https://github.com/civiti/civiti-server/blob/master/Civiti.Mcp/README.md

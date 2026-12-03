@@ -62,3 +62,5 @@ Dacă termenul de 30 de zile expiră fără răspuns, ai la dispoziție mai mult
 De asemenea, conform art. 15 din OG 27/2002, funcționarii publici care nu respectă prevederile legii pot fi sancționați disciplinar.
 
 Autoritățile reacționează mai rapid când presiunea vine din partea mai multor cetățeni simultan. O singură petiție poate fi ignorată, dar 50 de email-uri pe aceeași temă sunt greu de trecut cu vederea.
+
+Înainte să ajungi în instanță, merită să revii la autoritate: să ceri stadiul petiției sau să trimiți o petiție nouă, care o citează pe prima. Dacă folosești Claude, îl poți lăsa să facă revenirile în locul tău, în fiecare săptămână: [Urmărește-ți petițiile cu o sarcină programată în Claude](/ghid/urmarirea-petitiilor).
