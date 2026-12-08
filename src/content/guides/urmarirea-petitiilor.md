@@ -16,7 +16,7 @@ Partea asta o poate face un asistent AI în locul tău, în fiecare săptămân�
 
 O dată pe săptămână (noi am ales lunea dimineața), sarcina:
 
-1. ia de pe Civiti problemele tale active;
+1. ia de pe Civiti problemele tale active, precum și problemele raportate de alții, dacă ai trimis petiții pentru ele (pe acestea le găsește în Gmail, după linkul lor de pe civiti.ro);
 2. caută în Gmail petițiile trimise pentru fiecare problemă și răspunsurile autorităților: confirmări, numere de înregistrare, termene;
 3. decide, separat pentru fiecare autoritate, ce urmează;
 4. scrie emailurile cu skill-ul civiti-petitions, în registrul formal al unei petiții, și le lasă ca ciorne în Gmail sau le trimite, cum alegi tu;
@@ -50,7 +50,9 @@ Două reguli se aplică mereu:
 - **Cel puțin 6 zile** între două emailuri către aceeași autoritate despre aceeași problemă.
 - **Niciodată aceeași petiție de două ori.** O petiție cu același conținut, primită după ce autoritatea a răspuns, se clasează fără un nou răspuns (art. 10 din OG 27/2002). De aceea fiecare revenire citează petițiile și răspunsurile anterioare și cere ceva nou: stadiul, măsurile luate, un termen.
 
-Sarcina nu se oprește singură. Ca s-o oprești pentru o singură problemă, marchează problema ca rezolvată pe Civiti. Ca s-o oprești de tot, pune-o pe pauză la „Scheduled”.
+La o problemă raportată de altcineva, sarcina scrie doar autorităților cărora le-ai trimis deja o petiție despre ea.
+
+Sarcina nu se oprește singură. Ca s-o oprești pentru o singură problemă: dacă ai raportat-o tu, marcheaz-o ca rezolvată pe Civiti; dacă nu, scrie la finalul instrucțiunilor sarcinii să nu mai urmărească problema respectivă. Ca s-o oprești de tot, pune-o pe pauză la „Scheduled”.
 
 ## Un exemplu, rulare cu rulare
 

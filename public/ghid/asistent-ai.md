@@ -164,7 +164,7 @@ Offer this part only if `whoami` says `authenticated: true` and you have Gmail t
 
 Then ask the person first, and skip this part if they say no.
 
-The task is named "Civiti follow-ups" and runs once a week. It calls `list_my_issues` with status `Active` and runs the skill's Follow-up cycle on each issue. For each authority, that means:
+The task is named "Civiti follow-ups" and runs once a week. It runs the skill's Follow-up cycle on each Active issue the person reported (`list_my_issues`) or sent petitions about (found in Gmail Sent by its civiti.ro/issue/ link). For each authority, that means:
 
 - ask for progress once a registration number is known;
 - ask for the number if the authority replied without one;
@@ -208,4 +208,5 @@ Pasul următor: <ce ai de făcut tu, dacă e ceva>
 - Guide for people: https://civiti.ro/ghid/asistent-ai
 - The skill: https://civiti.ro/skills/civiti-petitions/SKILL.md
 - The weekly follow-ups task: https://civiti.ro/ghid/urmarirea-petitiilor.md
+- One issue, with the steps to send a petition for it: https://civiti.ro/issue/<id>.md (the "Trimite cu asistentul AI" button on each issue page copies a line that points there)
 - Server reference for developers: https://github.com/civiti/civiti-server/blob/master/Civiti.Mcp/README.md

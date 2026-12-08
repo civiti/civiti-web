@@ -32,7 +32,7 @@ Phone (optional):
 
 The CIVITI MCP reads issues and authorities; it does **not** send email. A petition always leaves from the citizen's own inbox, in one of two ways:
 - the citizen sends it themselves (you hand over the text), or
-- you send it through the citizen's connected Gmail, **only** when they explicitly ask. That needs their confirmation of recipient, subject and body for each send, or a standing instruction they gave for a recurring run (for example, a scheduled task they set up to send and then report).
+- you send it through the citizen's connected Gmail, **only** when they explicitly ask. That needs their approval of each email's recipient, subject and body: per send, or once for a set of emails they have seen in full, or a standing instruction they gave for a recurring run (for example, a scheduled task they set up to send and then report).
 
 Never say a petition was sent unless the send call succeeded and the message shows in Sent.
 
@@ -196,7 +196,7 @@ Go through this list for each petition and fix what fails. In an unattended run,
 Offer the user three paths, their choice:
 1. Copy/paste: for each authority, a clean block with **Destinatar** (authority name + verified email), **Subiect**, **Corp petiție** (the body, ready to paste).
 2. A `mailto:`-style summary (recipient, subject, body) they can drop into their mail client.
-3. Send through their connected Gmail, following "Email formatting" below, with explicit confirmation (per send, or a standing instruction for a recurring run) — and the petitioner data must be real. Send one email per call, sequentially; if a call's outcome is unclear, check Sent before sending again. Never resend blindly.
+3. Send through their connected Gmail, following "Email formatting" below, with explicit approval (per send; once for a set of petitions the user has seen in full, which covers those exact petitions and no others; or a standing instruction for a recurring run) — and the petitioner data must be real. Send one email per call, sequentially; if a call's outcome is unclear, check Sent before sending again. Never resend blindly.
 
 ### Step 7 — Record and report
 After the petitions for an issue were actually sent, call `mark_email_sent` once for that issue. Outside a standing instruction, ask the user first. It is rate-limited to once per IP per issue per hour, so don't retry in a loop. Report each petition's recipient and subject, and every registration number received (tied or untied).
