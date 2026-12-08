@@ -9,6 +9,13 @@ import { join } from 'node:path';
 import { environment } from './environments/environment';
 import { SITE_URL } from './app/constants/urls';
 import { GUIDE_ARTICLES } from './app/generated/guide-data';
+import {
+  buildIssueAgentFile,
+  buildIssueStopFile,
+  IssueAgentStopReason,
+  isIssueId,
+} from './app/agent/issue-agent-file';
+import { IssueDetailResponse, normalizeStatus } from './app/types/civica-api.types';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -178,6 +185,90 @@ app.get('/sitemap.xml', async (_req, res) => {
     res.setHeader('Retry-After', '600');
     res.status(503).send('Sitemap temporarily unavailable');
   }
+});
+
+// ============================================================================
+// Per-issue agent file
+// ============================================================================
+//
+// /issue/<id>.md is what the "Trimite cu asistentul AI" panel on an issue page
+// points an AI assistant to: the steps to send a petition for that issue, then
+// the issue's data. Plain text in every case, never the Angular page: an agent
+// that gets HTML here would act on the page instead of the steps.
+// ============================================================================
+
+const ISSUE_AGENT_FETCH_TIMEOUT_MS = 8000;
+
+function sendIssueAgentText(res: express.Response, status: number, id: string, body: string): void {
+  res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Content-Disposition', `inline; filename="${isIssueId(id) ? id : 'issue'}.md"`);
+  // The HTML page is the one search engines index; this copy is for agents.
+  res.setHeader('X-Robots-Tag', 'noindex');
+  // The issue's status decides between the steps and a stop, so never serve a
+  // stale copy: a resolved issue must stop taking petitions straight away.
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(status).send(body);
+}
+
+function sendIssueAgentStop(
+  res: express.Response,
+  status: number,
+  id: string,
+  reason: IssueAgentStopReason,
+): void {
+  sendIssueAgentText(res, status, id, buildIssueStopFile(id, reason));
+}
+
+app.get(/^\/issue\/([^/]+)\.md$/i, async (req, res) => {
+  const id = String(req.params[0] ?? '');
+  if (!isIssueId(id)) {
+    sendIssueAgentStop(res, 404, id, 'not-found');
+    return;
+  }
+
+  let issue: IssueDetailResponse;
+  try {
+    const response = await fetch(`${environment.apiUrl}/issues/${id}`, {
+      signal: AbortSignal.timeout(ISSUE_AGENT_FETCH_TIMEOUT_MS),
+    });
+    // Anonymous reads only see public issues; anything else is "not found" to us.
+    if (response.status === 404 || response.status === 403 || response.status === 401) {
+      sendIssueAgentStop(res, 404, id, 'not-found');
+      return;
+    }
+    if (!response.ok) {
+      throw new Error(`Issues API returned ${response.status}`);
+    }
+    issue = (await response.json()) as IssueDetailResponse;
+  } catch (error) {
+    console.error(`[issue-agent-file] Failed to load issue ${id}:`, error);
+    res.setHeader('Retry-After', '120');
+    sendIssueAgentStop(res, 503, id, 'unavailable');
+    return;
+  }
+
+  if (issue?.id?.toLowerCase() !== id.toLowerCase()) {
+    sendIssueAgentStop(res, 404, id, 'not-found');
+    return;
+  }
+
+  const status = normalizeStatus(issue.status);
+  if (status === 'Resolved') {
+    sendIssueAgentStop(res, 200, id, 'resolved');
+    return;
+  }
+  if (status !== 'Active') {
+    sendIssueAgentStop(res, 200, id, 'closed');
+    return;
+  }
+
+  if (!issue.authorities?.length) {
+    sendIssueAgentStop(res, 200, id, 'no-authorities');
+    return;
+  }
+
+  sendIssueAgentText(res, 200, id, buildIssueAgentFile({ ...issue, status }, new Date()));
 });
 
 /**

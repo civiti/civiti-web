@@ -63,6 +63,7 @@ src/app/generated/guide-data.ts
 src/app/generated/agent-playbook.ts
 src/app/generated/follow-ups-task.ts
 src/app/generated/civiti-skill.ts
+src/app/generated/issue-petition-template.ts
 
 # Built from SKILL.md by scripts/build-skill-zip.js
 public/skills/civiti-petitions/civiti-petitions.zip
