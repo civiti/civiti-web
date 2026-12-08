@@ -37,6 +37,11 @@ export interface SeoConfig {
   robots?: string;
   /** ISO 8601. Only emitted when `ogType` is `article`. */
   publishedTime?: string;
+  /**
+   * Absolute URL of a plain-text copy of the page meant for AI agents, emitted as
+   * `<link rel="alternate" type="text/markdown">`. Removed on pages without one.
+   */
+  markdownAlternate?: string;
 }
 
 const DEFAULTS = {
@@ -183,6 +188,7 @@ export class SeoService {
     }
 
     this.updateCanonicalUrl(url);
+    this.updateMarkdownAlternate(config.markdownAlternate);
   }
 
   private applyImage(image: SocialImage): void {
@@ -227,6 +233,23 @@ export class SeoService {
   private selfUrl(): string {
     const path = this.router.url.split(/[?#]/)[0];
     return path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path.replace(/\/+$/, '')}`;
+  }
+
+  /** At most one, and none on a page that has no agent copy. */
+  private updateMarkdownAlternate(url: string | undefined): void {
+    const selector = 'link[rel="alternate"][type="text/markdown"]';
+    let link = this.document.querySelector<HTMLLinkElement>(selector);
+    if (!url) {
+      link?.remove();
+      return;
+    }
+    if (!link) {
+      link = this.document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('type', 'text/markdown');
+      this.document.head.appendChild(link);
+    }
+    link.setAttribute('href', url);
   }
 
   /** Reuses the existing link so the document always has exactly one. */

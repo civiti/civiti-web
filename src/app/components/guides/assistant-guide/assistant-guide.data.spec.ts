@@ -147,7 +147,7 @@ describe('agent playbook', () => {
   it('offers weekly follow-ups only on request, and sends unattended only if allowed', () => {
     expect(AGENT_PLAYBOOK).toContain('The one exception is the weekly task in Part 4, and only if they say it may send on its own');
     expect(AGENT_PLAYBOOK).toContain('ask the person first, and skip this part if they say no');
-    expect(AGENT_PLAYBOOK).toContain(`runs the skill's Follow-up cycle on each issue`);
+    expect(AGENT_PLAYBOOK).toContain(`runs the skill's Follow-up cycle on each Active issue`);
     expect(AGENT_PLAYBOOK).toContain('If the installed skill has no "Follow-up cycle" section');
     expect(AGENT_PLAYBOOK).toContain('asks the person whether the task may send on its own or should only draft and report');
   });

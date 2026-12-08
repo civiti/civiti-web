@@ -341,6 +341,15 @@
               </button>
             }
 
+            <!-- Only Active issues: /issue/<id>.md serves the steps for those alone. -->
+            @if (issue.authorities && issue.authorities.length > 0 && (issue.status | isActive)) {
+              <button nz-button nzBlock class="agent-button"
+                      (click)="openAgentModal(issue)">
+                <span nz-icon nzType="robot" nzTheme="outline"></span>
+                <span>{{ agentButtonLabel }}</span>
+              </button>
+            }
+
             <button nz-button nzBlock class="vote-button"
                     [class.has-voted]="issue.hasVoted"
                     [disabled]="cannotVote(issue)"

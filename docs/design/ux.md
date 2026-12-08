@@ -286,3 +286,16 @@ An agent that cannot create scheduled tasks still prepares the task for the pers
 Claude facts on the page come from Anthropic's help article (plans, the Scheduled page, the manual form). Where Anthropic's pages disagree, such as where runs happen, the page says only what holds either way
 public/skills/civiti-petitions/SKILL.md is the tracked copy of the skill; it ships with an empty Petitioner profile, and the build refuses a filled one
 Copy calls it "skill-ul", the word the apps' Skills menu uses
+The task follows the issues the person reported and the issues others reported that they petitioned about, found in Gmail Sent by their civiti.ro/issue/ link. On an issue someone else reported, it writes only to the authorities the person already petitioned, and only as drafts, even in send mode: one old email from the site's dialog is not a request to follow that issue. Emails to an address not on Civiti's list stay drafts too
+
+🤖 Send with an AI Assistant (issue page)
+
+A secondary button, "Trimite cu asistentul AI", under "Trimite email autorităților" in the action panel, for Active issues with at least one authority. It opens a panel with one line to copy into any AI assistant, what the assistant will do, a link to the setup guide, and "Am trimis"
+The line contains no issue text, only the issue's agent file: https://civiti.ro/issue/<id>.md. The web server builds that file per request from the issues API (src/server.ts, src/app/agent/issue-agent-file.ts): the steps from src/content/agent/issue-petition.md, then the issue's data as JSON
+Issue text is written by citizens, so it stays out of the frontmatter, headings and steps. In the JSON, backticks and angle brackets are \u escapes, so no value can close the code fence or imitate a tag
+Authorities from Civiti's list are marked verified; one the reporter typed in is unverified, and the agent asks before writing to it
+Works without setup: the agent uses the installed skill, or reads it from its URL for the conversation. The Civiti connector is optional; without it the data in the file is enough
+One approval sends every petition the person was shown; a change means showing that petition again. The skill says the same, so the rule holds with old copies of the skill too
+Counting: the agent calls mark_email_sent once when it has the Civiti tools. If it can't, or the call fails, it tells the person to press "Am trimis" in the panel. The server limits that tool per connection IP, which a hosted connector may share between people
+The file is plain text with noindex and no-store: a resolved issue stops taking petitions at once, and only the HTML page is indexed. A resolved or closed issue, one with no authorities, an unknown id or a backend failure each gets a short plain-text "stop" with the reason, never the Angular page
+Issue pages list the file in their head as link rel="alternate" type="text/markdown", so an agent browsing civiti.ro finds it without the button
