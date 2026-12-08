@@ -21,6 +21,8 @@ import { selectIsAdmin, selectIsAuthInitialized, selectAuthUser, selectIsAuthent
 import { IssueDetailResponse, isPubliclyViewableStatus, normalizeStatus } from '../../types/civica-api.types';
 import { isOwnerEditableStatus } from '../issue-creation/issue-field.constants';
 import { EmailModalComponent } from './email-modal.component';
+import { AgentSendModalComponent, AgentSendModalData } from './agent-send-modal.component';
+import { AGENT_PANEL_TITLE, issueAgentFileUrl } from '../../agent/issue-agent-file';
 import { GoogleMap, MapMarker, MapInfoWindow } from '@angular/google-maps';
 import { GoogleMapsConfigService } from '../../services/google-maps-config.service';
 import { StatusTextPipe, StatusTonePipe, IsActivePipe, IsResolvedPipe, IsTerminalStatePipe, IsOwnerEditablePipe } from '../../pipes/status.pipe';
@@ -252,6 +254,7 @@ export class IssueDetailComponent implements OnInit, OnDestroy, AfterViewInit {
                     ogUrl: `${SITE_URL}/issue/${issue.id}`,
                     ogType: 'article',
                     publishedTime: issue.createdAt,
+                    markdownAlternate: issueAgentFileUrl(issue.id),
                 });
             });
 
@@ -384,6 +387,33 @@ export class IssueDetailComponent implements OnInit, OnDestroy, AfterViewInit {
         modalRef.afterClose.pipe(
             take(1)
         ).subscribe((result: boolean) => {
+            if (result) {
+                this._store.dispatch(IssueActions.loadIssue({ id: issue.id }));
+            }
+        });
+    }
+
+    /** The agent file tells people to press this button by name, so both read the same constant. */
+    readonly agentButtonLabel = AGENT_PANEL_TITLE;
+
+    /** The "Trimite cu asistentul AI" panel: a line to paste into an AI assistant. */
+    openAgentModal(issue: IssueDetailResponse): void {
+        const modalRef = this._modal.create<AgentSendModalComponent, AgentSendModalData, boolean>({
+            nzTitle: AGENT_PANEL_TITLE,
+            nzContent: AgentSendModalComponent,
+            nzData: { issue },
+            nzWidth: 600,
+            nzMaskClosable: true,
+            nzFooter: [
+                {
+                    label: 'Închide',
+                    onClick: () => modalRef.close(false)
+                }
+            ]
+        });
+
+        // "Am trimis" closes with true: refresh so the new count shows.
+        modalRef.afterClose.pipe(take(1)).subscribe(result => {
             if (result) {
                 this._store.dispatch(IssueActions.loadIssue({ id: issue.id }));
             }

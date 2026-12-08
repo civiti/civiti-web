@@ -1,0 +1,53 @@
+<div class="agent-modal">
+  <p class="intro">
+    Asistentul tău AI scrie câte o petiție pentru fiecare autoritate și, cu acordul tău, le trimite din
+    contul tău de email. Copiază mesajul și lipește-l într-o conversație nouă cu asistentul.
+  </p>
+
+  <div class="copy">
+    <app-copy-button [text]="prompt" label="Copiază mesajul" copiedLabel="Lipește-l în asistent" tone="c-btn--signal" />
+    <p class="copy-line">
+      <span class="c-small c-muted">Butonul copiază mesajul:</span>
+      <span class="line">{{ promptStart }}<a class="c-link" [href]="fileUrl" target="_blank" rel="noopener">{{ fileUrl }}</a>{{ promptEnd }}</span>
+    </p>
+  </div>
+
+  <section aria-labelledby="agent-steps-title">
+    <h3 class="section-title" id="agent-steps-title">Ce face asistentul</h3>
+    <ul class="points">
+      <li>
+        <span nz-icon nzType="file-text" nzTheme="outline" aria-hidden="true"></span>
+        <p>Scrie petițiile pe baza datelor problemei, cu numele și adresa ta.</p>
+      </li>
+      <li>
+        <span nz-icon nzType="check-circle" nzTheme="outline" aria-hidden="true"></span>
+        <p>Ți le arată pe toate și le trimite numai după ce îi spui că sunt bune.</p>
+      </li>
+      <li>
+        <span nz-icon nzType="mail" nzTheme="outline" aria-hidden="true"></span>
+        <p>Le trimite din Gmail, dacă are acces la el (în Claude, de exemplu, prin conectorul Gmail). Altfel, îți dă textul de copiat.</p>
+      </li>
+    </ul>
+  </section>
+
+  <p class="setup">
+    <span nz-icon nzType="robot" nzTheme="outline" aria-hidden="true"></span>
+    <span>
+      Nu trebuie să configurezi nimic înainte. Dacă îți configurezi asistentul o dată, îți ține minte datele
+      și poate urmări săptămânal răspunsurile autorităților:
+      <a class="c-link" routerLink="/ghid/asistent-ai">Conectează Civiti la asistentul tău AI</a>
+    </span>
+  </p>
+
+  <section class="count" aria-labelledby="agent-count-title">
+    <h3 class="section-title" id="agent-count-title">După trimitere</h3>
+    <p>
+      La final, asistentul îți spune dacă trimiterea a fost numărată pe Civiti. Dacă nu, apasă „{{ sentLabel }}”
+      și o numărăm noi.
+    </p>
+    <button nz-button type="button" (click)="confirmSent()">
+      <span nz-icon nzType="check" nzTheme="outline"></span>
+      <span>{{ sentLabel }}</span>
+    </button>
+  </section>
+</div>
