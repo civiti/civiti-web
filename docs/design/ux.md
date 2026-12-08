@@ -286,7 +286,7 @@ An agent that cannot create scheduled tasks still prepares the task for the pers
 Claude facts on the page come from Anthropic's help article (plans, the Scheduled page, the manual form). Where Anthropic's pages disagree, such as where runs happen, the page says only what holds either way
 public/skills/civiti-petitions/SKILL.md is the tracked copy of the skill; it ships with an empty Petitioner profile, and the build refuses a filled one
 Copy calls it "skill-ul", the word the apps' Skills menu uses
-The task follows the issues the person reported and the issues others reported that they petitioned about, found in Gmail Sent by their civiti.ro/issue/ link. On an issue someone else reported, it writes only to the authorities the person already petitioned
+The task follows the issues the person reported and the issues others reported that they petitioned about, found in Gmail Sent by their civiti.ro/issue/ link. On an issue someone else reported, it writes only to the authorities the person already petitioned, and only as drafts, even in send mode: one old email from the site's dialog is not a request to follow that issue. Emails to an address not on Civiti's list stay drafts too
 
 🤖 Send with an AI Assistant (issue page)
 

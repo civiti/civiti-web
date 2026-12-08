@@ -81,7 +81,7 @@ describe('follow-ups task file', () => {
   });
 
   it('drafts by default and sends only on an explicit choice', () => {
-    expect(FOLLOW_UPS_TASK).toContain('The task sends email on its own only if the person says so in this conversation. Otherwise it saves Gmail drafts and sends nothing.');
+    expect(FOLLOW_UPS_TASK).toContain('The task sends email on its own only if the person chooses send in answer to section 2\'s first question. Otherwise it saves Gmail drafts and sends nothing.');
     expect(FOLLOW_UPS_TASK).toContain('Recommend drafts to start with. Use send only if they choose it explicitly, and offer it only if you have a Gmail tool that sends.');
     expect(FOLLOW_UPS_TASK).toContain(`After "Sending mode:", write the chosen mode and keep only that mode's line.`);
     expect(task).toContain('drafts: save every email as a Gmail draft and never send it');
@@ -91,8 +91,8 @@ describe('follow-ups task file', () => {
   // An issue may already have been petitioned on paper or from another address,
   // which this Gmail cannot show: a first petition never goes out unread.
   it('leaves every first petition as a draft, even in send mode', () => {
-    expect(FOLLOW_UPS_TASK).toContain('Even then, a first petition to an authority about an issue is always saved as a draft, for the person to send.');
-    expect(task).toContain('Save as a Gmail draft every email in drafts mode, and every first petition to an authority in either mode.');
+    expect(FOLLOW_UPS_TASK).toContain('Even then, these are always saved as drafts, for the person to send: a first petition to an authority about an issue,');
+    expect(task).toContain('Save as a Gmail draft every email in drafts mode, and in either mode every first petition to an authority,');
     expect(guideText).toContain('Chiar și la trimiterea directă, prima petiție către o autoritate rămâne ciornă');
   });
 
@@ -161,7 +161,7 @@ describe('follow-ups task file', () => {
 
   // Part 3 of the setup leaves its petition in the chat, where the task cannot see it.
   it('asks for the setup petition to be sent before the first run', () => {
-    expect(FOLLOW_UPS_TASK).toContain('if a petition drafted in this conversation is not sent yet, to send it before the first run');
+    expect(FOLLOW_UPS_TASK).toContain('if a petition from this conversation was given to them to copy and is not sent yet, to send it before the first run');
   });
 
   // A run that fails every week must not look like a quiet week.

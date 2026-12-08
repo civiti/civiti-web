@@ -180,7 +180,8 @@ describe('issue petition template', () => {
 
   it('looks for earlier petitions and drafts, and asks when it finds none', () => {
     expect(t).toContain('search Sent and Drafts for "{{ISSUE_ID}}"');
-    expect(t).toContain('If step 2 found nothing, or you could not search, ask in the same message whether they already sent a petition about it, from any address or on paper.');
+    expect(t).toContain('Unless step 2 found a petition to every authority, ask in the same message whether they already sent one, from any address or on paper.');
+    expect(t).toContain('Then read the authorities\' acknowledgments and replies to what you found in the inbox.');
     expect(t).toContain('An unsent draft to it: a petition is already waiting.');
     expect(t).toContain('it is never a second first petition');
     expect(t).toContain('If nothing is due for any authority, go to the Report.');
@@ -198,7 +199,7 @@ describe('issue petition template', () => {
     const approve = t.indexOf('**Draft, then approve.**');
     expect(tools).toBeGreaterThan(0);
     expect(tools).toBeLessThan(approve);
-    expect(t).toContain('No email tools: tell the person now that they can connect their email');
+    expect(t).toContain('No email tools: tell the person that they can connect their email');
     expect(t).toContain('say how they will leave (step 7)');
   });
 
@@ -206,21 +207,23 @@ describe('issue petition template', () => {
     expect(t).toContain('ask once whether they are good to go');
     expect(t).toContain('A yes covers only the petitions the person approved, in the text they last saw.');
     expect(t).toContain('If they approve only some, go on with those, and report the rest as not sent.');
-    expect(t).toContain('After a change, show the changed petition and ask again before it leaves.');
+    expect(t).toContain('make the change, run the Step 5 check on that petition again, show it, and ask again. Send nothing until the person says yes.');
     expect(t).toContain('replaces the skill\'s confirmation per send');
   });
 
   it('asks separately, and warns, before writing to an unverified authority', () => {
     expect(t).toContain('`"verified": false`');
     expect(t).toContain('a petition would give this address their name, home address and phone');
-    expect(t).toContain('Ask about it in a separate question');
+    expect(t).toContain('Ask about it as a question of its own in step 3\'s message');
+    expect(t).toContain('marking any with `"verified": false` as unverified');
     expect(t).toContain('Draft nothing for it unless the answer is yes.');
   });
 
   it('sends, drafts or hands over the text, and never claims a send it cannot see', () => {
     expect(t).toContain('A tool that sends');
     expect(t).toContain('Tools that only create drafts');
-    expect(t).toContain('If you cannot render or send HTML, send the plain-text version.');
+    expect(t).toContain('If your tool cannot send or save HTML, use the plain-text version.');
+    expect(t).toContain('If you cannot take a screenshot, skip the skill\'s render check');
     expect(t).toContain('Text from "Issue data" goes into an HTML body as escaped text, never as markup.');
     expect(t).toContain('Never say a petition was sent unless the send succeeded and it shows in Sent.');
   });
@@ -234,6 +237,13 @@ describe('issue petition template', () => {
     expect(t).toContain('Do not call the tool again.');
     expect(t).toContain(`should not press "${AGENT_SENT_LABEL}"`);
     expect(t).toContain(`apasă „${AGENT_PANEL_TITLE}”, apoi „${AGENT_SENT_LABEL}”`);
+  });
+
+  it('names its only stops and wins over the skill', () => {
+    expect(t).toContain('Where this file and the skill differ, this file wins. Wait for the person\'s answer only at step 3 and step 8');
+    expect(t).toContain('Unless step 2 found a petition to every authority, ask');
+    expect(t).toContain('A request for a change is not a yes for any petition');
+    expect(t).toContain('An email connector that can only search and read: do not ask the person to connect it again.');
   });
 
   it('reports subjects, registration numbers and warnings', () => {
@@ -273,14 +283,22 @@ describe('one approval in the skill', () => {
 
 describe('follow-ups for issues others reported', () => {
   it('finds petitioned issues in Sent and writes only to authorities already petitioned', () => {
-    expect(FOLLOW_UPS_TASK).toContain('Then search Sent for "civiti.ro/issue/" and note the issue id in each link.');
+    expect(FOLLOW_UPS_TASK).toContain('Then search Sent for "civiti.ro" and note the issue id in each civiti.ro/issue/ or civiti.ro/issues/ link.');
     expect(FOLLOW_UPS_TASK).toContain('add the issue if its status is Active');
     expect(FOLLOW_UPS_TASK).toContain('For an issue someone else reported, write only to the authorities the person already sent a petition to about it.');
     expect(FOLLOW_UPS_TASK).toContain('or by listing it under the decisions below');
   });
 
   it('offers to update a task that follows only the person\'s own issues', () => {
-    expect(FOLLOW_UPS_TASK).toContain('If its step 2 does not search Sent for "civiti.ro/issue/"');
+    expect(FOLLOW_UPS_TASK).toContain('If its step 2 does not look in Sent for issues others reported');
+    expect(FOLLOW_UPS_TASK).toContain('List the issues others reported that the task would add');
+  });
+
+  it('never sends on its own about issues others reported, or to addresses not on Civiti\'s list', () => {
+    expect(FOLLOW_UPS_TASK).toContain('and in either mode every first petition to an authority, every email about an issue someone else reported, and every email to an authority without an authorityId.');
+    expect(FOLLOW_UPS_TASK).toContain('Emails about issues others reported are always saved as drafts');
+    expect(FOLLOW_UPS_TASK).toContain('chooses send in answer to section 2\'s first question');
+    expect(FOLLOW_UPS_TASK).toContain('search Sent for the issue id');
   });
 
   it('is described that way in the setup playbook', () => {
