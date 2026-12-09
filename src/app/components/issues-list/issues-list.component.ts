@@ -27,6 +27,8 @@ import { DaysSincePipe } from '../../pipes/date.pipe';
 import { RoPluralPipe } from '../../pipes/plural.pipe';
 import { ViewSwitcherComponent, ViewMode } from '../shared/view-switcher/view-switcher.component';
 import { IssuesMapComponent } from '../issues-map/issues-map.component';
+import { CopyButtonComponent } from '../guides/assistant-guide/copy-button/copy-button.component';
+import { CAPABILITIES_SLUG, ISSUES_PROMPT } from '../guides/assistant-guide/assistant-guide.data';
 
 @Component({
   selector: 'app-issues-list',
@@ -50,6 +52,7 @@ import { IssuesMapComponent } from '../issues-map/issues-map.component';
     RoPluralPipe,
     ViewSwitcherComponent,
     IssuesMapComponent,
+    CopyButtonComponent,
   ],
   templateUrl: './issues-list.component.html',
   styleUrl: './issues-list.component.scss'
@@ -85,6 +88,10 @@ export class IssuesListComponent implements OnInit {
 
   /** Placeholder cards shown while a page of issues loads. */
   readonly skeletons = [1, 2, 3, 4, 5, 6];
+
+  /** The line the head's AI entry copies, and the guide that explains it. */
+  readonly assistantPrompt = ISSUES_PROMPT;
+  readonly assistantGuideLink = ['/ghid', CAPABILITIES_SLUG];
 
   // Filter state
   selectedDistrict: string | null = null;

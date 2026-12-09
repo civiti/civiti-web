@@ -22,6 +22,13 @@
             </span>
           }
         </p>
+        <!-- A quiet way in for AI assistants: one line, never louder than the count above.
+             The copied message sends the agent to the playbook's Part 5. -->
+        <div class="ai-line">
+          <span><span nz-icon nzType="robot" nzTheme="outline" aria-hidden="true"></span> Întreabă asistentul tău AI despre problemele de pe Civiti</span>
+          <app-copy-button [text]="assistantPrompt" label="Copiază mesajul" copiedLabel="Lipește-l în asistent" tone="c-btn--ghost c-btn--sm" />
+          <a class="c-link" [routerLink]="assistantGuideLink">Ce poate face</a>
+        </div>
       </div>
       <div class="head-actions">
         <button type="button" class="c-btn c-btn--signal" (click)="promptToCreateIssue()">
