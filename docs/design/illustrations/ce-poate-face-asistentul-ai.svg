@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#F5F4F1"/>
+      <stop offset="1" stop-color="#E9E8E5"/>
+    </radialGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#14213D" flood-opacity="0.12"/>
+    </filter>
+    <!-- Map pin, tip at the origin -->
+    <path id="pin" d="M0 0c0 0-15-15-15-26a15 15 0 0 1 30 0c0 11-15 26-15 26z"/>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)"/>
+
+  <!-- Three issue cards: a pin, a title line and a shorter line -->
+  <g filter="url(#shadow)">
+    <rect x="86" y="132" width="300" height="76" rx="14" fill="#FFFFFF"/>
+    <rect x="86" y="226" width="300" height="76" rx="14" fill="#FFFFFF" stroke="#F5A01A" stroke-width="5"/>
+    <rect x="86" y="320" width="300" height="76" rx="14" fill="#FFFFFF"/>
+  </g>
+  <g fill="#15203D">
+    <use href="#pin" x="126" y="190"/>
+    <use href="#pin" x="126" y="284"/>
+    <use href="#pin" x="126" y="378"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="126" cy="164" r="6"/>
+    <circle cx="126" cy="258" r="6"/>
+    <circle cx="126" cy="352" r="6"/>
+  </g>
+  <g fill="#E6E3DC">
+    <rect x="160" y="154" width="190" height="12" rx="6"/>
+    <rect x="160" y="178" width="120" height="10" rx="5"/>
+    <rect x="160" y="342" width="190" height="12" rx="6"/>
+    <rect x="160" y="366" width="120" height="10" rx="5"/>
+  </g>
+  <!-- The card the assistant is talking about -->
+  <rect x="160" y="248" width="190" height="12" rx="6" fill="#F5A01A"/>
+  <rect x="160" y="272" width="120" height="10" rx="5" fill="#F7C46E"/>
+
+  <!-- Speech bubble with a question -->
+  <g filter="url(#shadow)">
+    <circle cx="452" cy="112" r="54" fill="#FFFFFF"/>
+    <path d="M486 146l38 20-50-4z" fill="#FFFFFF"/>
+  </g>
+  <path d="M436 100a16 16 0 1 1 24 14c-6 3-8 7-8 14" fill="none" stroke="#F5A01A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="452" cy="146" r="6" fill="#F5A01A"/>
+
+  <!-- Robot -->
+  <g fill="#15203D">
+    <rect x="579" y="44" width="10" height="40" rx="3"/>
+    <rect x="514" y="98" width="24" height="18" rx="8"/>
+    <rect x="630" y="98" width="24" height="18" rx="8"/>
+    <rect x="530" y="76" width="108" height="98" rx="26"/>
+    <rect x="540" y="186" width="96" height="152" rx="26"/>
+    <rect x="552" y="320" width="28" height="104" rx="6"/>
+    <rect x="598" y="320" width="28" height="104" rx="6"/>
+    <ellipse cx="560" cy="428" rx="40" ry="14"/>
+    <ellipse cx="616" cy="428" rx="40" ry="14"/>
+    <!-- arm pointing at the highlighted card -->
+    <path d="M552 214c-40 10-74 28-110 46" fill="none" stroke="#15203D" stroke-width="22" stroke-linecap="round"/>
+    <!-- other arm -->
+    <path d="M630 214c22 14 34 36 36 62" fill="none" stroke="#15203D" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <circle cx="584" cy="38" r="13" fill="#F5A01A"/>
+  <g fill="#FFFFFF">
+    <circle cx="563" cy="124" r="13"/>
+    <circle cx="606" cy="124" r="13"/>
+  </g>
+</svg>

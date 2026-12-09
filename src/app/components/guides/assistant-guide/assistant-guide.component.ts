@@ -6,6 +6,7 @@ import { SeoService } from '../../../services/seo.service';
 import { guideSocialCard } from '../guide-social-card';
 import {
   AGENT_PROMPT,
+  CAPABILITIES_SLUG,
   CLIENTS,
   GUIDE_SLUG,
   HOW_IT_WORKS,
@@ -49,6 +50,7 @@ export class AssistantGuideComponent implements OnInit {
   readonly safety = SAFETY_POINTS;
   readonly troubleshooting = TROUBLESHOOTING;
   readonly referenceUrl = SERVER_REFERENCE_URL;
+  readonly capabilitiesGuideLink = ['/ghid', CAPABILITIES_SLUG];
 
   ngOnInit(): void {
     this.seo.updateMetaTags({
