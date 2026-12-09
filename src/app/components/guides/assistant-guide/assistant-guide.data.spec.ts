@@ -88,16 +88,16 @@ describe('issues line', () => {
     expect(AGENT_PLAYBOOK).toContain('search Sent and Drafts for each issue\'s id');
     expect(AGENT_PLAYBOOK).toContain('that approval covers those exact drafts and no others. A request for a change is not an approval');
     expect(AGENT_PLAYBOOK).toContain('show them in rounds of at most 10, keeping each issue\'s drafts together, and finish one round before drafting the next');
-    expect(AGENT_PLAYBOOK).toContain('A request for a change is not an approval for any draft');
-    expect(AGENT_PLAYBOOK).toContain('Ask about votes and comments in a separate message, never together with drafts.');
+    expect(AGENT_PLAYBOOK).toContain('A request for a change is not an approval for any draft: make the change, show the changed draft, name every draft the next yes will cover');
+    expect(AGENT_PLAYBOOK).toContain('Do not offer votes or comments in Part 3');
     expect(AGENT_PLAYBOOK).toContain('If the person already picked the issues, use those.');
   });
 
   // Found by a cold read: in a batch, a warning about one address is easy to approve unread.
   it('asks about each address the reporter typed in before drafting for it', () => {
     const part3 = AGENT_PLAYBOOK.slice(AGENT_PLAYBOOK.indexOf('## Part 3.'), AGENT_PLAYBOOK.indexOf('## Part 4.'));
-    expect(part3).toContain('An authority with no `authorityId` was typed in by whoever reported the issue');
-    expect(part3).toContain('Ask about each one as a question of its own');
+    expect(part3).toContain('An authority with no `authorityId`, or with no match in `list_authorities`, was typed in by whoever reported the issue');
+    expect(part3).toContain('Ask about each one as a separate question in that message');
     expect(part3).toContain('Draft nothing for it unless they say yes.');
   });
 
@@ -109,6 +109,8 @@ describe('issues line', () => {
     expect(AGENT_PLAYBOOK).toContain(`If it answers \`ok: true\`, tell the person not to press "Am trimis"`);
     expect(AGENT_PLAYBOOK).toContain(`press "${AGENT_PANEL_TITLE}", then "Am trimis", once`);
     expect(AGENT_PLAYBOOK).toContain('Counting a sent petition with `mark_email_sent` follows Part 3 step 5 instead.');
+    // The button and the call add to the same counter.
+    expect(AGENT_PLAYBOOK).toContain('Once you have told the person to press "Am trimis" for an issue, never call `mark_email_sent` for it.');
   });
 
   it('wins over the skill on when to stop and ask', () => {
@@ -116,7 +118,7 @@ describe('issues line', () => {
     // Every stop in Part 3 is named, so an agent neither stalls nor skips one.
     const part3 = AGENT_PLAYBOOK.slice(AGENT_PLAYBOOK.indexOf('## Part 3.'), AGENT_PLAYBOOK.indexOf('## Part 4.'));
     expect(part3).toContain('when step 1 asks which issues to use or to confirm a list');
-    expect(part3).toContain('at step 3, once per round');
+    expect(part3).toContain('at step 3, once per round and again after each change');
     expect(part3).not.toMatch(/ask (them|the person) once before/i);
   });
 
@@ -128,9 +130,10 @@ describe('issues line', () => {
   });
 
   it('reports only when Part 1 fails or after Part 3', () => {
-    expect(AGENT_PLAYBOOK).toContain('When the person asked about issues (Part 5), give this report only when Part 1 cannot finish or you ask for the restart, and after Part 3 and the offer that follows it.');
+    expect(AGENT_PLAYBOOK).toContain('When the person asked about issues (Part 5), give this report only when Part 1 cannot finish or you ask for the restart, and after Part 3, once the person has answered the offer');
     expect(AGENT_PLAYBOOK).toContain('Petiții: <pentru fiecare problemă și autoritate:');
-    expect(AGENT_PLAYBOOK).toContain('Contorul Civiti: <actualizat|');
+    expect(AGENT_PLAYBOOK).toContain('nescrisă: motivul');
+    expect(AGENT_PLAYBOOK).toContain('Contorul Civiti: <pentru fiecare problemă: actualizat|');
   });
 });
 
