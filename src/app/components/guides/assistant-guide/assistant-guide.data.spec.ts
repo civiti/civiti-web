@@ -104,7 +104,8 @@ describe('issues line', () => {
   // Found by a cold read: petitions sent before, or a second press of "Am trimis", counted twice.
   it('counts only this conversation\'s petitions, once per issue, with the button as fallback', () => {
     expect(AGENT_PLAYBOOK).toContain('Count only petitions approved in this conversation and sent');
-    expect(AGENT_PLAYBOOK).toContain('then call it once for each issue with such a petition, and never twice for the same issue');
+    expect(AGENT_PLAYBOOK).toContain('Step 3\'s yes covers counting them, so do not ask again: call `mark_email_sent` once for each issue with such a petition, and never twice for the same issue, also across rounds.');
+    expect(AGENT_PLAYBOOK).toContain('you will add them to each issue\'s count of emails sent on Civiti');
     expect(AGENT_PLAYBOOK).toContain(`If it answers \`ok: true\`, tell the person not to press "Am trimis"`);
     expect(AGENT_PLAYBOOK).toContain(`press "${AGENT_PANEL_TITLE}", then "Am trimis", once`);
     expect(AGENT_PLAYBOOK).toContain('Counting a sent petition with `mark_email_sent` follows Part 3 step 5 instead.');
@@ -112,6 +113,11 @@ describe('issues line', () => {
 
   it('wins over the skill on when to stop and ask', () => {
     expect(AGENT_PLAYBOOK).toContain('Where this part and the skill differ, this part wins.');
+    // Every stop in Part 3 is named, so an agent neither stalls nor skips one.
+    const part3 = AGENT_PLAYBOOK.slice(AGENT_PLAYBOOK.indexOf('## Part 3.'), AGENT_PLAYBOOK.indexOf('## Part 4.'));
+    expect(part3).toContain('when step 1 asks which issues to use or to confirm a list');
+    expect(part3).toContain('at step 3, once per round');
+    expect(part3).not.toMatch(/ask (them|the person) once before/i);
   });
 
   it('skips setup-only steps in the issues flow, and offers a way without the connector', () => {
@@ -122,7 +128,7 @@ describe('issues line', () => {
   });
 
   it('reports only when Part 1 fails or after Part 3', () => {
-    expect(AGENT_PLAYBOOK).toContain('When the person asked about issues (Part 5), give this report only when Part 1 cannot finish, and after Part 3 and the offer that follows it.');
+    expect(AGENT_PLAYBOOK).toContain('When the person asked about issues (Part 5), give this report only when Part 1 cannot finish or you ask for the restart, and after Part 3 and the offer that follows it.');
     expect(AGENT_PLAYBOOK).toContain('Petiții: <pentru fiecare problemă și autoritate:');
     expect(AGENT_PLAYBOOK).toContain('Contorul Civiti: <actualizat|');
   });
