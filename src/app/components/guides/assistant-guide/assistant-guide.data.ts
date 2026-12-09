@@ -33,6 +33,20 @@ export const SERVER_REFERENCE_URL = 'https://github.com/civiti/civiti-server/blo
  */
 export const AGENT_PROMPT = `Configurează Civiti pentru mine. Citește integral ${PLAYBOOK_URL} și urmează pașii.`;
 
+/**
+ * The second way into the same playbook, copied from the issues list: the person
+ * wants to ask about issues, not to set up petitions. The playbook's "How to run"
+ * quotes this wording to tell the two apart and sends the agent to its Part 5.
+ * The same rule applies: nothing may follow the URL directly.
+ */
+export const ISSUES_PROMPT = `Conectează-te la Civiti și spune-mi ce probleme sunt active. Citește integral ${PLAYBOOK_URL} și urmează pașii.`;
+
+/**
+ * The people's guide to what a connected assistant can do with Civiti: an ordinary
+ * markdown guide in src/content/guides, linked from the issues list.
+ */
+export const CAPABILITIES_SLUG = 'ce-poate-face-asistentul-ai';
+
 /** Values of `.c-status`'s data-tone: verified, partly working, not tested. */
 export type ClientTone = 'resolved' | 'pending' | 'neutral';
 
