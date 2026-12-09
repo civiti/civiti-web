@@ -41,10 +41,10 @@ Cu contul tău conectat, îl poți întreba și despre tine: „Ce s-a mai înt�
 Alegi problemele care te privesc, iar asistentul:
 
 1. caută în Gmail, dacă are acces la el, petițiile pe care le-ai trimis deja pentru ele, ca să nu trimiți de două ori aceeași petiție;
-2. scrie câte o petiție formală pentru fiecare autoritate, cu skill-ul civiti-petitions, pe baza datelor problemei și cu numele și adresa ta, obligatorii în orice petiție;
+2. scrie câte o petiție formală pentru fiecare autoritate, cu skill-ul civiti-petitions, pe baza datelor problemei și cu numele și adresa ta, obligatorii în orice petiție. Dacă o adresă de email a fost scrisă de cine a raportat problema, nu de pe lista de autorități a Civiti, te întreabă înainte să-i scrie;
 3. ți le arată pe toate, cu destinatarul, subiectul și textul, iar tu le poți aproba deodată, după ce le-ai citit;
 4. le trimite din Gmail, dacă are acces la el, sau îți dă textul de copiat;
-5. după ce îi spui că sunt trimise, le numără pe Civiti, ca pe pagina fiecărei probleme să crească numărul de emailuri trimise.
+5. cu acordul tău, le numără pe Civiti, ca pe pagina fiecărei probleme să crească numărul de emailuri trimise. Dacă nu reușește, îți spune ce buton să apeși.
 
 Dacă iese o listă lungă, ți le arată pe rând, câte cel mult zece. Petițiile pleacă din contul tău de email, nu de pe Civiti, iar răspunsurile autorităților vin tot la tine.
 
