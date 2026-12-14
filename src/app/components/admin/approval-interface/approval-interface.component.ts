@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { forkJoin, map, Observable, of, switchMap } from 'rxjs';
 
 // NG-ZORRO imports
 import { NzButtonModule } from 'ng-zorro-antd/button';
@@ -134,12 +135,11 @@ export class ApprovalInterfaceComponent implements OnInit {
     this.isLoading = true;
 
     // Load pending issues
-    this.apiService.getPendingIssues()
+    this.fetchWholeQueue()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (response) => {
-          // Convert API response to component format
-          this.pendingIssues = response.items;
+        next: (items) => {
+          this.pendingIssues = items;
           this.clampPageIndex();
           console.log('[ADMIN] Loaded pending issues:', this.pendingIssues.length);
 
@@ -175,6 +175,39 @@ export class ApprovalInterfaceComponent implements OnInit {
           this.isLoading = false;
         }
       });
+  }
+
+  /**
+   * Loads every pending report, not just the server's first page. The endpoint pages at 20 by
+   * default, so a longer queue used to drop whatever sorted last. Ordering by last change puts an
+   * edited report at the top: it keeps its original creation date, and sorted by that it would
+   * land at the bottom of the queue.
+   */
+  private fetchWholeQueue(): Observable<AdminIssueListItem[]> {
+    const query = { pageSize: 100, sortBy: 'updatedAt', sortDescending: true };
+
+    return this.apiService.getPendingIssues({ ...query, page: 1 }).pipe(
+      switchMap(first => {
+        if (first.totalPages <= 1) {
+          return of(first.items);
+        }
+        const rest = Array.from({ length: first.totalPages - 1 }, (_, i) =>
+          this.apiService.getPendingIssues({ ...query, page: i + 2 }));
+        return forkJoin(rest).pipe(
+          map(pages => {
+            // A decision taken elsewhere between page reads can shift a report across a page
+            // boundary, so keep the first copy of each one.
+            const byId = new Map<string, AdminIssueListItem>();
+            for (const item of [first, ...pages].flatMap(page => page.items)) {
+              if (!byId.has(item.id)) {
+                byId.set(item.id, item);
+              }
+            }
+            return [...byId.values()];
+          })
+        );
+      })
+    );
   }
 
   refreshData(): void {

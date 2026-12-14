@@ -140,3 +140,36 @@ describe('ApprovalInterfaceComponent: request changes', () => {
     expect(message.error).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('ApprovalInterfaceComponent: loading the queue', () => {
+  let api: jasmine.SpyObj<ApiService>;
+
+  beforeEach(async () => {
+    api = jasmine.createSpyObj<ApiService>('ApiService', ['getPendingIssues', 'getAdminStatistics']);
+    api.getAdminStatistics.and.returnValue(of({ pendingReview: 3 } as AdminStatisticsResponse));
+
+    await TestBed.configureTestingModule({
+      imports: [ApprovalInterfaceComponent],
+      providers: [
+        provideRouter([]),
+        provideNoopAnimations(),
+        ngZorroIcons,
+        { provide: ApiService, useValue: api },
+        { provide: NzMessageService, useValue: jasmine.createSpyObj<NzMessageService>('NzMessageService', ['success', 'error', 'warning', 'info']) }
+      ]
+    }).compileComponents();
+  });
+
+  it('reads every page, newest change first, and keeps one copy of a report seen twice', () => {
+    api.getPendingIssues.and.callFake(params => of(params?.page === 1
+      ? { items: [pendingIssue('a'), pendingIssue('b')], totalItems: 3, page: 1, pageSize: 2, totalPages: 2 }
+      : { items: [pendingIssue('b'), pendingIssue('c')], totalItems: 3, page: 2, pageSize: 2, totalPages: 2 }));
+
+    const fixture = TestBed.createComponent(ApprovalInterfaceComponent);
+    fixture.detectChanges();
+
+    expect(api.getPendingIssues).toHaveBeenCalledTimes(2);
+    expect(api.getPendingIssues).toHaveBeenCalledWith(jasmine.objectContaining({ page: 2, sortBy: 'updatedAt', sortDescending: true }));
+    expect(fixture.componentInstance.pendingIssues.map(i => i.id)).toEqual(['a', 'b', 'c']);
+  });
+});
