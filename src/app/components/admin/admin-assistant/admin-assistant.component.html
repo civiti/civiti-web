@@ -49,7 +49,7 @@
           <div class="c-callout c-callout--bad" role="alert">
             <span nz-icon nzType="exclamation-circle" nzTheme="outline" aria-hidden="true"></span>
             <div class="callout-body">
-              <p>{{ error.text }}</p>
+              <p class="read-error__text">{{ error.text }}</p>
               @if (error.canRetry) {
                 <button nz-button type="button" (click)="load()">
                   <span nz-icon nzType="reload" nzTheme="outline"></span>
@@ -94,6 +94,12 @@
                 <button nz-button type="button" class="close-again" [disabled]="working" [nzLoading]="working" (click)="disableAgain()">
                   <span nz-icon nzType="disconnect" nzTheme="outline"></span>
                   <span>Închide din nou conexiunile</span>
+                </button>
+              }
+              @if (n.action === 'switch-off') {
+                <button nz-button nzType="primary" nzDanger type="button" class="switch-off" [disabled]="working" [nzLoading]="working" (click)="disableAgain()">
+                  <span nz-icon nzType="disconnect" nzTheme="outline"></span>
+                  <span>Oprește accesul</span>
                 </button>
               }
               @if (n.action === 'retry-off') {

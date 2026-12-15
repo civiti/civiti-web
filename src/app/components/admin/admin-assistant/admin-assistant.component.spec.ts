@@ -10,6 +10,8 @@ import { ModalOptions, NzModalRef, NzModalService } from 'ng-zorro-antd/modal';
 import {
   AdminAssistantComponent,
   OFF_CLOSED_TEXT,
+  MAYBE_ON_TEXT,
+  MAYBE_STILL_ON_TEXT,
   OFF_FAILED_TEXT,
   OFF_NOTHING_OPEN_TEXT,
   OFF_PARTIAL_TEXT,
@@ -153,6 +155,7 @@ describe('AdminAssistantComponent', () => {
 
   const statusLabel = (page: Page) => page.el.querySelector('.c-status')?.textContent?.trim();
   const noticeText = (page: Page) => page.el.querySelector('.notice__text')?.textContent?.trim();
+  const readErrorText = (page: Page) => page.el.querySelector('.read-error__text')?.textContent?.trim();
   const step2Open = (page: Page) => page.el.querySelector('.connector-url') !== null;
 
   it('reads the access of the signed-in admin and does nothing on its own', () => {
@@ -333,7 +336,7 @@ describe('AdminAssistantComponent', () => {
       expect(button(page, 'Încearcă din nou să oprești accesul')).toBeDefined();
     });
 
-    it('keeps the shown state when the re-read fails too', () => {
+    it('stops claiming a state when the re-read fails too, and lets the admin retry the switch-off', () => {
       const page = pageWithAccess(true);
       click(page, 'Oprește accesul');
       pressOk(page);
@@ -342,9 +345,19 @@ describe('AdminAssistantComponent', () => {
       http.expectOne({ method: 'GET', url: accessUrl }).error(new ProgressEvent('error'));
       page.fixture.detectChanges();
 
-      expect(statusLabel(page)).toBe('Pornit');
-      expect(noticeText(page)).toContain('Nu am putut confirma dacă accesul a fost oprit.');
-      expect(noticeText(page)).toContain('conexiunea la internet');
+      expect(statusLabel(page)).toBeUndefined();
+      expect(readErrorText(page)).toContain('Nu am putut confirma dacă accesul a fost oprit.');
+      expect(readErrorText(page)).toContain('conexiunea la internet');
+      expect(noticeText(page)).toBe(MAYBE_STILL_ON_TEXT);
+      expect(step2Open(page)).toBeFalse();
+
+      click(page, 'Încearcă din nou să oprești accesul');
+      const put = http.expectOne({ method: 'PUT', url: accessUrl });
+      expect(put.request.body).toEqual({ enabled: false });
+      put.flush({ enabled: false, revokedSessions: 0, revokedAuthorizations: 0 });
+      page.fixture.detectChanges();
+
+      expect(statusLabel(page)).toBe('Oprit');
     });
   });
 
@@ -446,6 +459,52 @@ describe('AdminAssistantComponent', () => {
 
     expect(statusLabel(page)).toBe('Pornit');
     expect(step2Open(page)).toBeTrue();
+  });
+
+  it('after a lost switch-on whose re-read fails too, shows no state and keeps a switch-off within reach', () => {
+    // The server may have switched access on. The page must neither show "Oprit" nor offer
+    // only "Pornește accesul".
+    const page = pageWithAccess(false);
+    click(page, 'Pornește accesul');
+    pressOk(page);
+
+    http.expectOne({ method: 'PUT', url: accessUrl }).error(new ProgressEvent('error'));
+    http.expectOne({ method: 'GET', url: accessUrl }).error(new ProgressEvent('error'));
+    page.fixture.detectChanges();
+
+    expect(statusLabel(page)).toBeUndefined();
+    expect(button(page, 'Pornește accesul')).toBeUndefined();
+    expect(readErrorText(page)).toContain('Nu am putut confirma dacă accesul a fost pornit.');
+    expect(noticeText(page)).toBe(MAYBE_ON_TEXT);
+    expect(step2Open(page)).toBeFalse();
+
+    click(page, 'Oprește accesul');
+    const put = http.expectOne({ method: 'PUT', url: accessUrl });
+    expect(put.request.body).toEqual({ enabled: false });
+    put.flush({ enabled: false, revokedSessions: 0, revokedAuthorizations: 0 });
+    page.fixture.detectChanges();
+
+    expect(statusLabel(page)).toBe('Oprit');
+    expect(button(page, 'Pornește accesul')).toBeDefined();
+  });
+
+  it('after an unconfirmed switch-on, a re-read shows whatever the server says', () => {
+    const page = pageWithAccess(false);
+    click(page, 'Pornește accesul');
+    pressOk(page);
+
+    http.expectOne({ method: 'PUT', url: accessUrl }).error(new ProgressEvent('error'));
+    http.expectOne({ method: 'GET', url: accessUrl }).error(new ProgressEvent('error'));
+    page.fixture.detectChanges();
+
+    click(page, 'Încearcă din nou');
+    http.expectOne({ method: 'GET', url: accessUrl }).flush({ enabled: true });
+    page.fixture.detectChanges();
+
+    expect(statusLabel(page)).toBe('Pornit');
+    expect(noticeText(page)).toBeUndefined();
+    expect(step2Open(page)).toBeTrue();
+    expectNoPut();
   });
 
   it('explains a missing profile on the first read and hides the switch', () => {

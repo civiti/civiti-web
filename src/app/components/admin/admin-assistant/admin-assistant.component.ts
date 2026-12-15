@@ -31,8 +31,8 @@ type AccessState =
   | { kind: 'known'; enabled: boolean }
   | { kind: 'unknown'; text: string; canRetry: boolean };
 
-/** The button a notice carries. Both send `enabled: false` and nothing else. */
-type NoticeAction = 'retry-off' | 'close-again';
+/** The button a notice carries. Each sends `enabled: false` and nothing else. */
+type NoticeAction = 'retry-off' | 'close-again' | 'switch-off';
 
 interface Notice {
   tone: 'ok' | 'warn' | 'bad';
@@ -57,6 +57,8 @@ export const OFF_NOTHING_OPEN_TEXT = 'Accesul e oprit. Nu era deschisă nicio co
 export const OFF_PARTIAL_TEXT =
   'Accesul e oprit, dar s-ar putea ca unele conexiuni să nu fi fost închise încă. Civiti le închide automat în cel mult 5 minute.';
 export const OFF_FAILED_TEXT = 'Accesul NU a fost oprit.';
+export const MAYBE_ON_TEXT = 'Accesul poate fi pornit. Dacă nu vrei asta, oprește-l.';
+export const MAYBE_STILL_ON_TEXT = 'Accesul poate fi încă pornit.';
 
 /**
  * Lets an admin switch their own MCP admin access on or off and shows how to connect
@@ -173,8 +175,9 @@ export class AdminAssistantComponent implements OnInit {
   }
 
   /**
-   * Switching off again needs no dialog: it can only take access away. There is no
-   * dialog-free path that switches access on.
+   * Switching off again needs no dialog: it can only take access away. It also works while
+   * the state is unknown after a change that couldn't be confirmed. There is no dialog-free
+   * path that switches access on.
    */
   disableAgain(): void {
     this.send(false);
@@ -187,7 +190,11 @@ export class AdminAssistantComponent implements OnInit {
   /** The single place a PUT leaves from. */
   private send(enabled: boolean): void {
     const account = this.account();
-    if (!account || this.busy() || this.sessionExpired() || this.access().kind !== 'known') return;
+    if (!account || this.busy() || this.sessionExpired()) return;
+    // Switching on needs a state the server confirmed. Switching off only needs the page
+    // not to be loading: it is the safe way out of an unknown state.
+    const kind = this.access().kind;
+    if (enabled ? kind !== 'known' : kind === 'loading') return;
 
     // The interceptor attaches whatever token is stored at send time. If another tab
     // signed in as someone else, that token is theirs: send nothing rather than act on
@@ -249,10 +256,18 @@ export class AdminAssistantComponent implements OnInit {
    */
   private recheck(requested: boolean, kind: Exclude<AccessErrorKind, 'session'>, account: Account): void {
     const reason = CHANGE_ERROR_REASON[kind];
+    // Neither outcome is confirmed, so the page stops showing a state: the one it had may be
+    // wrong. It offers a re-read, and keeps a switch-off available, because that can only
+    // take access away.
     const unconfirmed = (): void => {
+      this.access.set({
+        kind: 'unknown',
+        text: `Nu am putut confirma dacă accesul a fost ${requested ? 'pornit' : 'oprit'}. ${reason}`,
+        canRetry: true,
+      });
       this.notice.set(requested
-        ? { tone: 'bad', text: `Nu am putut confirma dacă accesul a fost pornit. ${reason}` }
-        : { tone: 'bad', text: `Nu am putut confirma dacă accesul a fost oprit. ${reason}`, action: 'retry-off' });
+        ? { tone: 'warn', text: MAYBE_ON_TEXT, action: 'switch-off' }
+        : { tone: 'warn', text: MAYBE_STILL_ON_TEXT, action: 'retry-off' });
     };
 
     this.api.getMcpAdminAccess(account.id).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
