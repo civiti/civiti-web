@@ -2,6 +2,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { CIVITI_MCP_ADMIN_URL, CIVITI_MCP_ORIGIN } from '../../../constants/urls';
 import {
   ADMIN_CONNECTOR_CLIENT_ID,
+  CIVITI_AUTH_HOST,
   CLAUDE_CODE_ADMIN_COMMAND,
   accessErrorKind,
   isAccessAnswer,
@@ -26,6 +27,11 @@ describe('admin assistant data', () => {
 
   it('uses the pre-registered admin client for claude.ai', () => {
     expect(ADMIN_CONNECTOR_CLIENT_ID).toBe('claude-ai-admin');
+  });
+
+  it('names the real host of the approval page', () => {
+    // The admin checks the address bar against this; a wrong value would teach them to trust a fake.
+    expect(CIVITI_AUTH_HOST).toBe('civiti-auth-production.up.railway.app');
   });
 
   it('adds the admin connector to Claude Code at user scope with the claude-code client', () => {

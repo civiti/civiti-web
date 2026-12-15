@@ -40,7 +40,10 @@ interface Notice {
   action?: NoticeAction;
 }
 
-/** The account the page was opened for: every request targets it, never the live store. */
+/**
+ * The account captured when the last load() started, from the auth store and never from
+ * the token. Every PUT targets it, and only after the token's sub matches it.
+ */
 interface Account {
   id: string;
   email: string | null;

@@ -8,7 +8,7 @@
   align-items: center;
 }
 
-// Phones: the queue CTA leads, full width; the two quiet actions follow.
+// Phones: the queue CTA leads, full width; the quiet actions follow.
 @media (max-width: 639px) {
   .head-actions {
     flex-direction: column;

@@ -1,3 +1,4 @@
+import { TemplateRef } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
@@ -137,6 +138,19 @@ describe('AdminAssistantComponent', () => {
     http.expectNone(req => req.method === 'PUT');
   }
 
+  const squash = (text: string): string => text.replace(/\s+/g, ' ').trim();
+
+  /** Renders the body of the dialog that was opened, the way NzModalService would. */
+  function dialogText(page: Page): string {
+    const content = page.dialog().nzContent;
+    if (!(content instanceof TemplateRef)) throw new Error('the dialog body is not a template');
+    const view = content.createEmbeddedView({});
+    view.detectChanges();
+    const text = squash(view.rootNodes.map((node: Node) => node.textContent ?? '').join(' '));
+    view.destroy();
+    return text;
+  }
+
   const statusLabel = (page: Page) => page.el.querySelector('.c-status')?.textContent?.trim();
   const noticeText = (page: Page) => page.el.querySelector('.notice__text')?.textContent?.trim();
   const step2Open = (page: Page) => page.el.querySelector('.connector-url') !== null;
@@ -188,6 +202,36 @@ describe('AdminAssistantComponent', () => {
     expect(page.el.querySelector('.command')?.textContent).toContain('--client-id claude-code -s user civiti-admin');
   });
 
+  it('the switch-on dialog says what the assistant can do and who should switch it on', () => {
+    const page = pageWithAccess(false);
+    click(page, 'Pornește accesul');
+
+    const text = dialogText(page);
+    expect(text).toContain('să citească sesizările care așteaptă moderarea');
+    expect(text).toContain('să propună aprobarea, respingerea sau cererea de modificări');
+    expect(text).toContain('Fiecare decizie are nevoie de confirmarea ta explicită în conversație și se înregistrează pe numele tău.');
+    expect(text).toContain(
+      'Pornirea închide conexiunile de administrator făcute înainte: nu se mai pot reînnoi și se opresc în cel mult 15 minute. ' +
+      'De aceea, conectează-te abia după ce ai pornit accesul.');
+    expect(text).toContain('Îl poți opri oricând de pe această pagină.');
+    expect(text).toContain('așteaptă cel puțin 15 minute înainte să-l pornești din nou');
+    expect(text).toContain('Pornește-l doar dacă urmează să-ți conectezi chiar tu asistentul.');
+    expectNoPut();
+  });
+
+  it('tells the admin what to check on the approval page and how to get back here', () => {
+    const page = pageWithAccess(false);
+    const text = squash(page.el.textContent ?? '');
+
+    expect(text).toContain(
+      'Aprobă doar dacă pagina de autorizare s-a deschis imediat după ce ai apăsat tu Connect în Claude. ' +
+      'Dacă ai ajuns acolo dintr-un link primit (email, chat, document), apasă Deny, chiar dacă textul pare corect.');
+    expect(text).toContain('Verifică adresa din bară: civiti-auth-production.up.railway.app.');
+    expect(text).toContain('„Civiti admin access is switched off”');
+    expect(text).toContain('Ca să oprești accesul asistentului la moderare, oprește-l de pe această pagină.');
+    expect(text).toContain('civiti.ro → Admin → Asistent AI');
+  });
+
   it('shows the state the server returned, not the one it asked for', () => {
     const page = pageWithAccess(false);
     click(page, 'Pornește accesul');
@@ -216,6 +260,11 @@ describe('AdminAssistantComponent', () => {
 
       click(page, 'Oprește accesul');
       expect(page.dialog().nzOkDanger).toBeTrue();
+      const text = dialogText(page);
+      expect(text).toContain('Se închid deodată toate conexiunile asistenților făcute prin conectorul de administrator.');
+      expect(text).toContain('Până te conectezi din nou, nu mai merg nici instrumentele obișnuite Civiti din acel conector.');
+      expect(text).toContain(
+        'Dacă îl oprești din cauza unei conexiuni pe care nu o recunoști, așteaptă cel puțin 15 minute înainte să-l pornești din nou.');
       expectNoPut();
 
       pressOk(page);
@@ -332,6 +381,23 @@ describe('AdminAssistantComponent', () => {
   });
 
   describe('the token that would be sent belongs to another account', () => {
+    it('still reads the account from the store, and switches nothing', () => {
+      // The token says OTHER_ID from the start: the page must target the store's user,
+      // never the token's, and then refuse to act with a token that isn't theirs.
+      token = fakeJwt({ sub: OTHER_ID });
+      const page = openPage();
+
+      http.expectOne({ method: 'GET', url: accessUrl }).flush({ enabled: false });
+      http.expectNone(req => req.url.includes(OTHER_ID));
+      page.fixture.detectChanges();
+
+      click(page, 'Pornește accesul');
+      pressOk(page);
+
+      expectNoPut();
+      expect(noticeText(page)).toBe(SESSION_CHANGED_TEXT);
+    });
+
     it('sends no PUT and asks for a reload', () => {
       const page = pageWithAccess(false);
       token = fakeJwt({ sub: OTHER_ID });
