@@ -1139,7 +1139,8 @@ router-outlet + * {
       align-items: flex-start;
       gap: 2px;
 
-      dd {
+      // Prefixed so it outranks the .c-kv dd rule below, which sets right.
+      .c-kv & dd {
         text-align: left;
       }
     }

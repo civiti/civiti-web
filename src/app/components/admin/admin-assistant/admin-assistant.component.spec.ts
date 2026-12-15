@@ -211,10 +211,11 @@ describe('AdminAssistantComponent', () => {
     expect(text).toContain('să propună aprobarea, respingerea sau cererea de modificări');
     expect(text).toContain('Fiecare decizie are nevoie de confirmarea ta explicită în conversație și se înregistrează pe numele tău.');
     expect(text).toContain(
-      'Pornirea închide conexiunile de administrator făcute înainte: nu se mai pot reînnoi și se opresc în cel mult 15 minute. ' +
+      'Pornirea închide pe loc orice conexiune de administrator făcută înainte. ' +
       'De aceea, conectează-te abia după ce ai pornit accesul.');
     expect(text).toContain('Îl poți opri oricând de pe această pagină.');
-    expect(text).toContain('așteaptă cel puțin 15 minute înainte să-l pornești din nou');
+    // The server ends older admin tokens at switch-on, so there is no waiting period to explain.
+    expect(text).not.toContain('15 minute');
     expect(text).toContain('Pornește-l doar dacă urmează să-ți conectezi chiar tu asistentul.');
     expectNoPut();
   });
@@ -263,8 +264,7 @@ describe('AdminAssistantComponent', () => {
       const text = dialogText(page);
       expect(text).toContain('Se închid deodată toate conexiunile asistenților făcute prin conectorul de administrator.');
       expect(text).toContain('Până te conectezi din nou, nu mai merg nici instrumentele obișnuite Civiti din acel conector.');
-      expect(text).toContain(
-        'Dacă îl oprești din cauza unei conexiuni pe care nu o recunoști, așteaptă cel puțin 15 minute înainte să-l pornești din nou.');
+      expect(text).not.toContain('15 minute');
       expectNoPut();
 
       pressOk(page);
