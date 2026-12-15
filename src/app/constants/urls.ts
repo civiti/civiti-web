@@ -19,6 +19,12 @@ export const SITE_URL = 'https://civiti.ro';
 export const CIVITI_MCP_ORIGIN = 'https://civiti-mcp-production.up.railway.app';
 export const CIVITI_MCP_URL = `${CIVITI_MCP_ORIGIN}/mcp`;
 export const CIVITI_MCP_PUBLIC_URL = `${CIVITI_MCP_ORIGIN}/mcp/public`;
+/**
+ * The admin connector (Civiti MCP's /mcp/admin resource), shown only on the
+ * admin page /admin/asistent-ai. Never put it in public/ghid/asistent-ai.md:
+ * that playbook is public and its spec accepts only the two URLs above.
+ */
+export const CIVITI_MCP_ADMIN_URL = `${CIVITI_MCP_ORIGIN}/mcp/admin`;
 
 /** Shared external URLs — keep in sync with marketing surfaces */
 export const APP_STORE_URL = 'https://apps.apple.com/ro/app/civiti/id6760908767';

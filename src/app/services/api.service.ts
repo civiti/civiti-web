@@ -34,6 +34,9 @@ import {
   UpdateIssueStatusRequest,
   AdminActivityLogEntry,
   ActivityLogQueryParams,
+  McpAdminAccessResponse,
+  SetMcpAdminAccessRequest,
+  SetMcpAdminAccessResponse,
   EnhanceTextRequest,
   EnhanceTextResponse,
   PetitionBodyRequest,
@@ -339,6 +342,33 @@ export class ApiService {
     }
 
     return this.http.get<PagedResult<AdminActivityLogEntry>>(`${this.baseUrl}/admin/actions`, { params: httpParams });
+  }
+
+  // ============================================
+  // MCP Admin Access Endpoints
+  // ============================================
+
+  /**
+   * Whether the user may use the admin tools on Civiti MCP
+   * GET /api/admin/users/{supabaseUserId}/mcp-admin-access
+   */
+  getMcpAdminAccess(supabaseUserId: string): Observable<McpAdminAccessResponse> {
+    return this.http.get<McpAdminAccessResponse>(
+      `${this.baseUrl}/admin/users/${encodeURIComponent(supabaseUserId)}/mcp-admin-access`
+    );
+  }
+
+  /**
+   * Switch the user's access to the admin tools on Civiti MCP. On only for
+   * yourself; switching off also closes the user's admin connections.
+   * PUT /api/admin/users/{supabaseUserId}/mcp-admin-access
+   */
+  setMcpAdminAccess(supabaseUserId: string, enabled: boolean): Observable<SetMcpAdminAccessResponse> {
+    const body: SetMcpAdminAccessRequest = { enabled };
+    return this.http.put<SetMcpAdminAccessResponse>(
+      `${this.baseUrl}/admin/users/${encodeURIComponent(supabaseUserId)}/mcp-admin-access`,
+      body
+    );
   }
 
   // ============================================
