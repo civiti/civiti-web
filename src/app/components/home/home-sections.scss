@@ -126,7 +126,9 @@
     font-weight: 700;
   }
 
-  span:last-child {
+  // Direct child only: the icon is also the last span inside .resp-icon,
+  // and this rule pushed it into a second column off the square's center.
+  > li > span:last-child {
     grid-column: 2;
     color: var(--ink-600);
     font-size: var(--text-md);
