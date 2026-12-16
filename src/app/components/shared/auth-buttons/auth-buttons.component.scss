@@ -42,21 +42,11 @@
   white-space: nowrap;
 }
 
-// The menu renders in the overlay container, but its items come from this
-// template, so these rules still reach them.
+// The menu renders in the overlay container, but the list comes from this
+// template, so this rule still reaches it. Item and icon spacing is global,
+// in styles.scss (.ant-dropdown-menu-item).
 .account-menu {
   min-width: 200px;
-
-  li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .anticon {
-    color: var(--ink-500);
-    font-size: 16px;
-  }
 }
 
 .account-caret {

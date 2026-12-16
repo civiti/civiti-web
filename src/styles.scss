@@ -1593,6 +1593,14 @@ body {
       font-size: 16px;
       color: var(--ink-500);
     }
+
+    // NG-ZORRO wraps an item's contents in one span, so the item's own gap
+    // never reaches the icon and label inside it. Space them here.
+    .ant-menu-title-content {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
   }
 
   .ant-dropdown-menu-item-divider {
