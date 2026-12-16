@@ -135,6 +135,11 @@ export const routes: Routes = [
         path: 'activity',
         loadComponent: () => import('./components/admin/activity-log/activity-log.component').then(m => m.ActivityLogComponent),
         data: { animation: 'AdminActivityPage', headerTitle: 'Jurnal de activitate', showBackButton: true, backUrl: '/admin/dashboard' }
+      },
+      {
+        path: 'asistent-ai',
+        loadComponent: () => import('./components/admin/admin-assistant/admin-assistant.component').then(m => m.AdminAssistantComponent),
+        data: { animation: 'AdminAssistantPage', headerTitle: 'Asistent AI', showBackButton: true, backUrl: '/admin/dashboard' }
       }
     ]
   },

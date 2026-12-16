@@ -1,0 +1,227 @@
+@let state = access();
+@let isOn = enabled();
+@let expired = sessionExpired();
+@let working = busy();
+
+<div class="c-container c-container--narrow c-page">
+
+  <header class="c-page-head">
+    <div class="c-page-head__text">
+      <p class="c-eyebrow">Moderare</p>
+      <h1 class="c-h1">Asistent AI pentru moderare</h1>
+      <p class="c-lead">Conectează Claude la Civiti ca administrator și revizuiește din conversație sesizările care așteaptă moderarea. Asistentul propune, tu decizi.</p>
+    </div>
+  </header>
+
+  <div class="steps-col">
+
+    <!-- Step 1: the switch. Shows only what the server said, never what was asked for. -->
+    <section class="c-card c-card--pad step" aria-labelledby="step1-title">
+      <div class="step__head">
+        <h2 class="c-h3" id="step1-title">Pasul 1 · Accesul pentru asistent</h2>
+        @if (showSwitch()) {
+          <span class="c-status" [attr.data-tone]="isOn ? 'resolved' : null">{{ isOn ? 'Pornit' : 'Oprit' }}</span>
+        }
+      </div>
+
+      @if (expired) {
+        <div class="c-callout c-callout--bad" role="alert">
+          <span nz-icon nzType="exclamation-circle" nzTheme="outline" aria-hidden="true"></span>
+          <div class="callout-body">
+            <p class="session-expired">{{ sessionExpiredText }}</p>
+            <a class="c-link" routerLink="/auth/login" [queryParams]="loginQuery">Autentifică-te</a>
+          </div>
+        </div>
+      } @else {
+        @if (account()?.email; as email) {
+          <p class="c-small c-muted">Pentru contul {{ email }}</p>
+        }
+
+        @if (state.kind === 'loading') {
+          <div class="loading" aria-busy="true">
+            <span class="c-sr-only">Se verifică accesul…</span>
+            <div class="c-skeleton loading__line" aria-hidden="true"></div>
+            <div class="c-skeleton loading__button" aria-hidden="true"></div>
+          </div>
+        }
+
+        @if (readError(); as error) {
+          <div class="c-callout c-callout--bad" role="alert">
+            <span nz-icon nzType="exclamation-circle" nzTheme="outline" aria-hidden="true"></span>
+            <div class="callout-body">
+              <p class="read-error__text">{{ error.text }}</p>
+              @if (error.canRetry) {
+                <button nz-button type="button" (click)="load()">
+                  <span nz-icon nzType="reload" nzTheme="outline"></span>
+                  <span>Încearcă din nou</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+
+        @if (showSwitch()) {
+          <p class="state-text">
+            @if (isOn) {
+              Un asistent conectat prin conectorul de administrator poate citi coada de moderare și poate propune decizii, pe care le confirmi tu în conversație.
+            } @else {
+              Niciun asistent AI nu poate folosi instrumentele de moderare din contul tău.
+            }
+          </p>
+          @if (isOn) {
+            <button nz-button nzType="primary" nzDanger type="button" class="switch" [disabled]="working" [nzLoading]="working" (click)="confirmDisable()">
+              <span nz-icon nzType="disconnect" nzTheme="outline"></span>
+              <span>Oprește accesul</span>
+            </button>
+          } @else {
+            <button nz-button nzType="primary" type="button" class="switch" [disabled]="working" [nzLoading]="working" (click)="confirmEnable()">
+              <span nz-icon nzType="safety" nzTheme="outline"></span>
+              <span>Pornește accesul</span>
+            </button>
+          }
+        }
+
+        @if (notice(); as n) {
+          <div class="c-callout notice"
+               [class.c-callout--ok]="n.tone === 'ok'"
+               [class.c-callout--signal]="n.tone === 'warn'"
+               [class.c-callout--bad]="n.tone === 'bad'"
+               [attr.role]="n.tone === 'ok' ? 'status' : 'alert'">
+            <span nz-icon [nzType]="n.tone === 'ok' ? 'check-circle' : 'exclamation-circle'" nzTheme="outline" aria-hidden="true"></span>
+            <div class="callout-body">
+              <p class="notice__text">{{ n.text }}</p>
+              @if (n.action === 'close-again') {
+                <button nz-button type="button" class="close-again" [disabled]="working" [nzLoading]="working" (click)="disableAgain()">
+                  <span nz-icon nzType="disconnect" nzTheme="outline"></span>
+                  <span>Închide din nou conexiunile</span>
+                </button>
+              }
+              @if (n.action === 'switch-off') {
+                <button nz-button nzType="primary" nzDanger type="button" class="switch-off" [disabled]="working" [nzLoading]="working" (click)="disableAgain()">
+                  <span nz-icon nzType="disconnect" nzTheme="outline"></span>
+                  <span>Oprește accesul</span>
+                </button>
+              }
+              @if (n.action === 'retry-off') {
+                <button nz-button nzDanger type="button" class="retry-off" [disabled]="working" [nzLoading]="working" (click)="disableAgain()">
+                  <span nz-icon nzType="reload" nzTheme="outline"></span>
+                  <span>Încearcă din nou să oprești accesul</span>
+                </button>
+              }
+            </div>
+          </div>
+        }
+      }
+    </section>
+
+    <!-- Step 2: hidden until access is on, so nobody connects first and gets refused. -->
+    @if (!expired) {
+      <section class="c-card c-card--pad step" aria-labelledby="step2-title">
+        <h2 class="c-h3" id="step2-title">Pasul 2 · Conectează Claude</h2>
+
+        @if (showConnect()) {
+          <div class="connect">
+            <p>Ai nevoie de aceste două valori:</p>
+            <dl class="c-kv values">
+              <div class="c-kv__row c-kv__row--stacked">
+                <dt>Adresa conectorului</dt>
+                <dd class="value">
+                  <code class="connector-url">{{ adminUrl }}</code>
+                  <app-copy-button [text]="adminUrl" label="Copiază adresa" copiedLabel="Adresă copiată" tone="c-btn--outline c-btn--sm" />
+                </dd>
+              </div>
+              <div class="c-kv__row c-kv__row--stacked">
+                <dt>Client ID</dt>
+                <dd class="value">
+                  <code class="client-id">{{ clientId }}</code>
+                  <app-copy-button [text]="clientId" label="Copiază Client ID" copiedLabel="Client ID copiat" tone="c-btn--outline c-btn--sm" />
+                </dd>
+              </div>
+            </dl>
+
+            <h3 class="sub-title">În claude.ai sau Claude Desktop</h3>
+            <ol class="numbered">
+              <li>Deschide <strong>Customize → Connectors</strong> și apasă <strong>Add custom connector</strong>.</li>
+              <li>Dă-i un nume, de exemplu <strong>Civiti Admin</strong>.</li>
+              <li>Lipește adresa conectorului.</li>
+              <li>
+                La <strong>OAuth client</strong> alege <strong>Your own OAuth client</strong>.
+                <div class="c-callout c-callout--bad step-warning">
+                  <span nz-icon nzType="warning" nzTheme="outline" aria-hidden="true"></span>
+                  <p>Opțiunea selectată deja și marcată „Detected” e greșită aici. Cu ea, conectorul nu primește instrumentele de moderare.</p>
+                </div>
+              </li>
+              <li>Introdu Client ID-ul <code>{{ clientId }}</code> și lasă secretul (Client secret) gol.</li>
+              <li>Apasă <strong>Add</strong>, apoi <strong>Connect</strong>, și autentifică-te cu contul tău Civiti.</li>
+            </ol>
+
+            <div class="c-callout c-callout--signal">
+              <span nz-icon nzType="warning" nzTheme="outline" aria-hidden="true"></span>
+              <p>claude.ai nu te lasă să modifici aceste setări după ce adaugi conectorul. Dacă ai greșit ceva, șterge conectorul și adaugă-l din nou.</p>
+            </div>
+
+            <ul class="c-list">
+              <li>Claude Desktop și aplicațiile mobile Claude folosesc aceiași conectori ca claude.ai, așa că îl adaugi o singură dată.</li>
+              <li>Pe planurile Team și Enterprise, doar un Owner poate adăuga conectori personalizați.</li>
+            </ul>
+
+            <div class="sub-head">
+              <h3 class="sub-title">În Claude Code</h3>
+              <span class="c-tag c-tag--info">Neverificat încă</span>
+            </div>
+            <p>Rulează comanda în terminal, apoi autentifică-te când Claude Code îți cere.</p>
+            <pre class="command"><code>{{ claudeCodeCommand }}</code></pre>
+            <app-copy-button [text]="claudeCodeCommand" label="Copiază comanda" copiedLabel="Comandă copiată" tone="c-btn--outline c-btn--sm" />
+          </div>
+        } @else {
+          <div class="c-callout c-callout--signal locked">
+            <span nz-icon nzType="lock" nzTheme="outline" aria-hidden="true"></span>
+            <p>Pornește întâi accesul. Dacă te conectezi înainte, Civiti refuză sau închide conexiunea; pornește accesul și conectează-te din nou.</p>
+          </div>
+        }
+      </section>
+    }
+
+    <!-- Step 3: what to check on the approval page. -->
+    <section class="c-card c-card--pad step" aria-labelledby="step3-title">
+      <h2 class="c-h3" id="step3-title">Pasul 3 · Aprobarea</h2>
+      <p>La fiecare conectare nouă, Civiti îți arată o pagină de aprobare, chiar dacă ai mai aprobat înainte.</p>
+      <ul class="points">
+        <li>
+          <span nz-icon nzType="safety" nzTheme="outline" aria-hidden="true"></span>
+          <p>Aprobă doar dacă pagina de autorizare s-a deschis imediat după ce ai apăsat tu Connect în Claude. Dacă ai ajuns acolo dintr-un link primit (email, chat, document), apasă Deny, chiar dacă textul pare corect.</p>
+        </li>
+        <li>
+          <span nz-icon nzType="lock" nzTheme="outline" aria-hidden="true"></span>
+          <p>Verifică adresa din bară: <strong>{{ authHost }}</strong>.</p>
+        </li>
+        <li>
+          <span nz-icon nzType="info-circle" nzTheme="outline" aria-hidden="true"></span>
+          <p>O pagină cu titlul „Civiti admin access is switched off” înseamnă că pasul 1 nu e făcut: pornește accesul aici, apoi conectează-te din nou din Claude.</p>
+        </li>
+      </ul>
+      <p>Ca să oprești accesul asistentului la moderare, oprește-l de pe această pagină. O găsești oricând pe civiti.ro → Admin → Asistent AI.</p>
+    </section>
+  </div>
+</div>
+
+<!-- Dialog bodies. Rendered by NzModalService, only after the admin clicks the button. -->
+<ng-template #enableDialog>
+  <div class="dialog">
+    <p>Un asistent AI conectat prin conectorul de administrator va putea:</p>
+    <ul class="c-list">
+      <li>să citească sesizările care așteaptă moderarea;</li>
+      <li>să propună aprobarea, respingerea sau cererea de modificări.</li>
+    </ul>
+    <p>Fiecare decizie are nevoie de confirmarea ta explicită în conversație și se înregistrează pe numele tău.</p>
+    <p>Pornirea închide pe loc orice conexiune de administrator făcută înainte. De aceea, conectează-te abia după ce ai pornit accesul. Îl poți opri oricând de pe această pagină.</p>
+    <p><strong>Pornește-l doar dacă urmează să-ți conectezi chiar tu asistentul.</strong></p>
+  </div>
+</ng-template>
+
+<ng-template #disableDialog>
+  <div class="dialog">
+    <p>Se închid deodată toate conexiunile asistenților făcute prin conectorul de administrator. Până te conectezi din nou, nu mai merg nici instrumentele obișnuite Civiti din acel conector.</p>
+    <p>Conectorul obișnuit Civiti, dacă îl folosești separat, nu este afectat. Ca să folosești din nou conectorul de administrator, pornește accesul aici și conectează-te din nou.</p>
+  </div>
+</ng-template>

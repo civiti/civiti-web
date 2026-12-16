@@ -97,6 +97,10 @@ export class AdminDashboardComponent implements OnInit {
     this.router.navigate(['/admin/activity']);
   }
 
+  navigateToAssistant(): void {
+    this.router.navigate(['/admin/asistent-ai']);
+  }
+
   navigateToIssues(): void {
     this.router.navigate(['/bucuresti']);
   }

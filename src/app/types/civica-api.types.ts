@@ -788,6 +788,34 @@ export interface ActivityLogQueryParams {
 }
 
 // ============================================
+// MCP Admin Access Types
+// ============================================
+
+/**
+ * Whether a user may use the admin tools on Civiti MCP.
+ * GET /api/admin/users/{supabaseUserId}/mcp-admin-access (404 when the user has no profile)
+ */
+export interface McpAdminAccessResponse {
+  enabled: boolean;
+}
+
+/** PUT /api/admin/users/{supabaseUserId}/mcp-admin-access body */
+export interface SetMcpAdminAccessRequest {
+  enabled: boolean;
+}
+
+/**
+ * PUT /api/admin/users/{supabaseUserId}/mcp-admin-access, 200.
+ * The counts are what switching off closed; switching on reports zeros.
+ * 403: an admin can switch access on only for themselves. 404: no profile.
+ */
+export interface SetMcpAdminAccessResponse {
+  enabled: boolean;
+  revokedSessions: number;
+  revokedAuthorizations: number;
+}
+
+// ============================================
 // Query Parameter Interfaces
 // ============================================
 
@@ -953,6 +981,7 @@ export const API_ENDPOINTS = {
   BULK_APPROVE: '/api/admin/issues/bulk-approve',
   ADMIN_STATS: '/api/admin/statistics',
   ADMIN_ACTIONS: '/api/admin/actions',
+  MCP_ADMIN_ACCESS: (supabaseUserId: string) => `/api/admin/users/${supabaseUserId}/mcp-admin-access`,
 
   // Activity Feed
   ACTIVITY: '/api/activity',

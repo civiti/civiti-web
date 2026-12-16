@@ -1,0 +1,175 @@
+:host {
+  display: block;
+}
+
+.steps-col {
+  display: grid;
+  gap: var(--space-6);
+}
+
+// Every card stacks its blocks with one rhythm; Tailwind's preflight leaves them flush.
+.step,
+.connect {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+
+  > * {
+    max-width: 100%;
+  }
+
+  p {
+    margin: 0;
+  }
+}
+
+.step > .c-callout,
+.connect > .c-callout,
+.connect > .c-kv {
+  align-self: stretch;
+}
+
+.step__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  align-self: stretch;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.state-text {
+  color: var(--ink-800);
+}
+
+.callout-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  align-self: stretch;
+
+  &__line {
+    height: 18px;
+    width: 70%;
+  }
+
+  &__button {
+    height: 42px;
+    width: 180px;
+  }
+}
+
+// --- Step 2 ----------------------------------------------------------------
+
+code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-900);
+  overflow-wrap: anywhere;
+}
+
+.value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-weight: 400;
+
+  code {
+    padding: 2px var(--space-2);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--paper);
+  }
+}
+
+.sub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.sub-title {
+  margin: 0;
+  color: var(--ink-900);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.numbered {
+  margin: 0;
+  padding-left: 1.4em;
+  list-style: decimal;
+  color: var(--ink-800);
+
+  li + li {
+    margin-top: var(--space-2);
+  }
+
+  li::marker {
+    color: var(--signal-text);
+    font-weight: 700;
+  }
+}
+
+.step-warning {
+  margin-top: var(--space-2);
+}
+
+.command {
+  align-self: stretch;
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--paper);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// --- Step 3 ----------------------------------------------------------------
+
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .anticon {
+    flex: none;
+    margin-top: 4px;
+    color: var(--ink-500);
+  }
+}
+
+// --- Dialog bodies (rendered in the modal overlay, still scoped to this component) ---
+
+.dialog > * + * {
+  margin-top: var(--space-3);
+}
+
+.dialog p {
+  margin-bottom: 0;
+}
