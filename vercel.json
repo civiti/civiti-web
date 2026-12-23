@@ -2,7 +2,10 @@
   "framework": "angular",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/location", "destination": "/", "permanent": true }
+    { "source": "/location", "destination": "/", "permanent": true },
+    { "source": "/issues/:id", "destination": "/issue/:id", "permanent": true },
+    { "source": "/issue/:id/edit", "destination": "/edit-issue/:id", "permanent": true },
+    { "source": "/admin/issues/:id", "destination": "/admin/issue/:id", "permanent": true }
   ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/api" }
