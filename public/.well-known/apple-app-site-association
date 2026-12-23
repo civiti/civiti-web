@@ -19,6 +19,14 @@
             "comment": "An issue"
           },
           {
+            "/": "/issues/*.md",
+            "exclude": true
+          },
+          {
+            "/": "/issues/*/?*",
+            "exclude": true
+          },
+          {
             "/": "/issues/?*",
             "comment": "An issue, in petitions sent by older app versions. The list, /issues, stays in the browser"
           }

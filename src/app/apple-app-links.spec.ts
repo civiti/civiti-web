@@ -37,7 +37,7 @@ describe('Apple app links', () => {
   });
 
   it('keeps every other page in the browser', () => {
-    for (const path of ['/', '/issues', '/issues/', '/issue/', `/issue/${id}.md`, `/issue/${id}/edit`, `/edit-issue/${id}`, '/stergere-cont']) {
+    for (const path of ['/', '/issues', '/issues/', '/issue/', `/issue/${id}.md`, `/issue/${id}/edit`, `/issues/${id}.md`, `/issues/${id}/edit`, `/edit-issue/${id}`, '/stergere-cont']) {
       expect(opensApp(rules, path)).withContext(path).toBeFalse();
     }
   });

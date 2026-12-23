@@ -7,7 +7,7 @@ phone without the app, stays in the browser.
 |---|---|
 | `/issue/{id}` | app |
 | `/issues/{id}` (petitions sent by older app versions) | app |
-| `/issue/{id}/edit`, `/issue/{id}.md` | browser |
+| `/issue/{id}/edit`, `/issue/{id}.md`, and the same under `/issues/` | browser |
 | `/issues` and all other pages | browser |
 
 ## Where it is set
