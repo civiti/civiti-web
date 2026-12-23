@@ -1,4 +1,4 @@
-// Shared document layout for /privacy and /terms: title block, a sticky
+// Shared document layout for the legal pages: title block, a sticky
 // table of contents on wide screens, and the text on a single sheet.
 
 :host {
@@ -107,6 +107,7 @@
   // collapse, so a heading always gets its larger gap above it.
   p,
   ul,
+  ol,
   .legal-callout {
     margin: 0 0 var(--space-4);
   }
@@ -125,9 +126,9 @@
     }
   }
 
-  ul {
+  ul,
+  ol {
     padding-left: 1.25em;
-    list-style: disc;
 
     li + li {
       margin-top: var(--space-1);
@@ -137,6 +138,9 @@
       color: var(--signal-600);
     }
   }
+
+  ul { list-style: disc; }
+  ol { list-style: decimal; }
 
   strong {
     color: var(--ink-900);

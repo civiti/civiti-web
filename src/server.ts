@@ -138,6 +138,7 @@ function buildSitemapXml(issues: SitemapIssue[]): string {
     `${SITE_URL}/despre`,
     `${SITE_URL}/privacy`,
     `${SITE_URL}/terms`,
+    `${SITE_URL}/stergere-cont`,
   ].map((loc) => urlEntry(loc));
 
   // Guides are the densest editorial content on the domain and were missing

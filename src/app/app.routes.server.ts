@@ -12,6 +12,7 @@ export const serverRoutes: ServerRoute[] = [
   // 301 (Vercel checks the filesystem before applying rewrites).
   { path: 'privacy', renderMode: RenderMode.Prerender },
   { path: 'terms', renderMode: RenderMode.Prerender },
+  { path: 'stergere-cont', renderMode: RenderMode.Prerender },
   { path: 'despre', renderMode: RenderMode.Prerender },
 
   // Guides — content is static (built from markdown into GUIDE_ARTICLES at

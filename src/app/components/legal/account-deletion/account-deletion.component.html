@@ -1,0 +1,94 @@
+<div class="c-container c-page legal">
+  <header class="legal-head">
+    <p class="c-eyebrow">Contul tău</p>
+    <h1 class="c-h1">Ștergerea contului Civiti</h1>
+    <p class="legal-updated">
+      <span nz-icon nzType="calendar" nzTheme="outline" aria-hidden="true"></span>
+      <span>Ultima actualizare: Decembrie 2026</span>
+    </p>
+  </header>
+
+  <!-- Table of contents: static links to the section headings below. The
+       click handler scrolls in place; a plain fragment link would be turned
+       into a router navigation that scrolls back to the top. -->
+  <nav class="legal-toc" aria-labelledby="toc-heading">
+    <p id="toc-heading" class="c-eyebrow c-eyebrow--muted">Cuprins</p>
+    <ol>
+      <li><a href="/stergere-cont#din-aplicatie" (click)="scrollToSection($event, 'din-aplicatie')">Din aplicația mobilă</a></li>
+      <li><a href="/stergere-cont#prin-email" (click)="scrollToSection($event, 'prin-email')">Prin email, fără aplicație</a></li>
+      <li><a href="/stergere-cont#ce-stergem" (click)="scrollToSection($event, 'ce-stergem')">Ce ștergem</a></li>
+      <li><a href="/stergere-cont#ce-ramane" (click)="scrollToSection($event, 'ce-ramane')">Ce rămâne</a></li>
+    </ol>
+  </nav>
+
+  <article class="legal-doc">
+    <p class="legal-intro">
+      Îți poți șterge contul <strong>Civiti</strong> din aplicația mobilă sau printr-un email.
+      Ștergerea este definitivă: un cont șters nu mai poate fi recuperat.
+    </p>
+
+    <h2 id="din-aplicatie" tabindex="-1">1. Din aplicația mobilă</h2>
+    <ol>
+      <li>Deschide aplicația Civiti și conectează-te la contul tău.</li>
+      <li>Mergi la <strong>Profil</strong> și apasă <strong>Setări</strong>.</li>
+      <li>Derulează până jos și apasă <strong>Șterge contul</strong>.</li>
+      <li>Confirmă cu <strong>Da, șterge contul</strong>.</li>
+    </ol>
+
+    <h2 id="prin-email" tabindex="-1">2. Prin email, fără aplicație</h2>
+    <p>
+      Scrie-ne la
+      <a href="mailto:contact&#64;civiti.ro?subject=%C8%98tergerea%20contului%20Civiti">contact&#64;civiti.ro</a>
+      că vrei să îți ștergi contul. Trimite mesajul de pe adresa de email a contului, ca să știm că
+      cererea vine de la tine.
+    </p>
+
+    <h2 id="ce-stergem" tabindex="-1">3. Ce ștergem</h2>
+    <p>Din profilul tău ștergem:</p>
+    <ul>
+      <li>Numele, adresa de email și numărul de telefon, dacă există</li>
+      <li>Poza de profil</li>
+      <li>Județul, orașul, sectorul și tipul locuinței</li>
+      <li>Telefoanele înregistrate pentru notificări</li>
+    </ul>
+    <p>
+      Ștergem și raportările pe care le-ai făcut despre conținutul altor utilizatori. După ștergere
+      nu te mai poți conecta la acest cont.
+    </p>
+
+    <h2 id="ce-ramane" tabindex="-1">4. Ce rămâne</h2>
+    <ul>
+      <li>
+        Problemele publicate, cu fotografiile lor, și comentariile tale rămân publice, cu un nume
+        neutru în locul numelui tău
+      </li>
+      <li>
+        Voturile, punctele și istoricul de activitate rămân în sistem, fără numele și datele tale de
+        contact
+      </li>
+    </ul>
+    <div class="c-callout c-callout--signal legal-callout">
+      <span nz-icon nzType="warning" nzTheme="outline" aria-hidden="true"></span>
+      <p>
+        Înainte să ștergi contul, verifică dacă problemele sau comentariile tale conțin date despre
+        tine, de exemplu numele scris în text. După ștergere nu le mai poți modifica.
+      </p>
+    </div>
+    <p>
+      Pentru cereri legate de conținutul care rămâne public, scrie-ne la
+      <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>. Restul informațiilor despre
+      datele tale sunt în <a routerLink="/privacy">Politica de confidențialitate</a>.
+    </p>
+  </article>
+
+  <footer class="legal-foot">
+    <p>
+      <span nz-icon nzType="mail" nzTheme="outline" aria-hidden="true"></span>
+      <span>Pentru întrebări: <a href="mailto:contact&#64;civiti.ro" class="c-link">contact&#64;civiti.ro</a></span>
+    </p>
+    <a routerLink="/" class="c-btn">
+      <span nz-icon nzType="arrow-left" nzTheme="outline" aria-hidden="true"></span>
+      <span>Înapoi la Civiti</span>
+    </a>
+  </footer>
+</div>

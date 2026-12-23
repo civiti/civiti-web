@@ -308,3 +308,10 @@ Part 5 answers from the Civiti tools and links every issue it names. search_issu
 Petitions for several issues go through Part 3: only issues the person picks (asking for "all" means confirming a list), Sent and Drafts searched per issue id, a typed-in address asked about on its own, one approval for drafts seen in full that also covers counting them, at most 10 drafts per round, mark_email_sent once per issue for petitions sent in that conversation, with "Am trimis" as the fallback
 Changes on Civiti happen only when the person asks for that exact change in their own words: a vote, a comment or reply, a helpful mark, a report to the moderators. The agent shows it first, with a comment's full text, and waits for a yes. It never creates issues, blocks users or edits the profile; new issues are reported on civiti.ro, with photos and the map pin
 The capabilities guide is an ordinary markdown guide for people: how to start, example questions, petitions for several issues, votes and comments on request, what works with and without an account, and what the assistant never does. It quotes the copied line word for word; the spec checks it
+
+🗑️ Account Deletion Page (/stergere-cont)
+
+Public page that explains how to delete an account, in the app or by email, also for people who no longer have the app. The app stores ask for such a page. Same layout as /privacy and /terms, linked from the footer
+It explains and does not delete: there is no button on the web
+It says what is erased, what stays public, and that deletion is final. Those statements follow DeleteUserAsync in civiti-server (UserService.cs); when that changes, change the page. It names no deadline for requests sent by email
+The button names in the steps are the ones on the app's settings screen
