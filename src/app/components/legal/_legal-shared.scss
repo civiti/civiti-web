@@ -140,7 +140,15 @@
   }
 
   ul { list-style: disc; }
-  ol { list-style: decimal; }
+
+  ol {
+    list-style: decimal;
+
+    // Numbers are text, so they need the readable shade of the signal colour.
+    li::marker {
+      color: var(--signal-text);
+    }
+  }
 
   strong {
     color: var(--ink-900);
