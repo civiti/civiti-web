@@ -131,6 +131,7 @@ export const routes: Routes = [
         loadComponent: () => import('./components/admin/admin-issue-detail/admin-issue-detail.component').then(m => m.AdminIssueDetailComponent),
         data: { animation: 'AdminIssueDetailPage', headerTitle: 'Revizuire problemă', showBackButton: true, backUrl: '/admin/approval' }
       },
+      { path: 'issues/:id', redirectTo: 'issue/:id' },
       {
         path: 'activity',
         loadComponent: () => import('./components/admin/activity-log/activity-log.component').then(m => m.ActivityLogComponent),
@@ -158,6 +159,11 @@ export const routes: Routes = [
     redirectTo: '/bucuresti',
     pathMatch: 'full'
   },
+  // Links in petitions and notification emails that were already sent, plus
+  // 'admin/issues/:id' above. As with 'location', production answers these with
+  // the redirects in vercel.json.
+  { path: 'issues/:id', redirectTo: 'issue/:id' },
+  { path: 'issue/:id/edit', redirectTo: 'edit-issue/:id' },
   {
     path: 'bucuresti',
     loadComponent: () => import('./components/city-hub/city-hub.component').then(m => m.CityHubComponent),
