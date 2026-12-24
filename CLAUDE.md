@@ -121,6 +121,7 @@ Consult these docs for detailed specifications:
 - `docs/design/ux.md` - User journey specifications
 - `docs/design/DESIGN.md` - Design system: tokens, type, primitives, patterns (current)
 - `docs/design/Colour-Scheme.md`, `docs/design/Typography-Guide.md` - Superseded by DESIGN.md
+- `docs/technical/app-links.md` - Which civiti.ro links open the iPhone app, and how to test them
 
 ## Environment Variables
 

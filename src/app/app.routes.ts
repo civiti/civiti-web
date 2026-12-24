@@ -267,6 +267,19 @@ export const routes: Routes = [
       }
     }
   },
+  // The app stores ask for a public page like this one, usable without the app.
+  {
+    path: 'stergere-cont',
+    loadComponent: () => import('./components/legal/account-deletion/account-deletion.component').then(m => m.AccountDeletionComponent),
+    data: {
+      animation: 'AccountDeletionPage',
+      showFooter: true,
+      seo: {
+        title: 'Ștergerea Contului',
+        description: 'Cum îți ștergi contul Civiti din aplicația mobilă sau prin email, ce date se șterg și ce rămâne public.'
+      }
+    }
+  },
   // Fallback route
   {
     path: '**',

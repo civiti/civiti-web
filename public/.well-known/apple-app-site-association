@@ -1,0 +1,37 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["BSY36H5S97.com.sorvas.civiti"],
+        "components": [
+          {
+            "/": "/issue/*.md",
+            "exclude": true,
+            "comment": "The text copy of an issue for AI assistants"
+          },
+          {
+            "/": "/issue/*/?*",
+            "exclude": true,
+            "comment": "Old edit links, /issue/{id}/edit"
+          },
+          {
+            "/": "/issue/?*",
+            "comment": "An issue"
+          },
+          {
+            "/": "/issues/*.md",
+            "exclude": true
+          },
+          {
+            "/": "/issues/*/?*",
+            "exclude": true
+          },
+          {
+            "/": "/issues/?*",
+            "comment": "An issue, in petitions sent by older app versions. The list, /issues, stays in the browser"
+          }
+        ]
+      }
+    ]
+  }
+}
