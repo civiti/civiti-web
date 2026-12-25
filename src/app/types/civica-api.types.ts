@@ -311,6 +311,8 @@ export interface EnhanceTextResponse {
   enhancedDescription: string;
   enhancedDesiredOutcome: string;
   enhancedCommunityImpact: string;
+  /** True when the AI gave nothing and the texts are the ones that were sent. */
+  usedOriginalText?: boolean;
 }
 
 /**
@@ -332,6 +334,8 @@ export interface PetitionBodyRequest {
  */
 export interface PetitionBodyResponse {
   body: string;
+  /** True when the AI gave nothing and `body` is the server's standard text. */
+  usedOriginalText?: boolean;
 }
 
 // ============================================

@@ -55,40 +55,60 @@
       <div class="step-head">
         <span class="step-num" aria-hidden="true">3</span>
         <h3 class="step-title">Mesaj</h3>
-        @if (aiGenerated) {
+        @if (aiGenerated && bodyModel.trim()) {
           <span class="ai-badge">
             <span nz-icon nzType="robot" nzTheme="outline"></span>
-            <span>Îmbunătățit cu AI</span>
+            <span>{{ userHasEdited ? 'Scris cu AI, modificat de tine' : 'Scris cu AI' }}</span>
           </span>
         }
-        <div class="step-action body-actions">
-          @if (canUseAI) {
-            <button
-              nz-button
-              nzSize="small"
-              nzType="text"
-              nz-popconfirm
-              nzPopconfirmTitle="Modificările tale vor fi înlocuite de textul regenerat. Continui?"
-              nzOkText="Da, regenerează"
-              nzCancelText="Renunță"
-              [nzCondition]="!userHasEdited"
-              (nzOnConfirm)="generateWithAI(true)"
-              [disabled]="isGenerating">
-              <span nz-icon [nzType]="isGenerating ? 'loading' : 'reload'" nzTheme="outline"></span>
-              <span>{{ isGenerating ? 'Se generează…' : 'Regenerează' }}</span>
-            </button>
-          }
+        <button
+          nz-button
+          nzSize="small"
+          class="copy-button step-action"
+          [class.is-copied]="copyStates.body"
+          [disabled]="isGenerating || !bodyModel.trim()"
+          (click)="copyBody()">
+          <span nz-icon [nzType]="copyStates.body ? 'check' : 'copy'" nzTheme="outline"></span>
+          <span>{{ copyStates.body ? 'Copiat!' : 'Copiază' }}</span>
+        </button>
+      </div>
+      @if (canUseAI()) {
+        <div class="ai-assist">
+          <!-- nzLoading blocks a second press without taking keyboard focus away, as disabled would.
+               nzAutofocus: the modal keeps Tab inside, so the question must take focus itself. -->
           <button
             nz-button
             nzSize="small"
-            class="copy-button"
-            [class.is-copied]="copyStates.body"
-            [disabled]="isGenerating || !bodyModel.trim()"
-            (click)="copyBody()">
-            <span nz-icon [nzType]="copyStates.body ? 'check' : 'copy'" nzTheme="outline"></span>
-            <span>{{ copyStates.body ? 'Copiat!' : 'Copiază' }}</span>
+            class="ai-button"
+            aria-describedby="ai-notice"
+            nz-popconfirm
+            nzPopconfirmTitle="Textul scris de AI va înlocui modificările tale. Continui?"
+            nzOkText="Da, înlocuiește"
+            nzCancelText="Renunță"
+            nzAutofocus="cancel"
+            [nzCondition]="!userHasEdited"
+            [nzLoading]="isGenerating"
+            (nzOnConfirm)="generateWithAI()">
+            <span nz-icon [nzType]="aiGenerated ? 'reload' : 'robot'" nzTheme="outline"></span>
+            <span>{{ isGenerating ? 'Se scrie…' : aiGenerated ? 'Regenerează' : 'Scrie cu AI' }}</span>
           </button>
+          <p class="ai-notice" id="ai-notice">
+            Trimitem textele, categoria, adresa și sectorul din sesizare către Anthropic (serviciul Claude), o companie
+            din SUA. Nu trimitem numele tău și nici ce scrii în căsuța de mai jos.
+          </p>
         </div>
+      }
+      <!-- Always in the page, so that screen readers read what appears in it -->
+      <div role="status">
+        @if (isGenerating) {
+          <span class="c-sr-only">Se scrie textul cu AI…</span>
+        }
+        @if (aiResult(); as result) {
+          <p
+            class="c-callout ai-result"
+            [class.c-callout--ok]="result.tone === 'ok'"
+            [class.c-callout--bad]="result.tone === 'bad'">{{ result.text }}</p>
+        }
       </div>
       <nz-spin [nzSpinning]="isGenerating" nzTip="Se compune petiția…">
         <textarea
@@ -96,6 +116,7 @@
           class="body-input"
           [ngModel]="bodyModel"
           (ngModelChange)="onBodyChange($event)"
+          [readOnly]="isGenerating"
           [nzAutosize]="{ minRows: 10, maxRows: 20 }"
           aria-label="Corpul petiției (editabil)">
         </textarea>
