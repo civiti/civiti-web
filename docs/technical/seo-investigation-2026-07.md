@@ -894,6 +894,7 @@ four competitors already have content, does not shortcut the first 90 days.
    Highest-value unrun check in the investigation.
 3. **Does `/issue/<pending-or-rejected-id>` return 200 and leak a withheld title?** One curl.
 4. **What region does Railway run in?** Determines whether `regions: ["fra1"]` helps or hurts.
+   *Answered December 2026: the Netherlands, so the function moved to `fra1` (`vercel.json`).*
 5. **Domain age / prior ownership.** `whois civiti.ro` locally; if it predates 2025, check archive.org.
 6. **Severity of the localhost canonical** — critical vs high. GSC's "Google-selected canonical"
    settles it in two weeks. Fix it either way.

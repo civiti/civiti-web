@@ -1,6 +1,7 @@
 {
   "framework": "angular",
   "trailingSlash": false,
+  "regions": ["fra1"],
   "redirects": [
     { "source": "/location", "destination": "/", "permanent": true },
     { "source": "/issues/:id", "destination": "/issue/:id", "permanent": true },

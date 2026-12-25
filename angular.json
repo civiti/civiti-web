@@ -37,6 +37,11 @@
                 "glob": "**/*",
                 "input": "./node_modules/@ant-design/icons-angular/src/inline-svg/",
                 "output": "/assets/"
+              },
+              {
+                "glob": "browser-image-compression.js",
+                "input": "./node_modules/browser-image-compression/dist/",
+                "output": "/assets/"
               }
             ],
             "styles": [
@@ -111,6 +116,11 @@
               {
                 "glob": "**/*",
                 "input": "./node_modules/@ant-design/icons-angular/src/inline-svg/",
+                "output": "/assets/"
+              },
+              {
+                "glob": "browser-image-compression.js",
+                "input": "./node_modules/browser-image-compression/dist/",
                 "output": "/assets/"
               }
             ],

@@ -9,8 +9,7 @@
   </header>
 
   <!-- Table of contents: static links to the section headings below. The
-       click handler scrolls in place; a plain fragment link would be turned
-       into a router navigation that scrolls back to the top. -->
+       click handler scrolls in place, without a navigation. -->
   <nav class="legal-toc" aria-labelledby="toc-heading">
     <p id="toc-heading" class="c-eyebrow c-eyebrow--muted">Cuprins</p>
     <ol>
@@ -35,8 +34,8 @@
       <li>Confirmă cu <strong>Da, șterge contul</strong>.</li>
     </ol>
     <p>
-      Dacă te conectezi cu Apple, aplicația îți poate cere să confirmi și în fereastra Apple. Fără
-      această confirmare, contul nu se șterge.
+      Dacă te conectezi cu Apple, aplicația îți poate cere să confirmi și în fereastra Apple. Dacă
+      închizi fereastra fără să confirmi, contul nu se șterge.
     </p>
 
     <h2 id="prin-email" tabindex="-1">2. Prin email, fără aplicație</h2>
@@ -44,48 +43,60 @@
       Scrie-ne la
       <a href="mailto:contact&#64;civiti.ro?subject=%C8%98tergerea%20contului%20Civiti">contact&#64;civiti.ro</a>
       că vrei să îți ștergi contul. Trimite mesajul de pe adresa de email a contului, ca să știm că
-      cererea vine de la tine.
+      cererea vine de la tine. Îți răspundem în cel mult o lună.
     </p>
 
     <h2 id="ce-stergem" tabindex="-1">3. Ce ștergem</h2>
     <p>Din profilul tău ștergem:</p>
     <ul>
-      <li>Numele, adresa de email și numărul de telefon, dacă există</li>
+      <li>Numele și adresa de email</li>
       <li>Poza de profil</li>
       <li>Județul, orașul, sectorul și tipul locuinței</li>
-      <li>Telefoanele înregistrate pentru notificări</li>
+      <li>Codul prin care îți ajung notificările pe telefon</li>
     </ul>
     <p>
-      Ștergem și raportările pe care le-ai făcut despre conținutul altor utilizatori. După ștergere
-      nu te mai poți conecta la acest cont.
+      Ștergem și raportările pe care le-ai făcut despre conținutul altor utilizatori. Cerem și
+      companiei Supabase, care se ocupă de conectare, să șteargă datele cu care te conectezi, inclusiv
+      parola. După ștergere nu te mai poți conecta la acest cont, dar îți poți face unul nou.
+    </p>
+    <p>
+      Dacă te conectezi cu Apple sau Google, scoate accesul Civiti și din setările acelui cont.
     </p>
 
     <h2 id="ce-ramane" tabindex="-1">4. Ce rămâne</h2>
     <ul>
       <li>
-        Problemele publicate, cu fotografiile lor, și comentariile tale rămân publice, cu un nume
-        neutru în locul numelui tău
+        Problemele publicate, cu locul exact și fotografiile lor, și comentariile tale rămân publice,
+        cu un nume neutru în locul numelui tău
       </li>
       <li>
         Problemele trimise care nu sunt publicate rămân în sistem, fără numele tău. Cele aflate în
         verificare pot fi publicate și după ștergerea contului
       </li>
       <li>
-        Voturile, punctele și istoricul de activitate rămân în sistem, fără numele și datele tale de
-        contact
+        Voturile, punctele, insignele, istoricul de activitate, blocările, raportările altora despre
+        conținutul tău și lista asistenților AI conectați de tine rămân în sistem, fără numele și
+        datele tale de contact
+      </li>
+      <li>Un cod intern rămâne în sistem, ca același cont să nu poată fi refolosit</li>
+      <li>
+        Jurnalele serverului, emailurile deja trimise și mesajele care așteaptă să fie trimise pot
+        conține numele sau adresa ta de email și nu se șterg odată cu contul
       </li>
     </ul>
     <div class="c-callout c-callout--signal legal-callout">
       <span nz-icon nzType="warning" nzTheme="outline" aria-hidden="true"></span>
       <p>
-        Înainte să ștergi contul, verifică dacă problemele sau comentariile tale conțin date despre
-        tine, de exemplu numele scris în text. După ștergere nu le mai poți modifica.
+        Înainte să ștergi contul, modifică sau scoate problemele și comentariile care conțin date
+        despre tine, de exemplu numele scris în text. După ștergere nu le mai poți modifica singur.
+        Dacă ai o problemă în verificare și nu mai vrei să fie publicată, scrie-ne înainte.
       </p>
     </div>
     <p>
       Pentru cereri legate de conținutul care rămâne public, scrie-ne la
-      <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>. Restul informațiilor despre
-      datele tale sunt în <a routerLink="/privacy">Politica de confidențialitate</a>.
+      <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a> și trimite-ne linkul paginii.
+      Cât timp păstrăm fiecare fel de date scrie în
+      <a routerLink="/privacy">Politica de confidențialitate</a>.
     </p>
   </article>
 

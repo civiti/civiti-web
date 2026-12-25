@@ -42,6 +42,7 @@ import {
   DESCRIPTION_MAX,
   TEXTAREA_MAX,
   MAX_PHOTOS,
+  ISSUE_PUBLIC_NOTICE,
   isOwnerEditableStatus,
 } from '../../issue-creation/issue-field.constants';
 import * as UserIssuesActions from '../../../store/user-issues/user-issues.actions';
@@ -101,6 +102,7 @@ export class EditIssueComponent implements OnInit, OnDestroy {
   readonly DESCRIPTION_MAX = DESCRIPTION_MAX;
   readonly TEXTAREA_MAX = TEXTAREA_MAX;
   readonly MAX_PHOTOS = MAX_PHOTOS;
+  readonly PUBLIC_NOTICE = ISSUE_PUBLIC_NOTICE;
   readonly urgencyOptions = URGENCY_OPTIONS;
 
   issueId = '';
@@ -472,7 +474,8 @@ export class EditIssueComponent implements OnInit, OnDestroy {
     const copy = this.buildConfirmCopy();
     this.modal.confirm({
       nzTitle: copy.title,
-      nzContent: copy.content,
+      // Repeated here: the sticky save bar can be pressed without scrolling to the notice.
+      nzContent: `${copy.content} ${ISSUE_PUBLIC_NOTICE}`,
       nzOkText: copy.ok,
       nzCancelText: 'Anulează',
       nzOnOk: () => this.saveChanges(),

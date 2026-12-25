@@ -10,6 +10,12 @@
     ></textarea>
   </nz-textarea-count>
 
+  <div aria-live="polite">
+    @if (hasText) {
+      <p class="c-muted c-small notice">Comentariul apare public, cu numele tău. Textul este verificat automat de OpenAI, o companie din SUA.</p>
+    }
+  </div>
+
   <div class="form-actions">
     <span class="char-count" [class.warning]="remainingChars < 100" [class.danger]="remainingChars < 20">
       {{ remainingChars }} caractere rămase

@@ -147,7 +147,10 @@ construction, not by trusting the model.
 ## Frontend contract (already implemented)
 
 - `ApiService.generatePetitionBody(issueId, { regenerate })` → `POST /api/issues/{id}/petition-body`.
-- The modal shows the deterministic template instantly, then (for authenticated users)
-  swaps in `response.body`, editable in a textarea, with a "Regenerează" button that
-  re-calls with `regenerate: true`. A ~15s client timeout and any error keep the
-  template — the user is never left without a valid body.
+- The modal shows the deterministic template and sends nothing when it opens. An
+  authenticated user can press "Scrie cu AI" (`regenerate: false`); the line next to the
+  button says what goes to Anthropic. `response.body` then replaces the text, editable in
+  a textarea, and the button becomes "Regenerează" (`regenerate: true`).
+- A 35s client timeout (just above the server's 30s limit), any error, an empty body and
+  `usedOriginalText: true` keep the current text, and a message says so — the user is
+  never left without a valid body.

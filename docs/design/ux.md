@@ -313,5 +313,5 @@ The capabilities guide is an ordinary markdown guide for people: how to start, e
 
 Public page that explains how to delete an account, in the app or by email, also for people who no longer have the app. The app stores ask for such a page. Same layout as /privacy and /terms, linked from the footer
 It explains and does not delete: there is no button on the web
-It says what is erased, what stays public, and that deletion is final. Those statements follow DeleteUserAsync in civiti-server (UserService.cs); when that changes, change the page. It names no deadline for requests sent by email
+It says what is erased, what stays public, and that deletion is final. Those statements follow DeleteUserAsync in civiti-server (UserService.cs); when that changes, change the page. It promises an answer to emailed requests within one month, as section 11 of the privacy policy does
 The button names in the steps are the ones on the app's settings screen

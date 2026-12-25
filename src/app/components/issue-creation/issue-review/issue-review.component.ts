@@ -21,6 +21,7 @@ import {
   IssueAuthorityInput
 } from '../../../types/civica-api.types';
 import { UrgencyLabelPipe, UrgencyTonePipe } from '../../../pipes/urgency.pipe';
+import { ISSUE_PUBLIC_NOTICE } from '../issue-field.constants';
 import { generateIssueTitle } from '../issue-title.util';
 import { clearIssueCreationSession } from '../issue-session.util';
 import { APP_STORE_URL } from '../../../constants/urls';
@@ -62,6 +63,7 @@ export class IssueReviewComponent implements OnInit {
   issueTitle = '';
 
   readonly appStoreUrl = APP_STORE_URL;
+  readonly PUBLIC_NOTICE = ISSUE_PUBLIC_NOTICE;
 
   /**
    * iPadOS 13+ reports a Mac-like user agent, so also check for touch capability

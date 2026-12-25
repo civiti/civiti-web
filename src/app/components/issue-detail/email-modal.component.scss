@@ -60,11 +60,6 @@
   margin-left: auto;
 }
 
-.body-actions {
-  display: flex;
-  gap: var(--space-2);
-}
-
 button.copy-button.ant-btn.is-copied {
   border-color: var(--ok-line);
   background: var(--ok-wash);
@@ -139,6 +134,32 @@ button.copy-button.ant-btn.is-copied {
   color: var(--signal-text-strong);
   font-size: var(--text-xs);
   font-weight: 650;
+}
+
+.ai-assist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.ai-button {
+  flex: none;
+}
+
+// The basis drops the line under the button on narrow screens.
+.ai-notice {
+  flex: 1 1 280px;
+  margin: 0;
+  color: var(--ink-600);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.ai-result {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
 }
 
 textarea.body-input.ant-input {

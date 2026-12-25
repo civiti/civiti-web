@@ -1,8 +1,8 @@
-import { Component, DestroyRef, inject, Inject, OnInit } from '@angular/core';
+import { Component, DestroyRef, inject, Inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { take, timeout } from 'rxjs';
+import { timeout } from 'rxjs';
 import { NZ_MODAL_DATA, NzModalRef } from 'ng-zorro-antd/modal';
 import { NzMessageService } from 'ng-zorro-antd/message';
 import { NgZorroModule } from '../../shared/ng-zorro.module';
@@ -11,11 +11,14 @@ import { AppState } from '../../store/app.state';
 import * as IssueActions from '../../store/issues/issue.actions';
 import { selectIsAuthenticated } from '../../store/auth/auth.selectors';
 import { ApiService } from '../../services/api.service';
-import { IssueDetailResponse, IssueAuthorityResponse } from '../../types/civica-api.types';
+import { IssueDetailResponse, IssueAuthorityResponse, PetitionBodyResponse } from '../../types/civica-api.types';
 import { SITE_URL } from '../../constants/urls';
 
-/** Max wait for the AI petition-body call before falling back to the template. */
-const AI_TIMEOUT_MS = 15000;
+/**
+ * Max wait for the AI petition-body call. Just above the server's own 30 s limit:
+ * giving up earlier would discard an answer the report was already sent for.
+ */
+const AI_TIMEOUT_MS = 35000;
 
 export interface EmailModalData {
     issue: IssueDetailResponse;
@@ -25,6 +28,12 @@ export interface EmailModalData {
 interface EmailTemplate {
     subject: string;
     body: string;
+}
+
+/** What the last press of the AI button led to, shown next to it. */
+interface AiResult {
+    tone: 'ok' | 'neutral' | 'bad';
+    text: string;
 }
 
 @Component({
@@ -50,20 +59,22 @@ export class EmailModalComponent implements OnInit {
 
     emailTemplate: EmailTemplate | null = null;
 
-    /** The editable body shown in the textarea (AI-generated, or the template fallback). */
+    /** The editable body shown in the textarea (the standard text, until the person asks for an AI one). */
     bodyModel = '';
 
     /** Whether an AI generation request is in flight (drives the spinner). */
     isGenerating = false;
 
-    /** True once the AI-composed body has replaced the deterministic template. */
+    /** True once an AI-composed body has replaced the standard text. */
     aiGenerated = false;
 
     /** True once the user has manually edited the body since the last generation. */
     userHasEdited = false;
 
+    readonly aiResult = signal<AiResult | null>(null);
+
     /** Only authenticated users can call the auth-gated AI endpoint. */
-    canUseAI = false;
+    readonly canUseAI = this._store.selectSignal(selectIsAuthenticated);
 
     // Copy state tracking for button feedback
     copyStates = {
@@ -81,66 +92,59 @@ export class EmailModalComponent implements OnInit {
     }
 
     ngOnInit(): void {
-        // Build the deterministic template first so there is always a valid,
-        // legally-compliant body to copy — even for anonymous users or if the
-        // AI call fails/times out.
+        // The standard text is valid and legally compliant on its own. An AI text
+        // means sending the report to Anthropic, so it waits for the person to ask.
         this.generateEmailTemplate();
         this.bodyModel = this.emailTemplate?.body ?? '';
-
-        // Authenticated users get the AI-composed body layered on top.
-        this._store.select(selectIsAuthenticated)
-            .pipe(take(1), takeUntilDestroyed(this._destroyRef))
-            .subscribe(isAuthenticated => {
-                this.canUseAI = isAuthenticated;
-                if (isAuthenticated) {
-                    this.generateWithAI(false);
-                }
-            });
     }
 
     /**
-     * Request an AI-composed petition body from the backend and swap it into the
-     * editable field. On any failure (error, timeout, empty response) the existing
-     * deterministic template already in `bodyModel` is kept — the user is never
-     * left without a valid body.
-     * @param isRegenerate whether this is a user-triggered regenerate (vs. initial load)
+     * Request an AI-composed petition body and put it in the editable field. Only
+     * ever called by a press of the button, behind a popconfirm when the text was
+     * edited, so the answer always replaces the text. Without a new text (error,
+     * timeout, AI unavailable) the current one stays and the person is told.
      */
-    generateWithAI(isRegenerate: boolean): void {
+    generateWithAI(): void {
         if (this.isGenerating || !this.issue?.id) return;
         this.isGenerating = true;
+        this.aiResult.set(null);
 
-        this._api.generatePetitionBody(this.issue.id, { regenerate: isRegenerate })
+        // The first press may use the server's cached text; asking again wants another one.
+        this._api.generatePetitionBody(this.issue.id, { regenerate: this.aiGenerated })
             .pipe(timeout(AI_TIMEOUT_MS), takeUntilDestroyed(this._destroyRef))
             .subscribe({
-                next: (response) => {
+                next: (response: PetitionBodyResponse) => {
                     this.isGenerating = false;
 
-                    // nz-spin overlays but does not lock the textarea, so the user can start
-                    // typing during the in-flight initial call. Never clobber a draft they've
-                    // begun. Regenerate is an explicit action (guarded by a popconfirm when the
-                    // body has been edited), so it is allowed to replace the current text.
-                    if (!isRegenerate && this.userHasEdited) {
+                    // When the AI gives nothing, the server still answers 200, with the
+                    // standard text and this flag. That text must not pass as an AI one.
+                    if (!response?.body?.trim() || response.usedOriginalText || response.body === this.bodyModel) {
+                        this.aiResult.set({
+                            tone: 'neutral',
+                            text: 'Nu am primit un text nou de la AI. Textul de mai jos a rămas neschimbat.'
+                        });
                         return;
                     }
 
-                    if (response?.body?.trim()) {
-                        this.bodyModel = response.body;
-                        this.aiGenerated = true;
-                        this.userHasEdited = false;
-                        if (isRegenerate) {
-                            this._message.success('Textul a fost regenerat.');
-                        }
-                    } else if (isRegenerate) {
-                        this._message.info('Nu s-a primit un text nou. Am păstrat varianta curentă.');
-                    }
+                    this.bodyModel = response.body;
+                    this.aiGenerated = true;
+                    this.userHasEdited = false;
+                    this.aiResult.set({
+                        tone: 'ok',
+                        text: 'Am înlocuit textul cu unul scris de AI. Verifică-l înainte să îl trimiți.'
+                    });
                 },
                 error: (error) => {
                     this.isGenerating = false;
-                    // Silent fallback: keep whatever body is already in the field.
                     console.error('[EMAIL MODAL] AI petition body generation failed:', error);
-                    if (isRegenerate) {
-                        this._message.error('Nu s-a putut regenera textul. Am păstrat varianta curentă.');
-                    }
+                    // After a 401 the interceptor has ended the session, so the button is gone too.
+                    const next = error?.status === 401
+                        ? 'Conectează-te din nou ca să folosești AI.'
+                        : 'Încearcă din nou peste un minut.';
+                    this.aiResult.set({
+                        tone: 'bad',
+                        text: `Nu am reușit să scriem textul cu AI. Textul de mai jos a rămas neschimbat. ${next}`
+                    });
                 }
             });
     }
@@ -149,6 +153,8 @@ export class EmailModalComponent implements OnInit {
     onBodyChange(value: string): void {
         this.bodyModel = value;
         this.userHasEdited = true;
+        // It describes the text as it was before this edit.
+        this.aiResult.set(null);
     }
 
     /**

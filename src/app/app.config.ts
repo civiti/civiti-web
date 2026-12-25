@@ -3,12 +3,14 @@ import {
   provideZoneChangeDetection,
   isDevMode,
   importProvidersFrom,
+  inject,
+  provideAppInitializer,
 } from '@angular/core';
 import { provideRouter, withPreloading, withInMemoryScrolling, PreloadAllModules } from '@angular/router';
 import { provideStore } from '@ngrx/store';
 import { provideEffects } from '@ngrx/effects';
 import { provideStoreDevtools } from '@ngrx/store-devtools';
-import { registerLocaleData } from '@angular/common';
+import { registerLocaleData, ViewportScroller } from '@angular/common';
 import ro from '@angular/common/locales/ro';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
@@ -42,9 +44,12 @@ export const appConfig: ApplicationConfig = {
     // stable state.
     provideRouter(
       routes,
-      withInMemoryScrolling({ scrollPositionRestoration: 'top' }),
+      withInMemoryScrolling({ scrollPositionRestoration: 'top', anchorScrolling: 'enabled' }),
       ...(isBrowserEnv ? [withPreloading(PreloadAllModules)] : [])
     ),
+    // A link such as /privacy#drepturi stops below the sticky header, like scroll-margin-top
+    // on the headings of the legal pages.
+    provideAppInitializer(() => inject(ViewportScroller).setOffset([0, 88])),
     provideStore(reducers),
     provideEffects([IssueEffects, LocationEffects, AuthEffects, UserEffects, UserIssuesEffects, ActivityEffects, CommentsEffects]),
     ...(isBrowserEnv

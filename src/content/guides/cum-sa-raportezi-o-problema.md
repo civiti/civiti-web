@@ -8,7 +8,7 @@ featured: false
 image: "/guides/cum-sa-raportezi-o-problema.png"
 ---
 
-Un raport bine făcut este diferența dintre o problemă ignorată și una rezolvată. Când raportezi pe Civiti, sesizarea ta ajunge direct la autoritățile responsabile sub formă de email-uri coordonate. Cu cât documentarea e mai bună, cu atât autoritățile au mai puține scuze să nu acționeze.
+Un raport bine făcut este diferența dintre o problemă ignorată și una rezolvată. După ce raportezi pe Civiti și problema este aprobată, tu și alți locuitori puteți trimite petiția autorităților responsabile, fiecare din contul lui de email. Cu cât documentarea e mai bună, cu atât autoritățile au mai puține scuze să nu acționeze.
 
 ## Fotografia contează enorm
 
@@ -45,5 +45,5 @@ Odată ce ai raportat problema pe Civiti:
 
 1. **Votează** — cu cât mai multe voturi, cu atât problema devine mai vizibilă pentru comunitate.
 2. **Distribuie** — share-uiește link-ul problemei cu vecinii și pe grupuri locale.
-3. **Trimite email-ul** — Civiti generează email-ul pentru tine. Tu doar confirmi trimiterea către autoritățile selectate.
+3. **Trimite email-ul** — după aprobare, Civiti îți pregătește textul. Tu îl trimiți autorităților selectate, din contul tău de email.
 4. **Urmărește** — verifică periodic dacă autoritatea a răspuns sau a acționat.
