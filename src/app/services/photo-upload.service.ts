@@ -1,6 +1,10 @@
-import { Injectable } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { inject, Injectable } from '@angular/core';
 import imageCompression from 'browser-image-compression';
 import { MAX_PHOTO_MB } from '../components/issue-creation/issue-field.constants';
+
+/** Copied out of node_modules by the `assets` list in angular.json. */
+const COMPRESSION_WORKER_LIB_PATH = '/assets/browser-image-compression.js';
 
 /**
  * Shared image-preparation pipeline for issue photos, used by both the create wizard
@@ -10,6 +14,8 @@ import { MAX_PHOTO_MB } from '../components/issue-creation/issue-field.constants
  */
 @Injectable({ providedIn: 'root' })
 export class PhotoUploadService {
+  private readonly document = inject(DOCUMENT);
+
   // Compression settings for optimal storage/quality balance (identical across both flows).
   private readonly compressionOptions = {
     maxSizeMB: 1,              // Target max 1MB per image
@@ -45,7 +51,11 @@ export class PhotoUploadService {
       const options = file.size < 500 * 1024
         ? { ...this.compressionOptions, maxSizeMB: Infinity }  // strip EXIF only
         : this.compressionOptions;                            // full compression + EXIF strip
-      return await imageCompression(file, options);
+      // The library's worker imports the library again, by default from a public CDN; point it
+      // at our own copy. The worker runs from a blob: URL, so the address has to be absolute.
+      // Built here, not in a field, because the server also creates this service.
+      const libURL = new URL(COMPRESSION_WORKER_LIB_PATH, this.document.baseURI).href;
+      return await imageCompression(file, { ...options, libURL });
     } catch (error) {
       console.error('[PhotoUpload] Image processing failed:', error);
       throw new Error(`Nu s-a putut procesa imaginea "${file.name}". Vă rugăm să încercați cu altă fotografie.`);

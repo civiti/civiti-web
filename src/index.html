@@ -67,12 +67,14 @@
     <!-- Load Google Maps API - MOVED TO BODY END FOR ASYNC LOADING -->
 
     <!-- Statlark consent controller: gates the analytics tracker behind cookie
-         consent for EU/UK visitors and injects script.js itself only after the
-         visitor accepts. data-on-reject="cookieless" keeps anonymous,
+         consent and injects script.js itself only after the visitor accepts.
+         data-policy="all" asks every visitor, wherever they are ("eu" would set
+         cookies outside the EU/UK without asking, after looking up the
+         visitor's country). data-on-reject="cookieless" keeps anonymous,
          cookie-free analytics for visitors who decline (no cookies, so the
          banner's "no cookie until you choose" promise still holds). Do NOT also
          load script.js — consent.js loads it. -->
-    <script defer src="https://statlark.com/consent.js" data-website-id="sl_a996a66a" data-policy="eu" data-on-reject="cookieless"></script>
+    <script defer src="https://statlark.com/consent.js" data-website-id="sl_a996a66a" data-policy="all" data-on-reject="cookieless"></script>
   </head>
   <body>
     <app-root>
@@ -97,8 +99,8 @@
       });
     </script>
 
-    <!-- Statlark cookie-consent banner (bar variant), shown only where consent
-         is required (EU/UK). Starts [hidden] to avoid a flash on load; consent.js
+    <!-- Statlark cookie-consent banner (bar variant), shown to every visitor
+         (data-policy="all" above). Starts [hidden] to avoid a flash on load; consent.js
          reveals it (removeAttribute) only for visitors who must choose, and wires
          the buttons.
          Do not add click handlers to the [data-slk-consent] elements. Copy is
@@ -108,7 +110,7 @@
     <div class="slk-consent slk-consent--bar" hidden role="region" aria-label="Consimțământ pentru cookie-uri" style="--slk-consent-font:'Public Sans',system-ui,sans-serif;--slk-consent-fg:#14213d;--slk-consent-btn-bg:#14213d;--slk-consent-btn-hover:#0d1626">
       <div class="slk-consent__inner">
         <div class="slk-consent__msg">
-          <p class="slk-consent__text">Folosim un cookie de analiză pentru a măsura traficul pe site. Niciunul nu este activat până când nu alegi tu. <a class="slk-consent__link" href="/privacy">Politica de confidențialitate</a></p>
+          <p class="slk-consent__text">Folosim două cookie-uri de analiză ca să măsurăm traficul pe site. Le punem numai dacă accepți. Dacă refuzi, numărăm vizitele fără cookie-uri. <a class="slk-consent__link" href="/privacy">Politica de confidențialitate</a></p>
           <details class="slk-consent__details">
             <summary>Detalii</summary>
             <p>Două cookie-uri de analiză (de la Statlark), stocate doar pe acest site, rețin vizita ta pentru a măsura traficul — <code>_slk_vid</code> conține identificatorul, iar <code>_slk_vds</code> reține domeniul pentru care este setat. Pentru a determina domeniul se scrie temporar și un cookie <code>_slk_p</code>, șters imediat. Fără publicitate, fără urmărire între site-uri. Îți poți schimba alegerea oricând din „Setări cookie-uri”.</p>
