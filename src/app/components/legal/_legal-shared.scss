@@ -41,10 +41,7 @@
 // --- Table of contents --------------------------------------------------------
 
 .legal-toc {
-  display: none;
-
   @media (min-width: 1024px) {
-    display: block;
     position: sticky;
     top: calc(var(--header-h) + var(--space-6));
     align-self: start;

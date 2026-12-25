@@ -6,10 +6,9 @@ export abstract class LegalPage {
   private readonly document = inject(DOCUMENT);
 
   /**
-   * Table-of-contents jump. A bare fragment link would become a router
-   * navigation, and `scrollPositionRestoration: 'top'` would then throw the
-   * reader back to the top of the page. Modified clicks (new tab, etc.) keep
-   * the default so the `href` still works as a shareable deep link.
+   * Jump to a section in place, without a router navigation. Modified clicks
+   * (new tab, etc.) keep the default: the `href` is a deep link that the
+   * router scrolls to (`anchorScrolling` in app.config.ts).
    */
   scrollToSection(event: MouseEvent, id: string): void {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {

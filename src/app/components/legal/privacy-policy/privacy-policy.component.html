@@ -4,26 +4,29 @@
     <h1 class="c-h1">Politica de confidențialitate</h1>
     <p class="legal-updated">
       <span nz-icon nzType="calendar" nzTheme="outline" aria-hidden="true"></span>
-      <span>Ultima actualizare: Iulie 2026</span>
+      <span>Ultima actualizare: Decembrie 2026</span>
     </p>
   </header>
 
   <!-- Table of contents: static links to the section headings below. The
-       click handler scrolls in place; a plain fragment link would be turned
-       into a router navigation that scrolls back to the top. -->
+       click handler scrolls in place, without a navigation. -->
   <nav class="legal-toc" aria-labelledby="toc-heading">
     <p id="toc-heading" class="c-eyebrow c-eyebrow--muted">Cuprins</p>
     <ol>
       <li><a href="/privacy#cine-suntem" (click)="scrollToSection($event, 'cine-suntem')">Cine suntem</a></li>
       <li><a href="/privacy#date-colectate" (click)="scrollToSection($event, 'date-colectate')">Ce date colectăm</a></li>
       <li><a href="/privacy#continut-public" (click)="scrollToSection($event, 'continut-public')">Conținut public</a></li>
-      <li><a href="/privacy#scop" (click)="scrollToSection($event, 'scop')">Scopul prelucrării datelor</a></li>
-      <li><a href="/privacy#temei-legal" (click)="scrollToSection($event, 'temei-legal')">Temeiul legal</a></li>
-      <li><a href="/privacy#emailuri-autoritati" (click)="scrollToSection($event, 'emailuri-autoritati')">Trimiterea de emailuri către autorități</a></li>
-      <li><a href="/privacy#durata-stocarii" (click)="scrollToSection($event, 'durata-stocarii')">Durata stocării</a></li>
-      <li><a href="/privacy#drepturi" (click)="scrollToSection($event, 'drepturi')">Drepturile utilizatorilor</a></li>
+      <li><a href="/privacy#scop" (click)="scrollToSection($event, 'scop')">De ce folosim datele</a></li>
+      <li><a href="/privacy#temei-legal" (click)="scrollToSection($event, 'temei-legal')">Ce ne permite să folosim datele (temeiul legal)</a></li>
+      <li><a href="/privacy#ajutor-ai" (click)="scrollToSection($event, 'ajutor-ai')">Ajutorul AI și verificarea automată</a></li>
+      <li><a href="/privacy#emailuri-autoritati" (click)="scrollToSection($event, 'emailuri-autoritati')">Petițiile către autorități</a></li>
+      <li><a href="/privacy#notificari" (click)="scrollToSection($event, 'notificari')">Notificări și emailuri de la Civiti</a></li>
+      <li><a href="/privacy#companii" (click)="scrollToSection($event, 'companii')">Cine primește datele tale</a></li>
+      <li><a href="/privacy#durata-stocarii" (click)="scrollToSection($event, 'durata-stocarii')">Cât timp păstrăm datele</a></li>
+      <li><a href="/privacy#stergerea-contului" (click)="scrollToSection($event, 'stergerea-contului')">Ștergerea contului</a></li>
+      <li><a href="/privacy#drepturi" (click)="scrollToSection($event, 'drepturi')">Drepturile tale</a></li>
       <li><a href="/privacy#securitate" (click)="scrollToSection($event, 'securitate')">Securitatea datelor</a></li>
-      <li><a href="/privacy#cookie-uri" (click)="scrollToSection($event, 'cookie-uri')">Cookie-uri</a></li>
+      <li><a href="/privacy#cookie-uri" (click)="scrollToSection($event, 'cookie-uri')">Cookie-uri și date păstrate pe dispozitiv</a></li>
       <li><a href="/privacy#fotografii" (click)="scrollToSection($event, 'fotografii')">Fotografii încărcate</a></li>
       <li><a href="/privacy#modificari" (click)="scrollToSection($event, 'modificari')">Modificări</a></li>
     </ol>
@@ -31,133 +34,634 @@
 
   <article class="legal-doc">
     <p class="legal-intro">
-      Această politică descrie modul în care sunt colectate, utilizate și protejate datele cu caracter personal
-      ale utilizatorilor platformei <strong>Civiti</strong>, în conformitate cu Regulamentul (UE) 2016/679 (GDPR).
+      Aici afli ce date folosesc site-ul civiti.ro și aplicația <strong>Civiti</strong>, de ce, cine le primește și
+      ce drepturi ai potrivit Regulamentului (UE) 2016/679 (GDPR).
     </p>
+    <p>
+      În acest text, <strong>sesizarea</strong> este problema locală pe care o raportezi pe Civiti. Pe site și în
+      aplicație îi spunem de multe ori „problemă”. <strong>Petiția</strong> este emailul pe care îl trimiți tu unei
+      autorități.
+    </p>
+    <p><strong>Pe scurt:</strong></p>
+    <ul>
+      <li>Sesizările aprobate sunt publice: numele tău, textele, fotografiile și locul exact.</li>
+      <li>
+        Ajutorul AI trimite date către compania americană Anthropic. În aplicație te întrebăm înainte. Pe site le
+        trimitem numai când apeși un buton AI, iar lângă el scrie ce trimitem (punctul 6).
+      </li>
+      <li>
+        Orice ai alege, administratorul poate folosi asistentul AI Claude, tot de la Anthropic, ca să citească
+        sesizările, mai ales pe cele care așteaptă verificarea.
+      </li>
+      <li>
+        Textele sesizărilor și ale comentariilor sunt trimise companiei americane OpenAI, care le verifică automat.
+      </li>
+      <li>Petițiile pleacă din contul tău de email. Datele completate acolo nu ajung la noi.</li>
+      <li>Sesizările, fotografiile și comentariile tale rămân și după ce îți ștergi contul, dar fără numele tău.</li>
+      <li>
+        Vrei să scoți o sesizare, să îți ștergi contul sau apari într-o fotografie publicată de altcineva? Vezi
+        punctele <a href="/privacy#continut-public" (click)="scrollToSection($event, 'continut-public')">3</a>,
+        <a href="/privacy#stergerea-contului" (click)="scrollToSection($event, 'stergerea-contului')">11</a> și
+        <a href="/privacy#drepturi" (click)="scrollToSection($event, 'drepturi')">12</a> sau scrie-ne la
+        <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>, chiar dacă nu ai cont.
+      </li>
+    </ul>
 
     <h2 id="cine-suntem" tabindex="-1">1. Cine suntem</h2>
     <p>
-      Platforma <strong>Civiti</strong> este o inițiativă civică independentă pentru îmbunătățirea comunităților locale.
+      <strong>Civiti</strong> este o inițiativă civică independentă. De datele tale răspunde Sorin Vasiliu, o
+      persoană din România, nu o firmă. În lege, cel care răspunde de date se numește „operator”.
     </p>
-    <p>
-      Email de contact: <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>
-    </p>
+    <p>Email: <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a></p>
+    <p>Ca să folosești Civiti, trebuie să ai cel puțin 16 ani, potrivit <a routerLink="/terms">Termenilor</a>.</p>
 
     <h2 id="date-colectate" tabindex="-1">2. Ce date colectăm</h2>
-    <p>Colectăm doar datele strict necesare funcționării platformei:</p>
+    <p><strong>Când îți faci cont</strong></p>
     <ul>
-      <li>Nume și adresă de email (la crearea contului sau la trimiterea de sesizări)</li>
-      <li>Locația de rezidență (județ, oraș, sector — pentru a afișa probleme relevante)</li>
-      <li>Conținut furnizat de utilizatori (descrieri de probleme, fotografii încărcate)</li>
-      <li>Adresa IP și date tehnice (pentru securitate și funcționare)</li>
+      <li>Adresa de email și parola, de care se ocupă serviciul de conectare Supabase.</li>
+      <li>
+        Numele, de la tine, Google sau Apple. Dacă lipsește, folosim partea din adresa de email dinainte de &#64;.
+      </li>
+      <li>Poza de profil de la Google sau un identificator de la Apple.</li>
+      <li>
+        Județul, orașul, sectorul și tipul locuinței. Dacă nu le alegi, unele se completează automat, de exemplu
+        București și Sector 5. Orașul apare în clasament, celelalte doar în profilul tău. Acum nu le folosim pentru
+        altceva.
+      </li>
+      <li>Ce emailuri vrei de la Civiti.</li>
     </ul>
+    <p><strong>Când trimiți o sesizare</strong></p>
+    <ul>
+      <li>Textele: titlul, descrierea, soluția dorită și efectul asupra comunității.</li>
+      <li>Categoria, urgența și locul exact: adresa, sectorul și punctul de pe hartă.</li>
+      <li>Cel mult 8 fotografii, plus 3 când arăți pe site că problema a fost rezolvată.</li>
+      <li>Autoritățile, cu numele și adresa de email ale celor adăugate de tine.</li>
+      <li>Decizia administratorului, data, motivul și notele lui.</li>
+    </ul>
+    <p>
+      <strong>Când participi:</strong> comentariile, voturile, raportările despre conținutul altora (când ne spui
+      că un comentariu sau o sesizare încalcă regulile), utilizatorii blocați, confirmarea că ai trimis o petiție,
+      punctele, nivelul, insignele, istoricul de activitate, ultima zi de folosire și câte zile la rând ai intrat.
+    </p>
+    <p>
+      <strong>Locația, doar în aplicație.</strong> O citim numai dacă îi dai voie aplicației și numai când deschizi
+      camera, faci fotografii sau apeși „Folosește locația mea”. Nu o citim în fundal, adică atunci când nu
+      folosești aplicația.
+    </p>
+    <p>
+      Dacă alegi o fotografie din galerie, aplicația poate citi locul salvat în ea, înainte să îl șteargă din
+      fișier (punctul 15). Dacă știm unde ai făcut fotografiile, harta se deschide acolo. Serverul Civiti primește
+      acel punct înainte să îl confirmi, ca să găsească adresa. La fel, primește locul în care ești când apeși
+      „Folosește locația mea”, punctul pe care îl alegi pe hartă și textul pe care îl cauți. La noi rămâne doar
+      locul trimis cu sesizarea.
+    </p>
+    <p>
+      <strong>Notificări, dacă le accepți:</strong> un cod pentru notificări, care arată la ce telefon să ajungă
+      mesajul, tipul telefonului și un cod aleatoriu al instalării.
+    </p>
+    <p><strong>Date tehnice</strong></p>
+    <ul>
+      <li>
+        Adresa IP (numărul care identifică conexiunea ta la internet) și date despre browser sau telefon. Potrivit
+        documentației lor, Railway, compania care găzduiește serverul Civiti, le notează de fiecare dată când
+        site-ul sau aplicația comunică cu serverul, iar Supabase păstrează adresa IP de la care te-ai conectat.
+      </li>
+      <li>
+        Jurnalele serverului Civiti: cererile primite, coduri de cont, adresa și subiectul emailurilor trimise ție.
+        Adresa IP apare doar în câteva cazuri, de exemplu la o limită împotriva abuzurilor.
+      </li>
+      <li>Statisticile site-ului (punctul 14). Aplicația nu are servicii de statistici sau de publicitate.</li>
+    </ul>
+    <p>
+      <strong>Ce este obligatoriu.</strong> Pentru cont: adresa de email, parola și numele, sau conectarea cu
+      Google ori Apple. Pe site, contul cu email cere și județul, orașul, tipul locuinței și, în București,
+      sectorul. Pentru sesizare: titlul, descrierea, categoria, locul, o fotografie și o autoritate, iar pe site
+      toate textele. Legea nu te obligă să ni le dai, dar fără ele nu putem crea contul sau primi sesizarea.
+    </p>
 
     <h2 id="continut-public" tabindex="-1">3. Conținut public</h2>
     <p>
-      Problemele publicate pe platformă (descrieri, fotografii, locații generale) sunt vizibile public.
+      Un administrator verifică fiecare sesizare înainte să apară public. Administratorul îți vede numele și adresa
+      de email. Poate folosi și un asistent AI, care primește numele tău, dar nu și adresa de email (punctul 6).
+    </p>
+    <p>După aprobare, oricine poate vedea, fără cont:</p>
+    <ul>
+      <li>numele tău și poza de profil</li>
+      <li>textele, categoria, urgența, stadiul, data și fotografiile</li>
+      <li><strong>locul exact</strong>: adresa și punctul de pe hartă</li>
+      <li>autoritățile și adresele lor de email, inclusiv cele adăugate de tine</li>
+      <li>numărul de voturi și de petiții</li>
+    </ul>
+    <p>Fără aprobarea unui administrator apar public:</p>
+    <ul>
+      <li>
+        fotografiile care arată că problema a fost rezolvată, imediat ce o marchezi așa. Administratorul le poate
+        scoate ulterior
+      </li>
+      <li>comentariile tale, cu numele, poza și nivelul tău, imediat după verificarea automată</li>
+      <li>
+        clasamentul: numele, poza, orașul, punctele, nivelul, insignele și numărul de sesizări. Poți apărea în el
+        chiar dacă nu ai trimis nicio sesizare, iar acum nu există o setare prin care să ieși din el
+      </li>
+      <li>activitatea recentă, de exemplu că ai scris un comentariu</li>
+    </ul>
+    <p>
+      Motoarele de căutare pot găsi sesizările publice. Cele publicate și încă nerezolvate au și o variantă text,
+      pe care o pot citi asistenții AI. Datele publice conțin și un cod intern al contului tău.
+    </p>
+    <p>
+      Adresa ta întreagă de email nu apare public. Dacă nu am primit un nume, în locul lui apare partea din adresă
+      dinainte de &#64;. Îți poți schimba numele din aplicație. Dacă nu ai aplicația, scrie-ne.
+    </p>
+    <p>Nu arătăm cine a votat, ce conținut al altora ai raportat sau pe cine ai blocat.</p>
+    <p>
+      Din momentul în care o fotografie este încărcată, oricine îi știe adresa web o poate deschide fără cont,
+      chiar dacă sesizarea nu este aprobată sau a fost anulată. Dacă vrei să ștergem o fotografie, scrie-ne.
     </p>
     <div class="c-callout c-callout--signal legal-callout">
       <span nz-icon nzType="warning" nzTheme="outline" aria-hidden="true"></span>
       <p>
-        Utilizatorii sunt responsabili să nu publice date personale sensibile, date ale altor persoane
-        fără consimțământ sau informații care pot încălca dreptul la viață privată.
+        <strong>Atenție:</strong> Nu publica date despre alți oameni fără acordul lor. Nu scrie despre sănătatea,
+        religia sau părerile politice ale cuiva, nici ale tale. Nu scrie adresa ta de acasă sau telefonul tău. Dacă
+        problema este chiar lângă casa ta, ține cont că locul exact apare public, lângă numele tău. Încearcă să nu
+        se vadă în fotografii fețe și numere de înmatriculare.
+      </p>
+    </div>
+    <p>Putem scoate conținutul care încalcă aceste reguli.</p>
+    <p>
+      <strong>Cum scoți ceva publicat.</strong> O sesizare publicată o anulezi pe site, din „Problemele mele”, cu
+      „Anulează”. Dacă ai marcat-o ca rezolvată, apasă întâi „Redeschide”. Anularea este definitivă. În aplicație
+      nu există acum un buton de anulare. Dacă modifici o sesizare publicată, ea nu mai apare public până când un
+      administrator o aprobă din nou. Un comentariu îl poți șterge singur. Pentru orice altceva, de exemplu o
+      fotografie sau o sesizare care așteaptă verificarea, scrie-ne la
+      <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>.
+    </p>
+
+    <h2 id="scop" tabindex="-1">4. De ce folosim datele</h2>
+    <p>Folosim datele ca să:</p>
+    <ul>
+      <li>îți facem contul și calculăm punctele, insignele și clasamentul</li>
+      <li>verificăm sesizările: le citește un administrator, uneori cu un asistent AI</li>
+      <li>publicăm sesizările și comentariile</li>
+      <li>arătăm problema și pregătim petiția, chiar dacă apar date despre alte persoane</li>
+      <li>găsim adrese și afișăm hărți</li>
+      <li>îți oferim ajutorul AI și legătura cu asistentul tău AI, dacă îl conectezi</li>
+      <li>îți scriem despre contul și sesizările tale</li>
+      <li>păstrăm serviciul sigur: verificăm automat textele, oprim abuzurile și găsim defecțiunile</li>
+      <li>actualizăm aplicația și facem statisticile site-ului</li>
+    </ul>
+
+    <h2 id="temei-legal" tabindex="-1">5. Ce ne permite să folosim datele (temeiul legal)</h2>
+    <p>Legea (art. 6 alin. (1) din GDPR) ne cere un motiv legal, numit „temei”, pentru fiecare folosire a datelor:</p>
+    <ul>
+      <li>
+        <strong>Contractul cu tine, adică Termenii</strong>, lit. b): contul, sesizările, comentariile, voturile,
+        punctele, mesajele despre ele și locul citit dintr-o fotografie aleasă de tine, ca să deschidem harta
+        acolo.
+      </li>
+      <li>
+        <strong>Acordul tău</strong>, numit în lege „consimțământ”, lit. a): ajutorul AI, din aplicație și de pe
+        site, locația telefonului, notificările, cookie-urile de analiză și conectarea asistentului tău AI.
+      </li>
+      <li>
+        <strong>Interesul nostru legitim</strong> de a avea un serviciu sigur și informații utile comunității, lit.
+        f): verificarea făcută de administrator, și cu un asistent AI, verificarea automată a textelor, limitarea
+        abuzurilor, jurnalele, hărțile, statisticile fără cookie-uri, actualizarea aplicației, datele despre alte
+        persoane care apar într-o sesizare și păstrarea sesizărilor după ștergerea contului.
+      </li>
+      <li><strong>Obligațiile legale</strong>, lit. c): răspunsul la cererile tale și ale autorităților.</li>
+    </ul>
+    <p>Îți poți retrage acordul oricând (punctul 12). Asta nu schimbă ce s-a făcut înainte.</p>
+
+    <h2 id="ajutor-ai" tabindex="-1">6. Ajutorul AI și verificarea automată</h2>
+    <p>
+      Ajutorul AI este oferit de <strong>Anthropic</strong> (serviciul Claude), o companie din SUA. Datele trec
+      prin serverul Civiti. La completarea din fotografii, îmbunătățirea textului și textul petiției nu trimitem
+      numele tău, adresa ta de email sau codul contului tău. Numele și adresa de email ajung acolo doar dacă apar
+      chiar în texte sau în fotografii.
+    </p>
+    <p>
+      <strong>Completarea din fotografii, doar în aplicație.</strong> După ce accepți ajutorul AI, la fiecare
+      sesizare nouă trimitem automat primele fotografii, cel mult 4, în copii mai mici. Le trimitem când treci de
+      la fotografii la pasul următor și din nou dacă le schimbi sau dacă apeși „Completează din fotografii”. Nu
+      trimitem locul. Primim o propunere de texte, categorie și urgență și aflăm dacă se văd fețe sau numere de
+      înmatriculare. Serverul Civiti nu păstrează copiile sau propunerea. Numără doar de câte ori ceri pe zi
+      completarea din fotografii.
+    </p>
+    <p>
+      <strong>Îmbunătățirea textului.</strong> Numai când apeși „Îmbunătățește cu AI”, trimitem textele, fără
+      titlu, și categoria. De pe site trimitem și <strong>adresa problemei</strong>. Din aplicație nu trimitem
+      locul.
+    </p>
+    <p>
+      <strong>Textul petiției, pe site.</strong> Dacă ești conectat, poți cere un text de petiție scris cu AI. Îl
+      cerem numai când apeși „Scrie cu AI” sau „Regenerează”. Lângă buton scrie că datele ajung la Anthropic.
+      Trimitem textele sesizării, categoria, adresa și sectorul, nu și numele tău, numele autorului sau
+      fotografiile. Orice utilizator conectat îl poate cere pentru orice sesizare publică, și printr-un asistent
+      AI. Autorul sesizării nu poate opri asta, nici dacă el nu folosește ajutorul AI. Îl poți cere și pentru o
+      sesizare a ta care nu este publică. Dacă nu ceri textul cu AI, primești unul standard, făcut fără AI.
+      Aplicația folosește mereu textul standard.
+    </p>
+    <p>
+      <strong>Alegerea ta în aplicație.</strong> Te întrebăm înainte de prima folosire. Dacă refuzi, scrii tu
+      totul. Îți poți schimba alegerea oricând din Profil, apoi Setări, la „Asistență AI”. Dacă oprești ajutorul
+      AI, nu mai trimitem automat fotografiile. Site-ul nu are o astfel de setare: acolo trimitem date numai când
+      apeși un buton AI.
+    </p>
+    <p>
+      <strong>Ce declară Anthropic.</strong> Șterge datele primite prin serverul Civiti și răspunsurile în cel mult
+      30 de zile, dacă legea nu cere mai mult. Dacă par să îi încalce regulile, le poate păstra până la 2 ani, iar
+      rezultatele verificărilor de siguranță până la 7 ani. Nu folosește aceste date ca să își antreneze sistemele
+      AI.
+    </p>
+    <p>
+      <strong>Asistentul AI al administratorului.</strong> Administratorul poate citi cu Claude, de la Anthropic,
+      sesizările care așteaptă verificarea și, la nevoie, altele, de exemplu respinse sau anulate, orice ai alege
+      tu despre AI. Atunci Claude primește textele, categoria, urgența, locul exact, adresele web ale
+      fotografiilor, autoritățile, istoricul verificării, ultima versiune aprobată, dacă există, numele tău,
+      punctele și numărul tău de sesizări. Nu primește adresa ta de email. Poate propune o decizie, iar
+      administratorul o confirmă separat. Acum nu există o setare care să oprească această citire. Dacă nu ești de
+      acord, scrie-ne. Pentru aceste date se aplică regulile contului Claude al administratorului, nu cele descrise
+      mai sus.
+    </p>
+    <p>
+      <strong>Verificarea automată a textelor.</strong> Când trimiți sau modifici o sesizare ori un comentariu,
+      trimitem textul la verificare către <strong>OpenAI</strong>, o companie din SUA. La sesizări trimitem și
+      adresa și sectorul. Când salvezi modificări în „Editează profilul”, trimitem numele afișat, chiar dacă nu
+      l-ai schimbat. Îl trimitem și când ți-l schimbă asistentul tău AI. Nu trimitem fotografii sau codul contului
+      tău. Verificarea nu depinde de alegerea ta despre AI și nu există o setare care să o oprească. Dacă ai un
+      motiv personal, te poți opune (punctul 12). OpenAI declară că nu păstrează aceste date și că nu le folosește
+      ca să își antreneze sistemele AI.
+    </p>
+    <p>
+      Pot fi respinse automat textele cu ură, hărțuire, amenințări, conținut sexual, violență descrisă în detaliu
+      sau instrucțiuni de autovătămare. Poți schimba textul și îl poți retrimite. Dacă ți se pare o greșeală,
+      scrie-ne.
+    </p>
+    <p>Un comentariu raportat de 15 utilizatori este ascuns automat.</p>
+    <p>
+      <strong>Asistentul tău AI.</strong> Poți conecta la Civiti propriul asistent AI, de exemplu Claude. El poate
+      vedea profilul tău, cu adresa de email, sesizările, activitatea și utilizatorii blocați. Dacă îi permiți,
+      poate și să trimită, să modifice, să marcheze ca rezolvate, să redeschidă sau să anuleze definitiv sesizările
+      tale, să voteze, să comenteze, să raporteze conținut, să blocheze utilizatori și să îți schimbe numele, poza
+      și locul din profil. Ce vede ajunge la compania care îl oferă, după regulile ei. Oprești accesul dacă ștergi
+      conectorul Civiti din aplicația asistentului.
+    </p>
+
+    <h2 id="emailuri-autoritati" tabindex="-1">7. Petițiile către autorități</h2>
+    <p>
+      Îți pregătim textul, iar petiția pleacă din contul tău de email. Numele complet, adresa de acasă și telefonul
+      le completezi acolo. Potrivit O.G. 27/2002, petiția trebuie să conțină numele și adresa ta ca să fie luată în
+      considerare. Aceste date ajung la autoritate și la serviciul tău de email, nu la Civiti. Dacă folosești un
+      asistent AI, ajung și la compania care îl oferă.
+    </p>
+    <p>
+      Când confirmi că ai trimis petiția, o numărăm la sesizare. Folosim adresa ta IP timp de o oră, ca să nu
+      numărăm de două ori aceeași conexiune.
+    </p>
+    <p>
+      Autoritatea răspunde de felul în care folosește datele din petiție. Ca să afli ce face cu ele, întreab-o
+      direct.
+    </p>
+
+    <h2 id="notificari" tabindex="-1">8. Notificări și emailuri de la Civiti</h2>
+    <p>
+      <strong>Notificări pe telefon.</strong> Le primești doar dacă le accepți. Le trimitem prin compania Expo,
+      care le dă mai departe la Apple sau Google. Pot conține titlul unei sesizări, numele celui care a comentat
+      sau motivul unei respingeri. Din setările telefonului oprești doar afișarea lor: codul pentru notificări
+      rămâne la noi, iar mesajele pot ajunge în continuare la Expo. Ca să ștergem codul, deconectează-te din
+      aplicație. Când te conectezi din nou, poți refuza notificările.
+    </p>
+    <p>
+      <strong>Emailuri.</strong> Îți putem scrie despre cont, stadiul sesizării tale, comentarii și răspunsuri,
+      niveluri, insigne și obiective atinse. Îți putem scrie și când sesizarea ta ajunge la un anumit număr de
+      voturi sau de petiții ori când o sesizare votată sau comentată de tine este rezolvată sau anulată.
+    </p>
+    <p>
+      În aplicație, la Profil, apoi Setări, oprești emailurile despre sesizări („Actualizări probleme”) și insigne
+      („Realizări”), nu și notificările. În setări vezi și „Știri comunitate” și „Rezumat lunar”, dar acum nu
+      trimitem astfel de emailuri. Dacă nu ai aplicația, scrie-ne și le oprim noi. Emailul de bun venit,
+      confirmarea contului și schimbarea parolei nu se pot opri.
+    </p>
+
+    <h2 id="companii" tabindex="-1">9. Cine primește datele tale</h2>
+    <p>
+      Dăm date companiilor de mai jos pentru serviciile descrise aici. Ce este public vede oricine (punctul 3).
+      Acum, Civiti are un singur administrator. La o sesizare nouă poate primi un email cu numele tău, titlul și
+      adresa problemei. Autoritățile și instanțele primesc date când legea ne obligă. Dacă îți conectezi asistentul
+      AI, distribui o sesizare sau o deschizi într-o aplicație de hărți, datele ajung și la compania aleasă de
+      tine.
+    </p>
+    <p><strong>Companiile cu care lucrăm</strong></p>
+    <ul>
+      <li>
+        <strong>Supabase</strong>: conectarea la cont, cu adresa de email, numele și, dacă folosești Google, adresa
+        web a pozei de profil. Tot aici sunt emailurile de confirmare a contului și de schimbare a parolei și
+        fotografiile. Dacă îți faci cont cu email pe site, și județul, orașul, sectorul, tipul locuinței și
+        alegerile despre emailuri. Datele sunt păstrate în Germania.
+      </li>
+      <li>
+        <strong>Railway</strong>: serverul Civiti, prin care trec datele din site și din aplicație, și jurnalele
+        lui. Serverele sunt în Țările de Jos.
+      </li>
+      <li><strong>Baza de date</strong> cu profiluri, sesizări și comentarii: tot la Railway, în Țările de Jos.</li>
+      <li>
+        <strong>Vercel</strong>: găzduiește site-ul și vede adresa IP și datele tehnice ale vizitei. Paginile sunt
+        create pe servere din Germania.
+      </li>
+      <li><strong>Anthropic</strong> și <strong>OpenAI</strong>: vezi punctul 6.</li>
+      <li>
+        <strong>Resend</strong>: emailurile noastre. Declară că păstrează adresa și conținutul în SUA, 30 de zile.
+      </li>
+      <li>
+        <strong>Cloudflare</strong>: primește mesajele trimise la contact&#64;civiti.ro și le dă mai departe la
+        căsuța noastră de email. Declară că nu păstrează mesajele, dar notează, timp de 31 de zile, cine a scris,
+        cui și cu ce subiect.
+      </li>
+      <li>
+        <strong>Expo</strong>: notificările, cu textul lor și codul pentru notificări, și actualizările aplicației.
+        La pornire primește tipul telefonului, versiunea și un cod aleatoriu al instalării, iar după o eroare gravă
+        și o parte din textul erorii.
+      </li>
+      <li>
+        <strong>Google</strong>: conectarea cu Google și, în viitoarea aplicație pentru Android, harta și
+        notificările. Pozele de profil de la Google se încarcă direct de acolo: oriunde apare o astfel de poză, de
+        exemplu la comentarii, în clasament sau în contul tău, Google poate vedea adresa ta IP. Dacă cineva și-a
+        pus, prin asistentul lui AI, o poză de pe alt site, și acel site îți poate vedea adresa IP. Pentru harta de
+        pe site, vezi mai jos.
+      </li>
+      <li><strong>Apple</strong>: conectarea cu Apple, harta și notificările de pe iPhone.</li>
+      <li><strong>Statlark</strong>: statisticile site-ului (punctul 14).</li>
+    </ul>
+    <p>
+      Datele din aplicație ajung numai la companii care spun, în documentele lor publice, cum le protejează. Regula
+      noastră: protecția trebuie să fie cel puțin la fel de bună ca în această politică. Dacă aflăm că nu este, nu
+      mai folosim compania.
+    </p>
+    <p>
+      <strong>Google Maps pe site.</strong> Harta se încarcă în lista de sesizări, pe pagina unei sesizări și când
+      alegi locul, orice ai alege despre cookie-uri. Google primește adresa ta IP, date despre browser, zona de
+      hartă, adresa căutată și punctul ales. Se aplică
+      <a href="https://maps.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Termenii Google Maps</a>
+      și
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Politica de confidențialitate Google</a>.
+    </p>
+    <p>
+      <strong>În afara Spațiului Economic European.</strong> Unele companii prelucrează sau pot prelucra date în
+      SUA și în alte țări. Datele trebuie să rămână protejate și acolo. În documentele lor publice, ele indică
+      aceste garanții:
+    </p>
+    <ul>
+      <li>
+        Supabase, Anthropic, OpenAI și Apple: „clauzele contractuale standard”, adică un contract cu reguli
+        stabilite de Comisia Europeană
+      </li>
+      <li>
+        Railway, Vercel, Resend, Expo, Cloudflare și Google: aceleași clauze și „Data Privacy Framework”, un cadru
+        convenit între Uniunea Europeană și SUA. Comisia Europeană a decis că firmele americane înscrise în el
+        protejează suficient datele
+      </li>
+      <li>Statlark: garanțiile furnizorilor săi</li>
+    </ul>
+    <p>Ne poți cere o copie a garanțiilor.</p>
+
+    <h2 id="durata-stocarii" tabindex="-1">10. Cât timp păstrăm datele</h2>
+    <ul>
+      <li><strong>Contul</strong>: până îl ștergi. Conturile nefolosite nu se șterg automat.</li>
+      <li>
+        <strong>Sesizările, cu fotografiile și decizia administratorului, comentariile, voturile, punctele și
+        istoricul</strong>: nu se șterg automat. Le păstrăm cât timp există Civiti, ca problemele să poată fi
+        urmărite, și după ștergerea contului, fără numele tău (punctul 11). Ne poți cere oricând să le ștergem
+        (punctul 12).
+      </li>
+      <li>
+        <strong>O sesizare anulată sau un comentariu șters</strong>: nu mai apar public, dar rămân la noi.
+        Fotografiile unei sesizări anulate pot fi deschise în continuare de cine le știe adresa web. Un vot retras
+        se șterge.
+      </li>
+      <li>
+        <strong>O sesizare modificată</strong>: păstrăm și ultima versiune aprobată. Fotografiile scoase pot rămâne
+        la noi.
+      </li>
+      <li>
+        <strong>Raportările tale despre conținutul altora</strong>: până îți ștergi contul. <strong>Utilizatorii
+        blocați</strong>: până îi deblochezi.
+      </li>
+      <li>
+        <strong>Fotografiile unei sesizări netrimise</strong>: se șterg când le scoți din formular sau renunți la
+        ciornă în aplicație. Altfel pot rămâne la noi, de exemplu dacă închizi formularul de pe site, lași
+        netrimisă o ciornă ajunsă la „Verifică și trimite”, dezinstalezi aplicația sau trimiterea se întrerupe.
+      </li>
+      <li>
+        <strong>Numărul de completări din fotografii</strong>: doar cel din ultima zi de folosire, până îți ștergi
+        contul.
+      </li>
+      <li>
+        <strong>Codul pentru notificări</strong>: până te deconectezi, îți ștergi contul sau codul nu mai este
+        valabil.
+      </li>
+      <li>
+        <strong>Emailurile și notificările trimise după o acțiune făcută printr-un asistent AI</strong>: stau întâi
+        într-o listă de așteptare, cu textul lor și cu adresa ta de email sau, la notificări, cu codul intern al
+        contului tău. Se șterg din listă la o zi după ce începe trimiterea sau după 7 zile, dacă nu reușim să le
+        trimitem.
+      </li>
+      <li>
+        <strong>Textul petiției scris cu AI</strong>: rămâne cu sesizarea până îl înlocuim cu altul. Îl înlocuim
+        când cineva cere altă variantă sau când cere textul după ce sesizarea a fost modificată ori după ce au
+        trecut 24 de ore.
+      </li>
+      <li>
+        <strong>Asistentul tău AI</strong>: accesul expiră după 30 de zile de nefolosire. Rămâne notat ce asistent
+        ai conectat și când.
+      </li>
+      <li>
+        <strong>Mesajele pe care ni le scrii</strong>: cât avem nevoie de ele ca să îți răspundem și să rezolvăm
+        cererea ta.
+      </li>
+      <li><strong>Jurnalele zilnice ale serverului</strong>: ultimele 31 de fișiere, cam o lună.</li>
+      <li>
+        <strong>Jurnalele de la Railway și Supabase</strong>: 7 zile. <strong>De la Vercel</strong>: o oră. Sunt
+        perioadele din documentația lor.
+      </li>
+      <li>
+        <strong>Copiile de siguranță ale bazei de date</strong>: cel mult 30 de zile. În acest timp pot conține și
+        date pe care le-ai șters.
+      </li>
+    </ul>
+    <p>
+      Pentru celelalte companii, vezi punctele 6, 9 și 14. Pentru Expo, Google și Apple nu am găsit o perioadă
+      exactă.
+    </p>
+
+    <h2 id="stergerea-contului" tabindex="-1">11. Ștergerea contului</h2>
+    <p>
+      Îți ștergi contul din aplicație: Profil, apoi Setări, apoi „Șterge contul”. Dacă nu ai aplicația, scrie-ne la
+      <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a> de pe adresa de email a contului. Îți
+      răspundem în cel mult o lună (punctul 12). Vezi și pagina
+      <a routerLink="/stergere-cont">Ștergerea contului</a>. Ștergerea este definitivă.
+    </p>
+    <p>
+      <strong>Ce ștergem:</strong> numele, adresa de email, poza de profil, județul, orașul, sectorul, tipul
+      locuinței, codul pentru notificări și raportările făcute de tine despre conținutul altora. Sesizările tale nu
+      se șterg.
+    </p>
+    <p>
+      Cerem și companiei Supabase să șteargă datele cu care te conectezi, inclusiv parola. Dacă te conectezi cu
+      Apple sau Google, scoate accesul Civiti și din setările acelui cont.
+    </p>
+    <p><strong>Ce rămâne, fără numele tău:</strong></p>
+    <ul>
+      <li>publice: sesizările publicate, cu locul exact și fotografiile lor, și comentariile tale</li>
+      <li>la noi: sesizările nepublicate. Cele aflate în verificare pot fi publicate și după ștergere</li>
+      <li>
+        voturile, punctele, insignele, istoricul de activitate, blocările, raportările altora despre conținutul tău
+        și ce asistenți AI ai conectat
+      </li>
+      <li>un cod intern, ca același cont să nu poată fi refolosit. Îți poți face un cont nou</li>
+    </ul>
+    <p>
+      <strong>Ce nu se șterge odată cu contul și poate conține numele sau adresa ta de email:</strong> jurnalele,
+      emailurile deja trimise și lista de așteptare pentru emailurile și notificările trimise după o acțiune făcută
+      printr-un asistent AI (punctul 10).
+    </p>
+    <div class="c-callout c-callout--signal legal-callout">
+      <span nz-icon nzType="warning" nzTheme="outline" aria-hidden="true"></span>
+      <p>
+        <strong>Atenție:</strong> Înainte să ștergi contul, modifică sau scoate sesizările, fotografiile și
+        comentariile care conțin date despre tine (punctul 3). Dacă ai o sesizare în verificare și nu mai vrei să
+        fie publicată, scrie-ne înainte să ștergi contul. După ștergere nu le mai poți modifica singur, dar ne poți
+        scrie și ne poți trimite linkul paginii.
+      </p>
+    </div>
+
+    <h2 id="drepturi" tabindex="-1">12. Drepturile tale</h2>
+    <p>Poți să:</p>
+    <ul>
+      <li>ne ceri o copie a datelor tale și să afli cum le folosim (dreptul de acces)</li>
+      <li>
+        corectezi datele greșite (dreptul la rectificare). Din aplicație schimbi singur numele, sectorul și tipul
+        locuinței
+      </li>
+      <li>ne ceri să ștergem datele tale (dreptul la ștergere, „dreptul de a fi uitat”)</li>
+      <li>
+        ne ceri să nu le mai folosim o vreme, de exemplu cât verificăm dacă sunt corecte (dreptul la
+        restricționarea prelucrării)
+      </li>
+      <li>
+        primești datele pe care ni le-ai dat într-un fișier pe care îl poți duce la alt serviciu (dreptul la
+        portabilitatea datelor)
+      </li>
+      <li>
+        îți retragi acordul oricând: pentru locație, din setările telefonului, iar pentru AI, notificări și
+        cookie-uri, vezi punctele 6, 8 și 14
+      </li>
+      <li>ceri ca un om să se uite la o decizie luată automat, dacă te afectează serios</li>
+    </ul>
+    <div class="c-callout legal-callout">
+      <span nz-icon nzType="info-circle" nzTheme="outline" aria-hidden="true"></span>
+      <p>
+        <strong>Poți să te opui.</strong> Unele date le folosim pentru că avem un interes legitim (punctul 5), de
+        exemplu pentru verificarea automată sau păstrarea sesizărilor după ștergerea contului. Dacă ai un motiv
+        personal pentru care nu vrei asta, scrie-ne și explică-ne. Ne oprim, în afară de cazul în care avem motive
+        legitime mai puternice, pe care ți le explicăm. În lege se numește „dreptul la opoziție”.
       </p>
     </div>
     <p>
-      Administratorul își rezervă dreptul de a elimina conținutul care încalcă aceste reguli.
-    </p>
-
-    <h2 id="scop" tabindex="-1">4. Scopul prelucrării datelor</h2>
-    <p>Datele sunt colectate și utilizate pentru:</p>
-    <ul>
-      <li>Crearea și administrarea conturilor de utilizator</li>
-      <li>Publicarea și gestionarea problemelor din comunitate</li>
-      <li>Facilitarea transmiterii de mesaje către autorități</li>
-      <li>Comunicarea cu utilizatorii</li>
-      <li>Îmbunătățirea platformei și securitatea acesteia</li>
-    </ul>
-
-    <h2 id="temei-legal" tabindex="-1">5. Temeiul legal</h2>
-    <p>Prelucrarea datelor se face în baza:</p>
-    <ul>
-      <li>Consimțământului utilizatorului</li>
-      <li>Interesului legitim al administratorului pentru funcționarea platformei</li>
-      <li>Obligațiilor legale aplicabile</li>
-    </ul>
-
-    <h2 id="emailuri-autoritati" tabindex="-1">6. Trimiterea de emailuri către autorități</h2>
-    <p>
-      Utilizatorii pot trimite emailuri către autorități folosind platforma sau propriul client de email.
-      Datele personale incluse în aceste mesaje sunt furnizate în mod voluntar de utilizator.
+      <strong>Cum faci o cerere.</strong> Scrie-ne la
+      <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>, de pe adresa de email a contului, ca să
+      știm că ești tu. Dacă nu poți, îți putem cere alte informații. Nu costă nimic. Îți răspundem în cel mult o
+      lună. Dacă cererea este complicată, putem avea nevoie de încă două luni, iar atunci îți spunem de ce.
     </p>
     <p>
-      <em>Platforma nu este responsabilă pentru modul în care autoritățile prelucrează datele primite.</em>
+      <strong>Dacă nu ai cont, dar apari pe Civiti.</strong> Putem avea date despre tine de la cine a scris o
+      sesizare sau un comentariu: imaginea ta, numărul mașinii, numele tău sau, dacă lucrezi la o autoritate,
+      adresa de email de serviciu. Le folosim ca să arătăm problema și ca petiția să ajungă unde trebuie. Le
+      primesc aceleași companii și le păstrăm la fel de mult ca restul conținutului. Temeiul legal este interesul
+      nostru legitim de a arăta problema (punctul 5). Ai aceleași drepturi. Scrie-ne și trimite-ne linkul paginii.
+    </p>
+    <p>
+      <strong>Plângeri.</strong> Poți depune o plângere la Autoritatea Națională de Supraveghere a Prelucrării
+      Datelor cu Caracter Personal (ANSPDCP), Bulevardul G-ral Gheorghe Magheru nr. 28-30, Sector 1, 010336
+      București,
+      <a href="https://www.dataprotection.ro/?page=Plangeri_pagina_principala" target="_blank" rel="noopener noreferrer">www.dataprotection.ro</a>.
+      Te poți adresa și instanței.
     </p>
 
-    <h2 id="durata-stocarii" tabindex="-1">7. Durata stocării</h2>
-    <p>Datele sunt păstrate:</p>
-    <ul>
-      <li>Pe durata existenței contului de utilizator</li>
-      <li>Sau până la solicitarea ștergerii acestora</li>
-      <li>Sau conform obligațiilor legale aplicabile</li>
-    </ul>
+    <h2 id="securitate" tabindex="-1">13. Securitatea datelor</h2>
+    <p>
+      Luăm măsuri ca datele tale să nu fie văzute, pierdute sau schimbate de cine nu are voie. Datele circulă
+      criptat între telefonul sau browserul tău și serverele noastre. În aplicație, datele care te țin conectat
+      sunt păstrate în spațiul securizat al telefonului.
+    </p>
 
-    <h2 id="drepturi" tabindex="-1">8. Drepturile utilizatorilor</h2>
-    <p>Conform GDPR, ai următoarele drepturi:</p>
+    <h2 id="cookie-uri" tabindex="-1">14. Cookie-uri și date păstrate pe dispozitiv</h2>
+    <p><strong>Necesare.</strong> Pe acestea nu le poți opri. Browserul păstrează:</p>
     <ul>
-      <li>Dreptul de acces la date</li>
-      <li>Dreptul de rectificare</li>
-      <li>Dreptul la ștergerea datelor („dreptul de a fi uitat")</li>
-      <li>Dreptul la restricționarea prelucrării</li>
-      <li>Dreptul de opoziție</li>
-      <li>Dreptul de a-ți retrage consimțământul</li>
+      <li>datele care te țin conectat, până te deconectezi</li>
+      <li>ciorna sesizării, până o trimiți, te deconectezi sau închizi fila</li>
+      <li>alegerea ta despre cookie-uri</li>
+      <li>
+        câteva notițe: că ai închis un mesaj, până ștergi datele browserului, și codul intern al contului tău, până
+        te deconectezi sau închizi fila, ca ciorna să nu ajungă la alt cont
+      </li>
+      <li>
+        pe pagina unde îți conectezi asistentul AI, cookie-uri de conectare, de exemplu
+        <strong>civiti_auth_session</strong>, care ține 30 de minute
+      </li>
     </ul>
     <p>
-      Solicitările pot fi trimise la: <a href="mailto:contact&#64;civiti.ro">contact&#64;civiti.ro</a>
+      <strong>De analiză.</strong> Statlark (<a href="https://statlark.com/legal/privacy" target="_blank"
+      rel="noopener noreferrer">politica lor</a>) ne arată câte persoane vizitează site-ul și de unde vin. Dacă
+      accepți, pune în browserul tău două cookie-uri, valabile doar pe site-ul nostru, timp de 365 de zile:
+      <strong>_slk_vid</strong>, un cod după care știe că ai mai fost aici, și <strong>_slk_vds</strong>, care ține
+      minte pentru ce adresă de site este valabil codul. La început apare pentru o clipă și
+      <strong>_slk_p</strong>, un cookie de test. Browserul păstrează și un cod al vizitei,
+      <strong>_slk_sid</strong>, până închizi fila. Nu servesc la publicitate și nu te urmăresc pe alte site-uri.
     </p>
+    <p>
+      Statlark primește pagina vizitată, cât ai derulat din ea, timpul petrecut, sursa vizitei, inclusiv etichetele
+      de campanie din link, tipul dispozitivului și locul aproximativ (țară, regiune, oraș). Declară că nu
+      păstrează adresa IP completă. Datele rămân acolo cât timp Civiti folosește serviciul.
+    </p>
+    <p>
+      <strong>Alegerea ta.</strong> Cookie-urile de analiză sunt puse numai dacă accepți. Codul care te întreabă
+      vine de la Statlark, la încărcarea paginii, așa că Statlark îți vede adresa IP și înainte de alegere. Dacă
+      refuzi, vizitele sunt numărate în continuare, cu pagina și sursa lor, dar fără cookie-uri și fără un cod
+      păstrat în browser. Te întrebăm din nou după 365 de zile. Îți schimbi alegerea oricând din „Setări
+      cookie-uri”, în subsolul site-ului.
+    </p>
+    <p><strong>În aplicație.</strong> Telefonul păstrează:</p>
+    <ul>
+      <li>datele care te țin conectat. Pe iPhone pot rămâne și după dezinstalare, așa că deconectează-te înainte</li>
+      <li>
+        ciorna sesizării, cu fotografiile și locul în care le-ai făcut, dacă îl știm. Rămâne și după deconectare,
+        până trimiți sesizarea, renunți la ea sau îți ștergi contul de pe acel telefon
+      </li>
+      <li>alegerea ta despre AI, pentru fiecare cont, până o schimbi sau ștergi datele aplicației</li>
+      <li>codul pentru notificări, un cod aleatoriu al instalării și imaginile văzute recent</li>
+      <li>câteva notițe, de exemplu că ai văzut ecranele de început</li>
+    </ul>
 
-    <h2 id="securitate" tabindex="-1">9. Securitatea datelor</h2>
-    <p>
-      Aplicăm măsuri tehnice și organizatorice pentru protejarea datelor personale împotriva accesului
-      neautorizat, pierderii sau modificării acestora. Folosim criptare SSL/TLS pentru toate comunicațiile
-      și stocăm datele în servicii cloud securizate.
-    </p>
+    <h2 id="fotografii" tabindex="-1">15. Fotografii încărcate</h2>
+    <ul>
+      <li>
+        Înainte de încărcare, ștergem din fișierul fotografiei, chiar pe telefonul sau calculatorul tău, locul în
+        care ai făcut-o și datele despre telefon sau aparat („metadate EXIF”). Dacă nu reușim, fotografia nu se
+        încarcă. Aplicația poate citi locul înainte să îl șteargă, ca să deschidă harta acolo (punctul 2).
+      </li>
+      <li>
+        Încărcarea începe înainte să trimiți sau să salvezi: pe site când alegi fotografia, în aplicație la ecranul
+        „Verifică și trimite”. Când modifici o sesizare în aplicație, începe imediat ce faci sau alegi fotografia.
+      </li>
+      <li>Pe site, numele fișierului apare în adresa web a fotografiei. Alege un nume fără date personale.</li>
+      <li>Nu ascundem automat fețele sau numerele de înmatriculare.</li>
+    </ul>
 
-    <h2 id="cookie-uri" tabindex="-1">10. Cookie-uri</h2>
+    <h2 id="modificari" tabindex="-1">16. Modificări</h2>
     <p>
-      <strong>Cookie-uri esențiale.</strong> Platforma utilizează cookie-uri esențiale pentru
-      funcționare (autentificare, preferințe de sesiune). Acestea sunt necesare pentru ca platforma să
-      funcționeze și nu pot fi dezactivate.
-    </p>
-    <p>
-      <strong>Cookie-uri de analiză.</strong> Platforma folosește
-      <a href="https://statlark.com" target="_blank" rel="noopener noreferrer">Statlark</a> pentru
-      statistici agregate de trafic — câte persoane vizitează platforma și din ce surse. Statlark
-      setează două cookie-uri proprii (first-party): <strong>_slk_vid</strong>, care recunoaște un
-      browser care revine, și <strong>_slk_vds</strong>, care reține domeniul pentru care este setat
-      identificatorul. Pentru determinarea domeniului se scrie temporar și un cookie
-      <strong>_slk_p</strong>, șters imediat.
-    </p>
-    <p>
-      Acestea nu sunt cookie-uri de publicitate și nu urmăresc utilizatorii între site-uri.
-      Consimțământul este cerut înainte ca ele să fie setate: <strong>nu se stochează nimic până la
-      exprimarea alegerii</strong>, iar în cazul refuzului platforma folosește în continuare o
-      variantă anonimă, fără cookie-uri. Alegerea poate fi schimbată oricând din „Setări cookie-uri”,
-      în subsolul paginii. Detalii suplimentare sunt disponibile în
-      <a href="https://statlark.com/legal/privacy" target="_blank" rel="noopener noreferrer">politica
-      de confidențialitate Statlark</a>.
-    </p>
-
-    <h2 id="fotografii" tabindex="-1">11. Fotografii încărcate</h2>
-    <p>
-      Pentru protejarea confidențialității, fotografiile încărcate sunt procesate automat pentru a elimina
-      metadatele EXIF (inclusiv locația GPS și informații despre dispozitiv) înainte de stocare.
-    </p>
-
-    <h2 id="modificari" tabindex="-1">12. Modificări</h2>
-    <p>
-      Ne rezervăm dreptul de a actualiza această politică. Versiunea actualizată va fi publicată pe platformă
-      și utilizatorii vor fi notificați prin email în cazul modificărilor semnificative.
+      Putem schimba această politică. Publicăm noua versiune aici și schimbăm data de la început. Dacă schimbarea
+      este importantă, îți putem scrie și pe email.
     </p>
   </article>
 
