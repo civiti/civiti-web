@@ -1,4 +1,4 @@
-import { Component, OnInit, DestroyRef, inject, viewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
@@ -14,7 +14,6 @@ import { NzCheckboxModule } from 'ng-zorro-antd/checkbox';
 import { NzSelectModule } from 'ng-zorro-antd/select';
 import { NzIconModule } from 'ng-zorro-antd/icon';
 import { NzSpinModule } from 'ng-zorro-antd/spin';
-import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 
 import { AuthShellComponent } from '../auth-shell/auth-shell.component';
 
@@ -71,7 +70,6 @@ interface RegistrationData {
     NzSelectModule,
     NzIconModule,
     NzSpinModule,
-    NzModalModule,
     AuthShellComponent
   ],
   templateUrl: './user-registration.component.html',
@@ -79,9 +77,6 @@ interface RegistrationData {
 })
 export class UserRegistrationComponent implements OnInit {
   private _destroyRef = inject(DestroyRef);
-
-  privacyPolicyTemplate = viewChild.required<TemplateRef<void>>('privacyPolicyTemplate');
-  termsTemplate = viewChild.required<TemplateRef<void>>('termsTemplate');
 
   registrationForm!: FormGroup;
   currentStep = 0;
@@ -105,8 +100,7 @@ export class UserRegistrationComponent implements OnInit {
     private fb: FormBuilder,
     private store: Store<AppState>,
     private router: Router,
-    private route: ActivatedRoute,
-    private modal: NzModalService
+    private route: ActivatedRoute
   ) {
     this.isLoading$ = this.store.select(selectAuthLoading);
     this.error$ = this.store.select(selectAuthError);
@@ -151,7 +145,7 @@ export class UserRegistrationComponent implements OnInit {
 
       // Step 3: Preferences
       issueUpdates: [true],
-      communityNews: [true],
+      communityNews: [false],
       monthlyDigest: [false],
       achievements: [true],
       agreeToTerms: [false, [Validators.requiredTrue]],
@@ -239,17 +233,6 @@ export class UserRegistrationComponent implements OnInit {
       const formValue = this.registrationForm.value;
       const selectedCounty = this.counties.find(c => c.code === formValue.county);
 
-      console.log('[USER REGISTRATION] Submitting registration:', {
-        email: formValue.email,
-        displayName: formValue.displayName,
-        location: {
-          county: selectedCounty?.name || formValue.county,
-          city: formValue.city,
-          district: formValue.district,
-          residenceType: formValue.residenceType
-        }
-      });
-
       this.store.dispatch(AuthActions.registerWithEmail({
         email: formValue.email,
         password: formValue.password,
@@ -293,45 +276,5 @@ export class UserRegistrationComponent implements OnInit {
       // Default to dashboard for direct registration
       this.router.navigate(['/dashboard']);
     }
-  }
-
-  showPrivacyPolicy(): void {
-    const modalRef = this.modal.create({
-      nzTitle: 'Politica de confidențialitate',
-      nzContent: this.privacyPolicyTemplate(),
-      nzWidth: 700,
-      nzCentered: true,
-      nzFooter: [
-        {
-          label: 'Am înțeles',
-          type: 'primary',
-          onClick: () => modalRef.close()
-        }
-      ],
-      nzBodyStyle: {
-        'max-height': '60vh',
-        'overflow-y': 'auto'
-      }
-    });
-  }
-
-  showTermsAndConditions(): void {
-    const modalRef = this.modal.create({
-      nzTitle: 'Termeni și condiții',
-      nzContent: this.termsTemplate(),
-      nzWidth: 700,
-      nzCentered: true,
-      nzFooter: [
-        {
-          label: 'Am înțeles',
-          type: 'primary',
-          onClick: () => modalRef.close()
-        }
-      ],
-      nzBodyStyle: {
-        'max-height': '60vh',
-        'overflow-y': 'auto'
-      }
-    });
   }
 }

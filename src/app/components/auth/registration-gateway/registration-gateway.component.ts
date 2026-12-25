@@ -1,4 +1,4 @@
-import { Component, OnInit, DestroyRef, inject, viewChild, TemplateRef } from '@angular/core';
+import { Component, OnInit, DestroyRef, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule, ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
@@ -8,7 +8,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 // NG-ZORRO imports
 import { NzButtonModule } from 'ng-zorro-antd/button';
 import { NzIconModule } from 'ng-zorro-antd/icon';
-import { NzModalModule, NzModalService } from 'ng-zorro-antd/modal';
 
 import { AuthShellComponent } from '../auth-shell/auth-shell.component';
 
@@ -28,7 +27,6 @@ import {
     RouterModule,
     NzButtonModule,
     NzIconModule,
-    NzModalModule,
     AuthShellComponent
   ],
   templateUrl: './registration-gateway.component.html',
@@ -36,8 +34,6 @@ import {
 })
 export class RegistrationGatewayComponent implements OnInit {
   private _destroyRef = inject(DestroyRef);
-
-  privacyPolicyTemplate = viewChild.required<TemplateRef<void>>('privacyPolicyTemplate');
 
   isLoading$!: Observable<boolean>;
   error$!: Observable<string | null>;
@@ -47,8 +43,7 @@ export class RegistrationGatewayComponent implements OnInit {
   constructor(
     private store: Store<AppState>,
     private router: Router,
-    private route: ActivatedRoute,
-    private modal: NzModalService
+    private route: ActivatedRoute
   ) {
     this.isLoading$ = this.store.select(selectAuthLoading);
     this.error$ = this.store.select(selectAuthError);
@@ -77,25 +72,5 @@ export class RegistrationGatewayComponent implements OnInit {
 
   clearError(): void {
     this.store.dispatch(AuthActions.clearAuthError());
-  }
-
-  showPrivacyPolicy(): void {
-    const modalRef = this.modal.create({
-      nzTitle: 'Politica de confidențialitate',
-      nzContent: this.privacyPolicyTemplate(),
-      nzWidth: 700,
-      nzCentered: true,
-      nzFooter: [
-        {
-          label: 'Am înțeles',
-          type: 'primary',
-          onClick: () => modalRef.close()
-        }
-      ],
-      nzBodyStyle: {
-        'max-height': '60vh',
-        'overflow-y': 'auto'
-      }
-    });
   }
 }

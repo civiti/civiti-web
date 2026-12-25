@@ -41,7 +41,7 @@ import { NzIconModule } from 'ng-zorro-antd/icon';
             <ul class="auth-points">
               <li>
                 <span class="auth-points__icon" aria-hidden="true"><span nz-icon nzType="send" nzTheme="outline"></span></span>
-                <span>Sesizarea ajunge, prin email, direct la autoritatea responsabilă</span>
+                <span>Trimiți petiția autorității responsabile, din contul tău de email</span>
               </li>
               <li>
                 <span class="auth-points__icon" aria-hidden="true"><span nz-icon nzType="team" nzTheme="outline"></span></span>
