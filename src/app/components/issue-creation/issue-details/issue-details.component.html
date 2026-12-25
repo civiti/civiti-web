@@ -100,13 +100,15 @@
               @if (isAIEnhanced) {
                 <p class="ai__title" role="status">Text îmbunătățit cu AI</p>
               }
-              <p class="ai__help">Opțional: Lasă AI-ul să îmbunătățească textul introdus</p>
+              <p class="ai__help">Opțional: Lasă AI-ul să îmbunătățească textul introdus.</p>
+              <p class="ai__help" id="ai-notice">Când apeși, trimitem textele, categoria și adresa problemei către Anthropic (serviciul Claude), o companie din SUA.</p>
             </div>
             <button
               nz-button
               nzType="default"
               type="button"
               class="ai__btn"
+              aria-describedby="ai-notice"
               [disabled]="!detailsForm.valid || isEnhancingAI || isAIEnhanced"
               (click)="enhanceWithAI()">
               <span nz-icon [nzType]="isEnhancingAI ? 'loading' : 'robot'" nzTheme="outline"></span>

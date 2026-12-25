@@ -193,6 +193,13 @@ export class IssueDetailsComponent implements OnInit {
       .pipe(takeUntilDestroyed(this._destroyRef))
       .subscribe({
         next: (response) => {
+          // The server answers 200 with the same texts when the AI gives nothing.
+          if (response.usedOriginalText) {
+            this.isEnhancingAI = false;
+            this.message.info('Nu am primit un text nou de la AI. Textul tău a rămas neschimbat.');
+            return;
+          }
+
           this.detailsForm.patchValue({
             description: response.enhancedDescription,
             desiredOutcome: response.enhancedDesiredOutcome,

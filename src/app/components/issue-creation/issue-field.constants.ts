@@ -13,6 +13,10 @@ export const MAX_AUTHORITIES = 5;
 export const MAX_PHOTOS = 8;
 export const MAX_PHOTO_MB = 10;
 
+/** Shown by the send button of both flows: what becomes public, and who checks the texts. */
+export const ISSUE_PUBLIC_NOTICE =
+  'După aprobare, sesizarea apare public, cu numele tău, fotografiile și locul exact. Textele sunt verificate automat de OpenAI, o companie din SUA.';
+
 /**
  * Statuses in which an issue's creator may edit it.
  * Editing a Rejected/Active issue re-enters the approval queue (status -> Submitted);

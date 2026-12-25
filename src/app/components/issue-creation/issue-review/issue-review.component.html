@@ -88,8 +88,9 @@
         <div class="done__next">
           <h2 class="c-h3">Ce urmează?</h2>
           <ul>
-            <li><span nz-icon nzType="check" nzTheme="outline" aria-hidden="true"></span><span>Problema ta va fi revizuită de administratorii locali</span></li>
+            <li><span nz-icon nzType="check" nzTheme="outline" aria-hidden="true"></span><span>Un administrator Civiti îți verifică problema înainte să apară public</span></li>
             <li><span nz-icon nzType="check" nzTheme="outline" aria-hidden="true"></span><span>Vei primi notificări despre actualizări de stare</span></li>
+            <li><span nz-icon nzType="check" nzTheme="outline" aria-hidden="true"></span><span>După aprobare, deschide pagina problemei și apasă „Trimite email autorităților”</span></li>
             <li><span nz-icon nzType="check" nzTheme="outline" aria-hidden="true"></span><span>Membrii comunității pot vota pentru a susține problema ta</span></li>
             <li><span nz-icon nzType="check" nzTheme="outline" aria-hidden="true"></span><span>Distribuie sesizarea prietenilor pentru mai multă vizibilitate</span></li>
           </ul>
@@ -98,7 +99,7 @@
     } @else {
       <header class="wz-head">
         <h1 class="c-h2">Verificare și trimitere</h1>
-        <p class="wz-lead">Verifică sesizarea înainte de a o trimite către autorități</p>
+        <p class="wz-lead">Verifică sesizarea. După ce o trimiți, un administrator o citește înainte să apară public.</p>
       </header>
     }
 
@@ -212,7 +213,7 @@
           </section>
         </article>
 
-        <p class="consent">Prin trimiterea acestei probleme, ești de acord că informațiile furnizate sunt corecte și consimți la partajarea acestui raport cu autoritățile locale pentru rezolvare.</p>
+        <p class="consent">Prin trimitere confirmi că informațiile sunt corecte. Civiti nu trimite sesizarea la autorități: după aprobare, trimiți tu petiția, din contul tău de email.</p>
       }
     </nz-spin>
   </div>
@@ -225,13 +226,14 @@
           <span>Înapoi</span>
         </button>
 
-        <span class="wz-bar__spacer"></span>
+        <p class="wz-bar__hint" id="public-notice">{{ PUBLIC_NOTICE }}</p>
 
         <button
           nz-button
           nzType="primary"
           nzSize="large"
           class="wz-bar__next"
+          aria-describedby="public-notice"
           [disabled]="isSubmitting"
           (click)="submitIssue()">
           <span nz-icon [nzType]="isSubmitting ? 'loading' : 'send'" nzTheme="outline"></span>

@@ -53,8 +53,12 @@ export class CommentFormComponent implements OnInit {
     return this.maxLength - this.content.length;
   }
 
+  get hasText(): boolean {
+    return this.content.trim().length > 0;
+  }
+
   get isValid(): boolean {
-    return this.content.trim().length > 0 && this.content.length <= this.maxLength;
+    return this.hasText && this.content.length <= this.maxLength;
   }
 
   onSubmit(): void {

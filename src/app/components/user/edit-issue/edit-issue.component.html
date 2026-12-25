@@ -234,6 +234,8 @@
           [(selected)]="selectedAuthorities" />
       </section>
 
+      <p class="field-hint">{{ PUBLIC_NOTICE }}</p>
+
       <!-- Sticky save bar -->
       <div class="savebar">
         <button nz-button nzType="default" type="button" class="savebar-back" (click)="goBack()" [disabled]="isSaving || isUploading()">
